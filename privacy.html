@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotchPro Privacy Policy</title>
+<meta name="description" content="NotchPro has no accounts, no ads, no analytics and no telemetry. Your data stays on your PC.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.svg" alt="">NotchPro</a>
+    <nav class="nav">
+      <a href="./">Home</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="eyebrow">Privacy policy</div>
+  <h1>Your data stays <span class="grad">on your PC</span></h1>
+  <div class="meta">Last updated: 27 November 2026</div>
+
+  <div class="summary">
+    <p>NotchPro is a desktop app for Windows that shows a notch-style panel at the top of your screen. It's built and maintained by Naveen. This policy explains what NotchPro does with your information.</p>
+    <div class="chips">
+      <span class="chip">No accounts</span>
+      <span class="chip">No ads</span>
+      <span class="chip">No analytics</span>
+      <span class="chip">No telemetry</span>
+      <span class="chip">No server of its own</span>
+      <span class="chip yes">Stored only on your PC</span>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <b>Contents</b>
+    <ol>
+      <li><a href="#stores">What NotchPro stores</a></li>
+      <li><a href="#reads">What it reads on your PC</a></li>
+      <li><a href="#internet">When it goes online</a></li>
+      <li><a href="#purchases">Purchases</a></li>
+      <li><a href="#doesnt">What it doesn't do</a></li>
+      <li><a href="#changes">Changes and contact</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="stores">What NotchPro stores, and where</h2>
+  <p>Everything NotchPro keeps is saved in a folder on your own PC (<code>%APPDATA%\NotchPro</code>, or the app's private folder when installed from the Microsoft Store). Nothing in it is uploaded anywhere. It holds:</p>
+  <ul>
+    <li><strong>Your settings</strong>, including layout, theme and your list of cities.</li>
+    <li><strong>Clipboard history</strong>, if you leave it on: text and images you copy. Copies from password managers are never recorded. NotchPro respects the markers Windows uses for sensitive clipboard content, and skips apps like KeePass, 1Password and Bitwarden. You can turn history off, clear it, or exclude more apps.</li>
+    <li><strong>Notes, reminders, the file shelf list, launcher pins and snippets</strong> you create.</li>
+    <li><strong>Screen time</strong>: how long each app was in front today, for the Screen time card. You can turn it off in Settings › General. It never leaves your PC.</li>
+    <li><strong>A log file</strong> (<code>notchpro.log</code>) with start-up messages and errors, to help fix bugs. It stays on your PC.</li>
+    <li><strong>Meeting recordings</strong>, only for meetings you choose to record. When a call starts, NotchPro asks first; nothing is recorded unless you press Record, and a red dot shows on the notch while it records. Each meeting is saved in <code>%APPDATA%\NotchPro\meetings</code> (or a folder you pick) with its date and time: the audio (optional, and can be deleted automatically after a number of days), the transcript, your notes and the summary. Speech is transcribed on your PC by Whisper; the speech model is downloaded once from Hugging Face. Recording laws differ between countries, so tell the other participants when you record.</li>
+    <li><strong>An Anthropic API key</strong>, only if you enter one to have Claude write meeting summaries. It's encrypted with Windows' own data protection (DPAPI), like the GitHub token below.</li>
+    <li><strong>A GitHub token</strong>, only if you enter one to see Copilot usage. It's encrypted with DPAPI, so only your Windows account can read it.</li>
+  </ul>
+  <p>Uninstalling the Store version removes this folder. For the zip version, you can delete the folder yourself.</p>
+
+  <h2 id="reads">What NotchPro reads on your PC</h2>
+  <p>To work, NotchPro reads some things locally. None of it is stored beyond what's listed above, or sent anywhere:</p>
+  <ul>
+    <li><strong>Keyboard:</strong> NotchPro listens for the volume and Caps Lock keys to show on-screen indicators. It doesn't record what you type. The optional keystroke display for presentations is off by default, never shows keys typed into password fields, and doesn't save anything.</li>
+    <li><strong>Media and audio:</strong> what's playing (title, artist, album art) from Windows' media controls, and your audio devices and per-app volume, for the music and sound features.</li>
+    <li><strong>Windows and desktops:</strong> the titles and positions of open windows, and which virtual desktop they're on, for the Desktops tab.</li>
+    <li><strong>Microphone:</strong> only while you record a meeting, after you press Record. Windows asks for your permission first.</li>
+    <li><strong>Camera and microphone status:</strong> NotchPro shows a dot while another app uses your camera or microphone. The camera image itself is only used for the optional camera mirror and teleprompter, while they're open. Nothing is recorded.</li>
+    <li><strong>Bluetooth devices and battery levels</strong>, for the Bluetooth and battery cards.</li>
+    <li><strong>AI coding tool logs:</strong> if you use Claude Code or Codex, NotchPro reads their usage logs on your PC to show token counts and limits.</li>
+    <li><strong>Other apps' notifications</strong> (Microsoft Store version only, and only after you allow it when Windows asks): NotchPro reads the notifications in Windows' notification centre to show them in the notch. They're kept in memory while shown and never saved or sent anywhere. You can hide message text, mute apps, or turn the feature off in Settings, and withdraw access in Windows Settings › Privacy &amp; security › Notifications.</li>
+    <li><strong>Files you give it:</strong> files you drop on the shelf or open in the Documents tab are converted or edited on your PC, with Microsoft Word or LibreOffice when they're installed.</li>
+  </ul>
+
+  <h2 id="internet">When NotchPro connects to the internet</h2>
+  <p>NotchPro only goes online for features that need it. Each one sends the minimum it needs, directly to the service named. NotchPro has no server of its own, and nothing goes through one.</p>
+  <div class="table-box">
+  <table class="table">
+    <thead><tr><th>Feature</th><th>Service</th><th>What's sent</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>Weather and world clocks</td><td data-l="Service">Open-Meteo (open-meteo.com)</td><td data-l="What's sent">Your places' coordinates. If you haven't added a place and you allow Windows location, your approximate location</td><td data-l="When">When you've added a place or allowed Windows location. To stop it, remove your places in Settings › Weather and turn off location for desktop apps in Windows</td></tr>
+      <tr><td>City search</td><td data-l="Service">Open-Meteo</td><td data-l="What's sent">The letters you type in the search box</td><td data-l="When">Only while you search</td></tr>
+      <tr><td>Song lyrics</td><td data-l="Service">LRCLIB (lrclib.net)</td><td data-l="What's sent">The title, artist, album and length of the song playing</td><td data-l="When">On by default. Turn off in Settings › Now Playing</td></tr>
+      <tr><td>Calendar</td><td data-l="Service">The calendar links you add</td><td data-l="What's sent">A normal request for your calendar feed</td><td data-l="When">Only if you add a link</td></tr>
+      <tr><td>Translation</td><td data-l="Service">Google Translate, or LibreTranslate if you choose it</td><td data-l="What's sent">The text you ask it to translate</td><td data-l="When">Only when you translate</td></tr>
+      <tr><td>GitHub Copilot usage</td><td data-l="Service">GitHub (api.github.com)</td><td data-l="What's sent">Your GitHub token, to read your Copilot quota</td><td data-l="When">Only if you enter a token</td></tr>
+      <tr><td>Web search</td><td data-l="Service">The search engine you pick, in your browser</td><td data-l="What's sent">Your search, sent by your browser</td><td data-l="When">Only when you search</td></tr>
+      <tr><td>Web drawer</td><td data-l="Service">The websites you open or pin</td><td data-l="What's sent">Normal web browsing through Microsoft Edge WebView2. Logins and cookies stay in NotchPro's folder on your PC</td><td data-l="When">Only when you use it</td></tr>
+      <tr><td>Saving a video from a link</td><td data-l="Service">yt-dlp, if you installed it</td><td data-l="What's sent">The link you give it</td><td data-l="When">Only when you use it</td></tr>
+      <tr><td>Meeting transcription model</td><td data-l="Service">Hugging Face (huggingface.co)</td><td data-l="What's sent">A normal download of the Whisper speech model; nothing about you or your meetings</td><td data-l="When">Once, the first time you record a meeting (or press Download in Settings › Meetings)</td></tr>
+      <tr><td>Meeting summaries with Claude</td><td data-l="Service">Anthropic (api.anthropic.com)</td><td data-l="What's sent">The meeting's transcript, your notes, its title, date and length, with your API key. Never the audio</td><td data-l="When">Only if you enter an Anthropic API key. Without one, summaries are written on your PC (built in, or by Ollama if you run it)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>These services have their own privacy policies. NotchPro doesn't add any identifiers to these requests.</p>
+  <p>NotchPro also has a <strong>developer API</strong> for scripts and coding tools. It's off by default and, when switched on, it only listens on your own PC (<code>127.0.0.1</code>). Other devices on your network can't reach it.</p>
+
+  <h2 id="purchases">Purchases</h2>
+  <p>When you buy NotchPro from the Microsoft Store, Microsoft handles the payment under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>. NotchPro never sees your name, email address or payment details.</p>
+
+  <h2 id="doesnt">What NotchPro doesn't do</h2>
+  <ul>
+    <li>No account or sign-in.</li>
+    <li>No analytics, tracking, advertising or telemetry.</li>
+    <li>No selling or sharing of your data with anyone.</li>
+    <li>No data collected from children. NotchPro isn't aimed at children, and doesn't collect personal data from anyone.</li>
+  </ul>
+
+  <h2 id="changes">Changes and contact</h2>
+  <p>If this policy changes, the new version will be published on this page, with a new date at the top. Earlier versions are kept in this site's public history.</p>
+  <p>Questions or concerns: <a href="https://github.com/naveen2296/notchpro-site/issues">open an issue</a>, or see the <a href="support.html">support page</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Naveen · NotchPro</span>
+    <span><a href="./">Home</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></span>
+  </div>
+</footer>
+</body>
+</html>
