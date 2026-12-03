@@ -1,0 +1,46 @@
+# NotchPro website
+
+The product site for NotchPro, the Dynamic Island for Windows: https://naveen2296.github.io/notchpro-site/
+
+Built with Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, Motion and Lenis. The island you
+see on the site is drawn in code from the app's real themes and layout, so it never shows anyone's personal data.
+
+## Run it
+
+```powershell
+npm install
+npm run dev          # http://localhost:3000/notchpro-site/
+npm run build        # static site in .\out (runs scripts\postbuild.mjs afterwards)
+npm run preview      # serve .\out like GitHub Pages: http://localhost:4173/notchpro-site/
+npm run lint
+```
+
+## Pages
+
+| URL | Source |
+|---|---|
+| `/` | `src/app/page.tsx` and `src/components/sections/*` |
+| `/features/` | `src/app/features/page.tsx` |
+| `/developers/` | `src/app/developers/page.tsx` |
+| `/changelog/` | `src/app/changelog/page.tsx`, reading `content/releases/*.md` |
+| `/privacy/` and **`/privacy.html`** | `src/app/privacy/page.tsx`, text in `content/legal/privacy.html` |
+| `/support/` and **`/support.html`** | `src/app/support/page.tsx` |
+
+Partner Center (the Microsoft Store listing) links to `/privacy.html` and `/support.html`. They must keep working:
+`scripts/postbuild.mjs` copies them from `/privacy/` and `/support/` after every build.
+
+## Updating
+
+- **A new release:** `npm run sync-releases` copies `docs/releases/*.md` from the app repo (default `..\Notch`).
+  Then add the version's date to `DATES` in `src/lib/releases.ts` and bump `SITE.version` in `src/lib/site.ts`.
+- **The privacy policy:** change `content/legal/privacy.html` together with `docs/PRIVACY.md` in the app repo, and
+  update the date in `src/app/privacy/page.tsx`.
+- **Facts and links** (Store ID, requirements, version): `src/lib/site.ts`.
+
+## Deploy
+
+`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`. In the repo's
+**Settings › Pages**, the source must be **GitHub Actions**.
+
+The site lives under `/notchpro-site`. For a custom domain or a host that serves from the root, build with
+`NEXT_PUBLIC_BASE_PATH=""`.

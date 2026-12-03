@@ -1,0 +1,59 @@
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import "./globals.css";
+import { SITE } from "@/lib/site";
+import { NavIsland } from "@/components/nav/NavIsland";
+import { SmoothScroll } from "@/components/fx/SmoothScroll";
+import { Footer } from "@/components/layout/Footer";
+
+// Fonts are downloaded at build time and served from this site: visitors' browsers never contact Google.
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["italic", "normal"] });
+
+export const metadata: Metadata = {
+  // Origin only: Next adds the base path to metadata URLs itself.
+  metadataBase: new URL(new URL(SITE.url).origin),
+  title: {
+    default: "NotchPro: a Dynamic Island for Windows",
+    template: "%s · NotchPro",
+  },
+  description: SITE.description,
+  applicationName: "NotchPro",
+  keywords: ["notch", "dynamic island", "Windows 11", "Windows 10", "productivity", "music controls", "clipboard", "PDF", "widgets"],
+  authors: [{ name: SITE.developer }],
+  openGraph: {
+    type: "website",
+    siteName: "NotchPro",
+    title: "NotchPro: a Dynamic Island for Windows",
+    description: SITE.description,
+    url: `${SITE.url}/`,
+  },
+  twitter: { card: "summary_large_image", title: "NotchPro: a Dynamic Island for Windows", description: SITE.description },
+  other: { "msapplication-TileColor": "#05060f" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#05060f",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable} antialiased`}>
+      <body className="min-h-screen">
+        <a
+          href="#main"
+          className="fixed left-3 top-3 z-[70] -translate-y-20 rounded-[7px] bg-white px-4 py-2 text-sm font-semibold text-black transition focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <SmoothScroll />
+        <NavIsland />
+        <main id="main">{children}</main>
+        <Footer />
+        <div className="grain" aria-hidden />
+      </body>
+    </html>
+  );
+}
