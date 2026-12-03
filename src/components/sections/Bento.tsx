@@ -44,14 +44,14 @@ function Palette() {
   }, [typed, qi]);
   const done = typed.length === QUERIES[qi].q.length;
   return (
-    <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[7px] border border-white/10 bg-[#0d0f24]/55 backdrop-blur-xl shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]">
+    <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[26px] border border-white/10 bg-[#0d0f24]/55 shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]">
       <div className="flex items-center gap-2.5 border-b border-white/[0.07] px-4 py-3 text-[14px]">
         <Search size={15} className="text-white/40" />
         <span className="font-mono">
           {typed}
           <span className="ml-px inline-block h-[15px] w-[2px] translate-y-[2px] bg-cyan" style={{ animation: "blink 1s steps(1) infinite" }} />
         </span>
-        <span className="ml-auto rounded-[4px] bg-white/[0.07] px-1.5 py-0.5 font-mono text-[10.5px] text-white/45">Ctrl Shift Space</span>
+        <span className="ml-auto rounded-[8px] bg-white/[0.07] px-1.5 py-0.5 font-mono text-[10.5px] text-white/45">Ctrl Shift Space</span>
       </div>
       <div className="h-[126px] p-1.5">
         <AnimatePresence mode="wait">
@@ -62,7 +62,7 @@ function Palette() {
                   key={r}
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0, transition: { delay: i * 0.06 } }}
-                  className={clsx("flex items-center justify-between rounded-[6px] px-3 py-2 text-[13.5px]", i === 0 ? "bg-white/[0.08] text-white" : "text-white/60")}
+                  className={clsx("flex items-center justify-between rounded-[18px] px-3 py-2 text-[13.5px]", i === 0 ? "bg-white/[0.08] text-white" : "text-white/60")}
                 >
                   {r}
                   {i === 0 && <CornerDownLeft size={13} className="text-white/40" />}
@@ -84,11 +84,11 @@ function Reminder() {
   ];
   return (
     <div className="w-full">
-      <div className="rounded-[7px] border border-white/10 bg-[#0d0f24]/55 backdrop-blur-xl px-4 py-3 font-mono text-[14px]">
+      <div className="rounded-[26px] border border-white/10 bg-[#0d0f24]/55 px-4 py-3 font-mono text-[14px]">
         {parts.map((p, i) => (
           <motion.span
             key={p.t}
-            className="mr-2 rounded-[4px] px-1 py-0.5"
+            className="mr-2 rounded-[8px] px-1 py-0.5"
             initial={{ backgroundColor: "rgba(0,0,0,0)" }}
             whileInView={{ backgroundColor: `${p.c}26`, color: p.c }}
             viewport={{ once: false, amount: 0.8 }}
@@ -102,7 +102,7 @@ function Reminder() {
         {parts.map((p, i) => (
           <motion.span
             key={p.l}
-            className="rounded-[6px] border px-2.5 py-1 text-[12px]"
+            className="rounded-[18px] border px-2.5 py-1 text-[12px]"
             style={{ borderColor: `${p.c}55`, color: p.c }}
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -133,14 +133,14 @@ function Keys() {
   return (
     <div className="w-full space-y-2">
       {combos.map((c, j) => (
-        <div key={c.l} className={clsx("flex items-center justify-between rounded-[7px] px-3 py-2 transition-colors duration-300", j === i ? "bg-white/[0.08]" : "bg-transparent")}>
+        <div key={c.l} className={clsx("flex items-center justify-between rounded-[26px] px-3 py-2 transition-colors duration-300", j === i ? "bg-white/[0.08]" : "bg-transparent")}>
           <span className={clsx("text-[13px] transition-colors", j === i ? "text-white" : "text-white/45")}>{c.l}</span>
           <span className="flex gap-1">
             {c.k.map((k) => (
               <kbd
                 key={k}
                 className={clsx(
-                  "rounded-[5px] border px-1.5 py-0.5 font-mono text-[11px] transition-all duration-200",
+                  "rounded-[12px] border px-1.5 py-0.5 font-mono text-[11px] transition-all duration-200",
                   j === i ? "translate-y-[1px] border-cyan/40 bg-cyan/10 text-cyan shadow-none" : "border-white/10 bg-white/[0.04] text-white/55 shadow-[0_2px_0_rgba(255,255,255,.08)]",
                 )}
               >
@@ -168,8 +168,8 @@ function Toasts() {
   }, [all.length]);
   return (
     <div className="relative h-[150px] w-full">
-      <div className="absolute right-0 top-0 flex items-center gap-1.5 rounded-[6px] bg-white/[0.06] px-2 py-1 text-[11.5px] text-white/70">
-        <Bell size={12} /> <span className="rounded-[4px] bg-[#ff453a] px-1.5 font-semibold text-white">{n}</span>
+      <div className="absolute right-0 top-0 flex items-center gap-1.5 rounded-[18px] bg-white/[0.06] px-2 py-1 text-[11.5px] text-white/70">
+        <Bell size={12} /> <span className="rounded-[8px] bg-[#ff453a] px-1.5 font-semibold text-white">{n}</span>
       </div>
       <div className="absolute inset-x-0 top-9 flex flex-col gap-2">
         <AnimatePresence initial={false}>
@@ -185,9 +185,9 @@ function Toasts() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 300, damping: 26 }}
-                className="flex items-center gap-3 rounded-[7px] border border-white/[0.08] bg-[#11132c]/60 backdrop-blur-xl px-3 py-2.5"
+                className="flex items-center gap-3 rounded-[26px] border border-white/[0.08] bg-[#11132c]/60 px-3 py-2.5"
               >
-                <span className="grid size-7 place-items-center rounded-[6px] text-[#0a0b1d]" style={{ background: t.c }}>
+                <span className="grid size-7 place-items-center rounded-[32%] text-[#0a0b1d]" style={{ background: t.c }}>
                   <t.I size={14} />
                 </span>
                 <span className="min-w-0 leading-tight">
@@ -218,9 +218,9 @@ function Usage() {
               {r.v}% · {r.s}
             </span>
           </div>
-          <div className="h-[6px] overflow-hidden rounded-[3px] bg-white/[0.08]">
+          <div className="h-[6px] overflow-hidden rounded-full bg-white/[0.08]">
             <motion.div
-              className="h-full rounded-[3px]"
+              className="h-full rounded-full"
               style={{ background: r.c }}
               initial={{ width: 0 }}
               whileInView={{ width: `${r.v}%` }}
@@ -236,24 +236,24 @@ function Usage() {
 
 function Capture() {
   return (
-    <div className="relative h-[150px] w-full overflow-hidden rounded-[7px] border border-white/[0.07] bg-[linear-gradient(135deg,#141634,#0c0d22)]">
+    <div className="relative h-[150px] w-full overflow-hidden rounded-[26px] border border-white/[0.07] bg-[linear-gradient(135deg,#141634,#0c0d22)]">
       <div className="absolute left-[10%] top-[18%] space-y-2">
         {[120, 90, 140, 70].map((w, i) => (
-          <div key={i} className="h-[7px] rounded-[2px] bg-white/10" style={{ width: w }} />
+          <div key={i} className="h-[7px] rounded-full bg-white/10" style={{ width: w }} />
         ))}
       </div>
       <motion.div
-        className="absolute rounded-[3px] border-2 border-dashed border-cyan bg-cyan/[0.06]"
+        className="absolute rounded-full border-2 border-dashed border-cyan bg-cyan/[0.06]"
         initial={{ left: "8%", top: "14%", width: 20, height: 20 }}
         whileInView={{ width: 160, height: 56 }}
         viewport={{ once: false, amount: 0.8 }}
         transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
       />
       <div className="absolute bottom-3 right-3 flex items-center gap-2">
-        <span className="flex items-center gap-1.5 rounded-[6px] bg-white/[0.08] px-2 py-1 text-[11.5px] text-white/70">
+        <span className="flex items-center gap-1.5 rounded-[18px] bg-white/[0.08] px-2 py-1 text-[11.5px] text-white/70">
           <Pipette size={12} /> #6EF5FF
         </span>
-        <span className="flex items-center gap-1.5 rounded-[6px] bg-cyan/15 px-2 py-1 text-[11.5px] text-cyan">Text copied</span>
+        <span className="flex items-center gap-1.5 rounded-[18px] bg-cyan/15 px-2 py-1 text-[11.5px] text-cyan">Text copied</span>
       </div>
     </div>
   );
@@ -266,7 +266,7 @@ function Privacy() {
         { I: Camera, c: "#30d158", l: "Camera in use" },
         { I: Mic, c: "#ff9f0a", l: "Microphone in use" },
       ].map(({ I, c, l }) => (
-        <div key={l} className="flex flex-col items-center gap-3 rounded-[7px] border border-white/[0.07] bg-white/[0.03] px-5 py-4">
+        <div key={l} className="flex flex-col items-center gap-3 rounded-[26px] border border-white/[0.07] bg-white/[0.03] px-5 py-4">
           <div className="flex items-center gap-2">
             <I size={18} className="text-white/70" />
             <span className="size-2.5 rounded-full" style={{ background: c, boxShadow: `0 0 12px ${c}`, animation: "pulse-soft 1.6s infinite" }} />
@@ -283,7 +283,7 @@ function PopOut() {
     <div className="relative h-[150px] w-full">
       <div className="absolute left-1/2 top-0 h-[30px] w-[150px] -translate-x-1/2 rounded-b-[12px] bg-[#0d0f24] shadow-[0_0_0_1px_rgba(255,255,255,.06)]" />
       <motion.div
-        className="absolute left-1/2 top-2 w-[200px] -translate-x-1/2 rounded-[7px] border border-white/10 bg-[#11132c]/60 p-3 shadow-[0_24px_50px_-16px_rgba(0,0,0,.8)] backdrop-blur"
+        className="absolute left-1/2 top-2 w-[200px] -translate-x-1/2 rounded-[26px] border border-white/10 bg-[#11132c]/60 p-3 shadow-[0_24px_50px_-16px_rgba(0,0,0,.8)]"
         initial={{ y: 0, scale: 0.7, opacity: 0 }}
         whileInView={{ y: 52, scale: 1, opacity: 1, x: 40 }}
         viewport={{ once: false, amount: 0.7 }}
@@ -314,11 +314,11 @@ function Desktops() {
       {wins.map((w, i) => (
         <div
           key={i}
-          className="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-[linear-gradient(135deg,#2a1d6b,#0d3a4a)] transition-all duration-500"
+          className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-[linear-gradient(135deg,#2a1d6b,#0d3a4a)] transition-all duration-500"
           style={{ boxShadow: cur === i ? "inset 0 0 0 2px #6ef5ff" : "inset 0 0 0 1px rgba(255,255,255,.08)", opacity: cur === i ? 1 : 0.6 }}
         >
           {w.map(([x, y, ww, h], j) => (
-            <span key={j} className="absolute rounded-[3px] bg-[#0d0f24] shadow-[0_0_0_1px_rgba(255,255,255,.08)]" style={{ left: `${x}%`, top: `${y}%`, width: `${ww}%`, height: `${h}%` }} />
+            <span key={j} className="absolute rounded-full bg-[#0d0f24] shadow-[0_0_0_1px_rgba(255,255,255,.08)]" style={{ left: `${x}%`, top: `${y}%`, width: `${ww}%`, height: `${h}%` }} />
           ))}
           <span className="absolute bottom-1 left-1.5 font-mono text-[9px] text-white/50">{i + 1}</span>
         </div>
@@ -333,7 +333,7 @@ function KeepAwake() {
     <div className="w-full space-y-3">
       <button
         onClick={() => setOn((v) => !v)}
-        className="flex w-full items-center justify-between rounded-[7px] border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-left"
+        className="flex w-full items-center justify-between rounded-[26px] border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-left"
         aria-pressed={on}
       >
         <span className="flex items-center gap-3">
@@ -343,13 +343,13 @@ function KeepAwake() {
             <span className="block text-[12px] text-white/50">{on ? "Until 18:00 · stops on low battery" : "Off"}</span>
           </span>
         </span>
-        <span className={`relative h-[18px] w-[32px] rounded-[5px] transition-colors ${on ? "bg-amber" : "bg-white/15"}`}>
-          <span className={`absolute top-[3px] h-[12px] w-[12px] rounded-[3px] bg-white transition-all duration-300 ${on ? "left-[17px]" : "left-[3px]"}`} />
+        <span className={`relative h-[18px] w-[32px] rounded-[12px] transition-colors ${on ? "bg-amber" : "bg-white/15"}`}>
+          <span className={`absolute top-[3px] h-[12px] w-[12px] rounded-full bg-white transition-all duration-300 ${on ? "left-[17px]" : "left-[3px]"}`} />
         </span>
       </button>
       <div className="flex gap-2 text-[12px]">
         {["For a while", "Until a time", "Always"].map((t, i) => (
-          <span key={t} className={`rounded-[6px] px-2 py-1 ${i === 1 && on ? "bg-white/[0.1] text-white" : "bg-white/[0.04] text-white/50"}`}>
+          <span key={t} className={`rounded-[18px] px-2 py-1 ${i === 1 && on ? "bg-white/[0.1] text-white" : "bg-white/[0.04] text-white/50"}`}>
             {t}
           </span>
         ))}
@@ -361,12 +361,12 @@ function KeepAwake() {
 function Hidden() {
   return (
     <div className="flex w-full items-center justify-center gap-3">
-      <div className="relative h-[110px] w-[150px] overflow-hidden rounded-[7px] border border-white/[0.08] bg-[linear-gradient(135deg,#1a1446,#0b2a3a)]">
+      <div className="relative h-[110px] w-[150px] overflow-hidden rounded-[26px] border border-white/[0.08] bg-[linear-gradient(135deg,#1a1446,#0b2a3a)]">
         <div className="absolute left-1/2 top-0 h-[16px] w-[70px] -translate-x-1/2 rounded-b-[8px] bg-black/80" />
         <span className="absolute bottom-2 left-2 text-[10.5px] text-white/50">Your screen</span>
       </div>
       <span className="text-white/30">→</span>
-      <div className="relative h-[110px] w-[150px] overflow-hidden rounded-[7px] border border-white/[0.08] bg-[linear-gradient(135deg,#1a1446,#0b2a3a)]">
+      <div className="relative h-[110px] w-[150px] overflow-hidden rounded-[26px] border border-white/[0.08] bg-[linear-gradient(135deg,#1a1446,#0b2a3a)]">
         <motion.div
           className="absolute left-1/2 top-0 h-[16px] w-[70px] -translate-x-1/2 rounded-b-[8px] bg-black/80"
           initial={{ opacity: 1 }}
@@ -398,7 +398,7 @@ const ITEMS = [
 
 export function Bento() {
   return (
-    <section className="relative py-[clamp(80px,10vw,140px)]" data-island="And more" data-tone="brand">
+    <section className="relative py-[clamp(64px,8vw,112px)]" data-island="And more" data-tone="brand">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -407,12 +407,7 @@ export function Bento() {
               A hundred little things, one <span className="accent-grad font-serif font-normal italic">hover</span> away.
             </SplitReveal>
           </div>
-          <Reveal delay={0.1}>
-            <p className="max-w-[40ch] text-[16.5px] leading-relaxed text-ink/65">
-              The island is a home for the small jobs you do all day, so they stop costing you a window, a click or your
-              focus.
-            </p>
-          </Reveal>
+
         </div>
 
         <div className="mt-14 grid auto-rows-[minmax(300px,auto)] gap-3 md:grid-cols-3">

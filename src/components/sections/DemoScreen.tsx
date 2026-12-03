@@ -39,13 +39,12 @@ function Taskbar({ light }: { light?: boolean }) {
       className="absolute inset-x-0 bottom-0 flex h-[52px] items-center justify-center gap-2.5"
       style={{
         background: light ? "rgba(255,255,255,.55)" : "rgba(14,15,34,.62)",
-        backdropFilter: "blur(20px)",
         borderTop: light ? "1px solid rgba(20,20,60,.06)" : "1px solid rgba(255,255,255,.06)",
       }}
     >
       {["#4cc2ff", "#ffd166", "#8f7cff", "#30d158", "#ff7ab8", "#6ef5ff"].map((c, i) => (
-        <span key={c} className="grid size-[34px] place-items-center rounded-[6px]" style={{ background: i === 0 ? (light ? "rgba(20,20,60,.08)" : "rgba(255,255,255,.08)") : "transparent" }}>
-          <span className="size-[20px] rounded-[5px]" style={{ background: `linear-gradient(135deg, ${c}, ${c}88)` }} />
+        <span key={c} className="grid size-[34px] place-items-center rounded-[32%]" style={{ background: i === 0 ? (light ? "rgba(20,20,60,.08)" : "rgba(255,255,255,.08)") : "transparent" }}>
+          <span className="size-[20px] rounded-[32%]" style={{ background: `linear-gradient(135deg, ${c}, ${c}88)` }} />
         </span>
       ))}
       <span className="absolute right-5 text-right text-[12px] leading-tight" style={{ color: light ? "#15162a" : "#e8e9f6" }}>
@@ -59,7 +58,7 @@ function Taskbar({ light }: { light?: boolean }) {
 function DesktopWindow({ light }: { light?: boolean }) {
   return (
     <div
-      className="absolute left-[7%] top-[46%] h-[34%] w-[38%] overflow-hidden rounded-[7px]"
+      className="absolute left-[7%] top-[46%] h-[34%] w-[38%] overflow-hidden rounded-[26px]"
       style={{
         background: light ? "rgba(255,255,255,.75)" : "rgba(20,21,44,.72)",
         boxShadow: "0 30px 60px -20px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06)",
@@ -67,12 +66,12 @@ function DesktopWindow({ light }: { light?: boolean }) {
     >
       <div className="flex h-7 items-center gap-1.5 px-3" style={{ background: light ? "rgba(20,20,60,.05)" : "rgba(255,255,255,.04)" }}>
         {[0, 1, 2].map((i) => (
-          <span key={i} className="h-[7px] w-[18px] rounded-[2px]" style={{ background: light ? "rgba(20,20,60,.12)" : "rgba(255,255,255,.12)" }} />
+          <span key={i} className="h-[7px] w-[18px] rounded-full" style={{ background: light ? "rgba(20,20,60,.12)" : "rgba(255,255,255,.12)" }} />
         ))}
       </div>
       <div className="space-y-2.5 p-4">
         {[80, 62, 90, 45, 70].map((w, i) => (
-          <div key={i} className="h-[7px] rounded-[2px]" style={{ width: `${w}%`, background: light ? "rgba(20,20,60,.08)" : "rgba(255,255,255,.07)" }} />
+          <div key={i} className="h-[7px] rounded-full" style={{ width: `${w}%`, background: light ? "rgba(20,20,60,.08)" : "rgba(255,255,255,.07)" }} />
         ))}
       </div>
     </div>
@@ -111,7 +110,7 @@ export function Desktop({
   const light = wallpaper === "paper";
   return (
     <div
-      className="relative overflow-hidden rounded-[7px]"
+      className="relative overflow-hidden rounded-[26px]"
       style={{
         width,
         height,
@@ -179,13 +178,13 @@ export function DemoScreen() {
             exit={{ opacity: 0, y: -10 }}
           >
             <ArrowUp size={20} style={{ animation: "float-y 1.6s ease-in-out infinite" }} />
-            <span className="rounded-[7px] bg-black/30 px-3 py-1.5 backdrop-blur">Point at the notch</span>
+            <span className="rounded-[26px] bg-black/30 px-3 py-1.5 backdrop-blur">Point at the notch</span>
           </motion.div>
         )}
       </AnimatePresence>
       {open && (
         <button
-          className="absolute right-4 top-4 z-20 rounded-[6px] bg-black/40 px-2.5 py-1 text-[12px] text-white/80 backdrop-blur md:hidden"
+          className="absolute right-4 top-4 z-20 rounded-[18px] bg-black/40 px-2.5 py-1 text-[12px] text-white/80 backdrop-blur md:hidden"
           onClick={() => setOpen(false)}
         >
           Close

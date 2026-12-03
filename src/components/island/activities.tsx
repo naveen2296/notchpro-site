@@ -105,7 +105,7 @@ function DownloadActivity() {
   return (
     <Row>
       <span
-        className="grid size-9 shrink-0 place-items-center rounded-[7px]"
+        className="grid size-9 shrink-0 place-items-center rounded-[32%]"
         style={{ background: done ? "color-mix(in srgb, #30d158 22%, transparent)" : "var(--is-tint)", color: done ? "#30d158" : "var(--is-accent)" }}
       >
         {done ? <Check size={18} /> : <ArrowDown size={18} />}
@@ -121,7 +121,7 @@ function DownloadActivity() {
         )}
       </div>
       {done && (
-        <span className="flex items-center gap-1 rounded-[6px] px-2 py-1 text-[11px]" style={{ background: "var(--is-card2)" }}>
+        <span className="flex items-center gap-1 rounded-[12px] px-2 py-1 text-[11px]" style={{ background: "var(--is-card2)" }}>
           <FolderOpen size={12} /> Show
         </span>
       )}
@@ -134,7 +134,7 @@ function ApprovalActivity() {
   return (
     <div className="flex h-full w-full flex-col justify-center gap-2.5 px-4">
       <div className="flex items-center gap-2.5">
-        <span className="grid size-7 place-items-center rounded-[6px] bg-[#d97757]/20 text-[#e88a63]">
+        <span className="grid size-7 place-items-center rounded-[32%] bg-[#d97757]/20 text-[#e88a63]">
           <Terminal size={15} />
         </span>
         <div className="min-w-0 flex-1 leading-tight">
@@ -155,7 +155,7 @@ function ApprovalActivity() {
               e.stopPropagation();
               setAnswer("deny");
             }}
-            className="h-[30px] flex-1 rounded-[6px] text-[12.5px] font-medium transition hover:brightness-125"
+            className="h-[30px] flex-1 rounded-[12px] text-[12.5px] font-medium transition hover:brightness-125"
             style={{ background: "var(--is-card2)" }}
           >
             Deny
@@ -165,7 +165,7 @@ function ApprovalActivity() {
               e.stopPropagation();
               setAnswer("allow");
             }}
-            className="h-[30px] flex-1 rounded-[6px] text-[12.5px] font-semibold text-white transition hover:brightness-110"
+            className="h-[30px] flex-1 rounded-[12px] text-[12.5px] font-semibold text-white transition hover:brightness-110"
             style={{ background: "var(--is-accent)" }}
           >
             Allow
@@ -180,7 +180,7 @@ function UsbActivity() {
   const [ejected, setEjected] = useState(false);
   return (
     <Row>
-      <span className="grid size-9 shrink-0 place-items-center rounded-[7px]" style={{ background: "var(--is-tint)", color: "var(--is-accent)" }}>
+      <span className="grid size-9 shrink-0 place-items-center rounded-[32%]" style={{ background: "var(--is-tint)", color: "var(--is-accent)" }}>
         <HardDrive size={18} />
       </span>
       <div className="min-w-0 flex-1">
@@ -195,7 +195,7 @@ function UsbActivity() {
             e.stopPropagation();
             setEjected(true);
           }}
-          className="rounded-[6px] px-3 py-1.5 text-[12px] font-semibold text-white"
+          className="rounded-[12px] px-3 py-1.5 text-[12px] font-semibold text-white"
           style={{ background: "var(--is-accent)" }}
         >
           Eject
@@ -221,9 +221,9 @@ function VolumeHud() {
   return (
     <Row className="gap-3.5">
       <Volume2 size={18} style={{ color: "var(--is-accent)" }} />
-      <div className="relative h-[6px] flex-1 overflow-hidden rounded-[3px]" style={{ background: "var(--is-track)" }}>
+      <div className="relative h-[6px] flex-1 overflow-hidden rounded-full" style={{ background: "var(--is-track)" }}>
         <div
-          className="absolute inset-y-0 left-0 rounded-[3px] transition-[width] duration-300 ease-out"
+          className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-300 ease-out"
           style={{
             width: `${v}%`,
             background: "linear-gradient(90deg,#6ef5ff,var(--is-accent),#ff5ac8)",
@@ -241,7 +241,7 @@ function ReminderActivity() {
   const [state, setState] = useState<"due" | "snoozed" | "done">("due");
   return (
     <Row>
-      <span className="grid size-9 shrink-0 place-items-center rounded-[7px]" style={{ background: "color-mix(in srgb,#ffd60a 20%,transparent)", color: "#ffd60a" }}>
+      <span className="grid size-9 shrink-0 place-items-center rounded-[32%]" style={{ background: "color-mix(in srgb,#ffd60a 20%,transparent)", color: "#ffd60a" }}>
         {state === "done" ? <Check size={18} /> : <AlarmClock size={18} />}
       </span>
       <div className="min-w-0 flex-1 leading-tight">
@@ -252,10 +252,10 @@ function ReminderActivity() {
       </div>
       {state === "due" && (
         <span className="flex gap-1.5">
-          <button onClick={(e) => (e.stopPropagation(), setState("snoozed"))} className="rounded-[6px] px-2 py-1 text-[11.5px]" style={{ background: "var(--is-card2)" }}>
+          <button onClick={(e) => (e.stopPropagation(), setState("snoozed"))} className="rounded-[12px] px-2 py-1 text-[11.5px]" style={{ background: "var(--is-card2)" }}>
             Snooze
           </button>
-          <button onClick={(e) => (e.stopPropagation(), setState("done"))} className="rounded-[6px] px-2 py-1 text-[11.5px] font-semibold text-white" style={{ background: "var(--is-accent)" }}>
+          <button onClick={(e) => (e.stopPropagation(), setState("done"))} className="rounded-[12px] px-2 py-1 text-[11.5px] font-semibold text-white" style={{ background: "var(--is-accent)" }}>
             Done
           </button>
         </span>
@@ -272,7 +272,7 @@ function ShellActivity() {
   return (
     <Row>
       <span
-        className="grid size-8 shrink-0 place-items-center rounded-[7px]"
+        className="grid size-8 shrink-0 place-items-center rounded-[32%]"
         style={{ background: done ? "color-mix(in srgb,#30d158 22%,transparent)" : "color-mix(in srgb,#28e6d2 20%,transparent)", color: done ? "#30d158" : "#28e6d2" }}
       >
         {done ? <Check size={16} /> : <Terminal size={16} />}
@@ -295,7 +295,7 @@ export function NoticeContent({ notice }: { notice: Notice }) {
   return (
     <Row>
       <span
-        className="grid size-9 shrink-0 place-items-center rounded-[7px]"
+        className="grid size-9 shrink-0 place-items-center rounded-[32%]"
         style={{ background: `color-mix(in srgb, ${accent} 22%, transparent)`, color: accent }}
       >
         <Icon size={18} />
@@ -359,7 +359,7 @@ export function ActivityContent({ kind }: { kind: ActivityKind }) {
     case "music":
       return (
         <Row className="gap-2.5 px-2.5">
-          <CoverArt size={26} className="rounded-[5px]" />
+          <CoverArt size={26} className="rounded-[10px]" />
           <div className="min-w-0 flex-1 truncate text-[13px] font-semibold">Neon Avenue</div>
           <Spectrum />
         </Row>

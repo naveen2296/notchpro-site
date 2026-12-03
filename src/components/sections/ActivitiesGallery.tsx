@@ -35,16 +35,16 @@ function Card({ c, i }: { c: (typeof CARDS)[number]; i: number }) {
   }, [c.replay, inView]);
   const size = ACTIVITY_SIZE[c.kind];
   return (
-    <article ref={ref} data-card className="glass w-[min(84vw,420px)] shrink-0 overflow-hidden rounded-[7px]">
+    <article ref={ref} data-card className="glass w-[min(84vw,420px)] shrink-0 overflow-hidden rounded-[26px]">
       <div
-        className="relative m-2 h-[230px] overflow-hidden rounded-[6px]"
+        className="relative m-2 h-[230px] overflow-hidden rounded-[18px]"
         style={{ background: `radial-gradient(80% 90% at 50% 0%, ${c.wall}55, transparent 70%), radial-gradient(70% 70% at 100% 100%, #3a288c88, transparent 70%), linear-gradient(180deg,#0e1030,#080918)` }}
         data-cursor="native"
       >
         <FitScale width={size.w + 80} height={230} max={1.35}>
           <div className="flex h-[230px] justify-center">{inView && <ProductIsland key={n} state={{ mode: "activity", kind: c.kind }} theme={THEMES[1]} />}</div>
         </FitScale>
-        {c.tag && <span className="absolute bottom-3 right-3 rounded-[5px] bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-[#07081a]">{c.tag}</span>}
+        {c.tag && <span className="absolute bottom-3 right-3 rounded-[12px] bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-[#07081a]">{c.tag}</span>}
       </div>
       <div className="px-6 pb-6 pt-3">
         <span className="font-mono text-[12px] text-ink/40">{String(i + 1).padStart(2, "0")}</span>
@@ -94,7 +94,7 @@ export function ActivitiesGallery() {
   );
 
   return (
-    <section ref={section} className="relative overflow-hidden py-[clamp(70px,9vw,110px)] lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0" data-island="Live activities" data-tone="pink">
+    <section ref={section} id="live" className="relative overflow-hidden py-[clamp(70px,9vw,110px)] lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0" data-island="Live activities" data-tone="pink">
       <div className="container-x flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div>
           <div className="eyebrow">Live activities</div>
@@ -102,9 +102,7 @@ export function ActivitiesGallery() {
             It comes <span className="accent-grad font-serif font-normal italic">alive</span> when something happens.
           </SplitReveal>
         </div>
-        <p className="max-w-[40ch] text-[16.5px] leading-relaxed text-ink/65">
-          Several at once sit side by side, ranked by priority, then tuck away. Some of these you can press.
-        </p>
+        <span className="glass frost hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] text-ink/70 lg:flex">Scroll sideways · press the ones marked “Try it”</span>
       </div>
       <div className="mt-10 [perspective:1600px] lg:mt-14">
         <div ref={track} className="flex w-max gap-4 px-[clamp(20px,4vw,44px)] max-lg:w-auto max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto max-lg:pb-4 [&>*]:max-lg:snap-start" data-lenis-prevent-touch>
@@ -114,7 +112,7 @@ export function ActivitiesGallery() {
         </div>
       </div>
       <div className="container-x mt-8 hidden lg:block">
-        <div className="h-[2px] overflow-hidden rounded-[1px] bg-white/10">
+        <div className="h-[2px] overflow-hidden rounded-full bg-white/10">
           <div ref={bar} className="h-full origin-left scale-x-0 bg-[linear-gradient(90deg,#6ef5ff,#8f7cff,#ff5ac8)]" />
         </div>
       </div>

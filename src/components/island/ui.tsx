@@ -30,7 +30,7 @@ export const fmtShortDate = (d: Date | null) =>
 export function Card({ className, children, style }: { className?: string; children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <div
-      className={clsx("relative overflow-hidden rounded-[7px]", className)}
+      className={clsx("relative overflow-hidden rounded-[16px]", className)}
       style={{ background: "var(--is-card)", boxShadow: "inset 0 0 0 1px var(--is-line)", ...style }}
     >
       {children}
@@ -79,11 +79,11 @@ export function Slider({
       onPointerMove={(e) => {
         if (e.buttons === 1) set(e.clientX);
       }}
-      className={clsx("group relative h-[6px] cursor-pointer touch-none rounded-[3px]", className)}
+      className={clsx("group relative h-[6px] cursor-pointer touch-none rounded-full", className)}
       style={{ background: "var(--is-track)" }}
     >
       <div
-        className="absolute inset-y-0 left-0 rounded-[3px] transition-[width] duration-150 ease-out"
+        className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-150 ease-out"
         style={{
           width: `${value}%`,
           background: gradient
@@ -94,7 +94,7 @@ export function Slider({
         }}
       />
       <div
-        className="absolute top-1/2 h-[14px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-white shadow-[0_1px_4px_rgba(0,0,0,.45)] transition-[left] duration-150 ease-out"
+        className="absolute top-1/2 h-[14px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,.45)] transition-[left] duration-150 ease-out"
         style={{ left: `${value}%` }}
       />
     </div>
@@ -124,7 +124,7 @@ export function Spectrum({ playing = true, bars = 5, className, color = "var(--i
 export function CoverArt({ className, size = 64 }: { className?: string; size?: number }) {
   return (
     <div
-      className={clsx("relative shrink-0 overflow-hidden rounded-[7px]", className)}
+      className={clsx("relative shrink-0 overflow-hidden rounded-[16px]", className)}
       style={{
         width: size,
         height: size,
@@ -133,7 +133,7 @@ export function CoverArt({ className, size = 64 }: { className?: string; size?: 
       aria-hidden
     >
       <div
-        className="absolute inset-x-[18%] top-[22%] h-[34%] rounded-[4px]"
+        className="absolute inset-x-[18%] top-[22%] h-[34%] rounded-[7px]"
         style={{ background: "linear-gradient(180deg,#ffe6a8,#ff7ab8)", boxShadow: "0 0 24px rgba(255,140,190,.7)" }}
       />
       {[0, 1, 2, 3].map((i) => (
@@ -155,8 +155,8 @@ export function CoverArt({ className, size = 64 }: { className?: string; size?: 
 /** A thin progress bar inside the island. */
 export function Bar({ value, className, color = "var(--is-accent)" }: { value: number; className?: string; color?: string }) {
   return (
-    <div className={clsx("h-[4px] overflow-hidden rounded-[2px]", className)} style={{ background: "var(--is-track)" }}>
-      <div className="h-full rounded-[2px] transition-[width] duration-500 ease-out" style={{ width: `${value}%`, background: color }} />
+    <div className={clsx("h-[4px] overflow-hidden rounded-full", className)} style={{ background: "var(--is-track)" }}>
+      <div className="h-full rounded-full transition-[width] duration-500 ease-out" style={{ width: `${value}%`, background: color }} />
     </div>
   );
 }

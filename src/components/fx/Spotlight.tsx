@@ -27,7 +27,7 @@ export function Spotlight({
         el.style.setProperty("--my", `${e.clientY - r.top}px`);
       }}
       className={clsx(
-        "glass glass-thin group/spot relative isolate overflow-hidden rounded-[7px]",
+        "glass glass-thin group/spot relative isolate overflow-hidden rounded-[26px]",
         className,
       )}
       style={{ ["--spot" as string]: color }}
@@ -39,7 +39,7 @@ export function Spotlight({
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[7px] opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-[26px] opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100"
         style={{
           padding: 1,
           background: "radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(var(--spot),.55), transparent 70%)",

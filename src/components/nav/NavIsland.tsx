@@ -8,7 +8,6 @@ import { ArrowUpRight, Check, MessageSquare, Terminal } from "lucide-react";
 import { NAV, SITE, asset } from "@/lib/site";
 import { onIslandNotice } from "@/lib/islandBus";
 import type { Notice } from "@/components/island/activities";
-import { useLiquidGlass } from "@/components/fx/LiquidGlass";
 
 // The site's navigation is a NotchPro island: it hugs the top edge, shows where you are and how far you've
 // read, opens into the menu when you point at it, and pops notices (try "Run" in the developer section).
@@ -60,7 +59,18 @@ export function NavIsland() {
   const noticeTimer = useRef<number | undefined>(undefined);
   const root = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
-  useLiquidGlass(navRef, { radius: 18, band: 16, scale: 34, blur: 24 });
+  // On the home page the hero's own island owns the top edge; the menu drops in once it scrolls away.
+  const [heroOwnsTop, setHeroOwnsTop] = useState(false);
+  useEffect(() => {
+    const hero = document.querySelector("[data-hero-notch]");
+    if (!hero) return;
+    const io = new IntersectionObserver(([e]) => setHeroOwnsTop(e.intersectionRatio > 0.35), { threshold: [0, 0.35, 1] });
+    io.observe(hero);
+    return () => {
+      io.disconnect();
+      setHeroOwnsTop(false);
+    };
+  }, [pathname]);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
@@ -107,10 +117,11 @@ export function NavIsland() {
     };
   }, [open]);
 
+  // Open on a deliberate hover (not when the mouse just passes on its way to the browser's tabs).
   const enter = useCallback((e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     window.clearTimeout(closeTimer.current);
-    setOpen(true);
+    closeTimer.current = window.setTimeout(() => setOpen(true), 320);
   }, []);
   const leave = useCallback((e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
@@ -119,7 +130,7 @@ export function NavIsland() {
 
   const mode = open ? "open" : notice ? "notice" : "rest";
   const size = mode === "open" ? { w: 560, h: 292 } : mode === "notice" ? { w: 380, h: 64 } : { w: booted ? 236 : 120, h: 38 };
-  const r = mode === "open" ? 26 : mode === "notice" ? 22 : 15;
+  const r = mode === "open" ? 30 : mode === "notice" ? 26 : 19;
 
   return (
     <div ref={root} className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3">
@@ -128,9 +139,9 @@ export function NavIsland() {
         aria-label="Main"
         onPointerEnter={enter}
         onPointerLeave={leave}
-        initial={{ y: -50 }}
+        initial={{ y: -60 }}
         animate={{
-          y: 0,
+          y: heroOwnsTop && !notice ? -70 : 0,
           width: Math.min(size.w, vw - 24),
           height: size.h,
           borderBottomLeftRadius: r,
@@ -161,7 +172,7 @@ export function NavIsland() {
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset("/icon.svg")} alt="" width={20} height={20} className="rounded-[5px]" />
+              <img src={asset("/icon.svg")} alt="" width={20} height={20} className="rounded-[12px]" />
               <span className="relative flex-1 overflow-hidden text-left text-[13px] font-medium">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
@@ -176,9 +187,9 @@ export function NavIsland() {
                   </motion.span>
                 </AnimatePresence>
               </span>
-              <span className="relative h-[4px] w-[38px] overflow-hidden rounded-[2px] bg-white/15">
+              <span className="relative h-[4px] w-[38px] overflow-hidden rounded-full bg-white/15">
                 <motion.span
-                  className="absolute inset-y-0 left-0 w-full origin-left rounded-[2px] bg-[linear-gradient(90deg,#6ef5ff,#8f7cff,#ff5ac8)]"
+                  className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-[linear-gradient(90deg,#6ef5ff,#8f7cff,#ff5ac8)]"
                   style={{ scaleX: progress }}
                 />
               </span>
@@ -195,7 +206,7 @@ export function NavIsland() {
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
             >
               <span
-                className="grid size-9 shrink-0 place-items-center rounded-[7px]"
+                className="grid size-9 shrink-0 place-items-center rounded-[32%]"
                 style={{ background: `color-mix(in srgb, ${notice.accent ?? "#6ef5ff"} 22%, transparent)`, color: notice.accent ?? "#6ef5ff" }}
               >
                 {notice.icon === "terminal" ? <Terminal size={18} /> : notice.icon === "message" ? <MessageSquare size={18} /> : <Check size={18} />}
@@ -227,7 +238,7 @@ export function NavIsland() {
                       <Link
                         href={n.href}
                         onClick={() => setOpen(false)}
-                        className={`group flex h-full flex-col justify-between rounded-[7px] p-3 transition-colors ${
+                        className={`group flex h-full flex-col justify-between rounded-[26px] p-3 transition-colors ${
                           active ? "bg-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,.2)]" : "bg-white/[0.05] hover:bg-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,.08)]"
                         }`}
                       >
@@ -244,11 +255,11 @@ export function NavIsland() {
               <div className="mt-2 flex items-center gap-2">
                 <a
                   href={SITE.storeUrl}
-                  className="flex h-10 flex-1 items-center justify-center gap-2 rounded-[7px] bg-white text-[13.5px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff]"
+                  className="flex h-10 flex-1 items-center justify-center gap-2 rounded-[26px] bg-white text-[13.5px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff]"
                 >
                   Get it from the Microsoft Store <ArrowUpRight size={15} />
                 </a>
-                <span className="hidden h-10 items-center rounded-[7px] bg-white/[0.05] px-3 font-mono text-[11.5px] text-white/55 sm:flex">
+                <span className="hidden h-10 items-center rounded-[26px] bg-white/[0.05] px-3 font-mono text-[11.5px] text-white/55 sm:flex">
                   v{SITE.version}
                 </span>
               </div>

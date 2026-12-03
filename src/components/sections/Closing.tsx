@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
@@ -8,9 +8,8 @@ import { Reveal } from "@/components/fx/Reveal";
 import { SplitReveal } from "@/components/fx/Split";
 import { ShaderGradient } from "@/components/fx/ShaderGradient";
 import { VelocityMarquee } from "@/components/fx/VelocityMarquee";
-import { useLiquidGlass } from "@/components/fx/LiquidGlass";
 import { SITE } from "@/lib/site";
-import { StoreButton } from "./Hero";
+import { StoreButton } from "@/components/StoreButton";
 
 /* ---------------------------------------------------------------- Velocity band */
 
@@ -83,7 +82,7 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="relative py-[clamp(80px,10vw,140px)]" data-island="Questions" data-tone="deep">
+    <section className="relative py-[clamp(64px,8vw,112px)]" id="faq" data-island="Questions" data-tone="deep">
       <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <div className="eyebrow">Questions</div>
@@ -105,14 +104,14 @@ export function Faq() {
             const isOpen = open === i;
             return (
               <Reveal key={f.q} delay={i * 0.04}>
-                <div className={`glass rounded-[7px] ${isOpen ? "glass-thick" : "glass-thin"}`}>
+                <div className={`glass rounded-[26px] ${isOpen ? "glass-thick" : "glass-thin"}`}>
                   <button
                     onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
                     className="group flex w-full items-center justify-between gap-6 px-5 py-4 text-left text-[clamp(16px,1.4vw,18px)] font-medium"
                   >
                     <span className="transition-colors group-hover:text-cyan">{f.q}</span>
-                    <span className={`grid size-8 shrink-0 place-items-center rounded-[7px] transition-colors ${isOpen ? "bg-white text-[#0a0b1d]" : "bg-white/[0.08]"}`}>
+                    <span className={`grid size-8 shrink-0 place-items-center rounded-[32%] transition-colors ${isOpen ? "bg-white text-[#0a0b1d]" : "bg-white/[0.08]"}`}>
                       <motion.span animate={{ rotate: isOpen ? 45 : 0 }} transition={{ type: "spring", stiffness: 300, damping: 20 }} className="grid place-items-center">
                         <Plus size={16} />
                       </motion.span>
@@ -144,22 +143,24 @@ export function Faq() {
 /* ---------------------------------------------------------------- Final call to action */
 
 export function FinalCta() {
-  const card = useRef<HTMLDivElement>(null);
-  useLiquidGlass(card, { radius: 7, band: 26, scale: 52, blur: 26 });
   return (
     <section className="relative isolate overflow-hidden py-[clamp(110px,14vw,200px)]" data-island="Get NotchPro" data-tone="brand">
       {/* Faded in and out with a mask, so there's no seam against the page's own light. */}
       <ShaderGradient className="absolute inset-0 -z-10 [mask-image:linear-gradient(transparent,#000_30%,#000_70%,transparent)]" fade={0} />
       <div className="container-x">
-        <div ref={card} className="glass mx-auto max-w-[1040px] rounded-[7px] px-6 py-16 text-center sm:px-12 sm:py-20">
+        <div className="glass mx-auto max-w-[1040px] rounded-[26px] px-6 py-16 text-center sm:px-12 sm:py-20">
           <div className="eyebrow">NotchPro {SITE.version}</div>
           <SplitReveal className="display-lg mx-auto mt-6 max-w-[13ch]">
             Make the top of your screen <span className="accent-grad font-serif font-normal italic">useful.</span>
           </SplitReveal>
           <Reveal delay={0.2}>
-            <p className="mx-auto mt-6 max-w-[46ch] text-[clamp(16px,1.5vw,19px)] text-ink/75">
-              One purchase, updates through the Microsoft Store. {SITE.requirements}.
-            </p>
+            <div className="mx-auto mt-7 flex max-w-[640px] flex-wrap justify-center gap-2">
+              {["Windows 10 (2004+) & 11", "One-time purchase", "Updates included", "No account", "~0.2% CPU at rest", "Local API"].map((c) => (
+                <span key={c} className="rounded-full bg-white/[0.08] px-3.5 py-1.5 text-[13px] text-ink/80 shadow-[inset_0_1px_0_rgba(255,255,255,.1)]">
+                  {c}
+                </span>
+              ))}
+            </div>
           </Reveal>
           <Reveal delay={0.3}>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">

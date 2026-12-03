@@ -56,7 +56,7 @@ export default function DevelopersPage() {
             </div>
           </nav>
 
-          <article className="prose-np glass glass-dark max-w-[860px] rounded-[7px] p-6 sm:p-10">
+          <article className="prose-np glass glass-dark max-w-[860px] rounded-[26px] p-6 sm:p-10">
             <h2 id="start" className="!mt-0">
               Turn it on
             </h2>

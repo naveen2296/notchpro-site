@@ -12,16 +12,16 @@ import { Desktop, SCREEN, type Wallpaper } from "./DemoScreen";
 
 function Seg<T extends string>({ value, options, onChange, label }: { value: T; options: { v: T; l: string }[]; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="relative grid rounded-[7px] bg-black/25 p-1 shadow-[inset_0_1px_2px_rgba(0,0,0,.3)]" style={{ gridTemplateColumns: `repeat(${options.length},1fr)` }}>
+    <div role="radiogroup" aria-label={label} className="relative grid rounded-[26px] bg-black/25 p-1 shadow-[inset_0_1px_2px_rgba(0,0,0,.3)]" style={{ gridTemplateColumns: `repeat(${options.length},1fr)` }}>
       {options.map((o) => (
         <button
           key={o.v}
           role="radio"
           aria-checked={value === o.v}
           onClick={() => onChange(o.v)}
-          className={clsx("relative h-8 rounded-[6px] text-[13px] transition-colors", value === o.v ? "text-[#0a0b1d]" : "text-ink/60 hover:text-ink")}
+          className={clsx("relative h-8 rounded-[18px] text-[13px] transition-colors", value === o.v ? "text-[#0a0b1d]" : "text-ink/60 hover:text-ink")}
         >
-          {value === o.v && <motion.span layoutId={`seg-${label}`} className="absolute inset-0 rounded-[6px] bg-white" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+          {value === o.v && <motion.span layoutId={`seg-${label}`} className="absolute inset-0 rounded-[18px] bg-white" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
           <span className="relative">{o.l}</span>
         </button>
       ))}
@@ -70,12 +70,12 @@ function Controls({
               title={t.name}
               onClick={() => setTi(i)}
               className={clsx(
-                "relative aspect-[4/3] rounded-[6px] transition-transform duration-300 hover:-translate-y-0.5",
+                "relative aspect-[4/3] rounded-[18px] transition-transform duration-300 hover:-translate-y-0.5",
                 i === ti ? "ring-2 ring-white ring-offset-2 ring-offset-transparent" : "ring-1 ring-white/15",
               )}
               style={{ background: `linear-gradient(${t.angle + 90}deg, ${t.bg}, ${t.grad})` }}
             >
-              <span className="absolute bottom-1.5 right-1.5 size-[8px] rounded-[2px]" style={{ background: t.accent }} />
+              <span className="absolute bottom-1.5 right-1.5 size-[8px] rounded-full" style={{ background: t.accent }} />
             </button>
           ))}
         </div>
@@ -117,7 +117,7 @@ export function ThemeStudio() {
   const props = { ti, setTi, shape, setShape, radius, setRadius, glass, setGlass, wall, setWall };
 
   return (
-    <section className="relative py-[clamp(80px,10vw,140px)]" data-island="Make it yours" data-tone="pink">
+    <section className="relative py-[clamp(64px,8vw,112px)]" id="themes" data-island="Make it yours" data-tone="pink">
       <div
         aria-hidden
         className="absolute inset-0 -z-10 transition-[background] duration-700"
@@ -133,8 +133,7 @@ export function ThemeStudio() {
           </div>
           <Reveal delay={0.1}>
             <p className="max-w-[44ch] text-[16.5px] leading-relaxed text-ink/65">
-              Seven dark themes and six light ones, frosted glass, gradients or your own picture, size, shape and corners.
-              Settings shows a live preview, just like this one. Go on, play.
+              Seven dark, six light. Go on, play with it.
             </p>
           </Reveal>
         </div>
@@ -147,13 +146,13 @@ export function ThemeStudio() {
                 <Desktop state={{ mode: "open", tab }} theme={theme} wallpaper={wall} shape={shape} radius={radius} glass={glass === "on"} onTab={setTab} />
               </div>
             </FitScale>
-            <div className="glass glass-dark right-6 z-10 mt-4 w-full rounded-[7px] lg:absolute lg:top-[33%] lg:mt-0 lg:w-[360px]">
+            <div className="glass glass-dark right-6 z-10 mt-4 w-full rounded-[26px] lg:absolute lg:top-[33%] lg:mt-0 lg:w-[360px]">
               {/* A Windows 11-style title bar: NotchPro is a Windows app. */}
               <div className="flex items-center gap-2 border-b border-white/10 py-2.5 pl-5 pr-3">
                 <span className="text-[12.5px] text-ink/70">NotchPro Settings › Appearance</span>
                 <span aria-hidden className="ml-auto flex items-center gap-4 pr-1 text-[13px] leading-none text-ink/45">
                   <span>—</span>
-                  <span className="inline-block size-[10px] rounded-[2px] border border-current" />
+                  <span className="inline-block size-[10px] rounded-[3px] border border-current" />
                   <span>✕</span>
                 </span>
               </div>

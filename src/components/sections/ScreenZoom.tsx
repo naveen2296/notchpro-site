@@ -11,12 +11,12 @@ import { Desktop, SCREEN } from "./DemoScreen";
 // island opens on it, and scrolling walks it through its tabs while a glass caption explains each one.
 
 const STEPS: { tab: PanelTab; kicker: string; title: string; body: string }[] = [
-  { tab: "home", kicker: "Home", title: "A Home page you arrange", body: "Pick from 22 cards: clock, weather, now playing, volume, Bluetooth, calendar, screen time and more. Drag them around and resize them on a simple grid." },
-  { tab: "music", kicker: "Music", title: "Your music, right at the top", body: "Spotify, YouTube Music, Apple Music, your browser or any Windows player. Album art, scrubbing, per-app volume and synced lyrics." },
-  { tab: "controls", kicker: "Controls", title: "Quick settings, quicker", body: "Brightness and volume, Wi-Fi, Bluetooth, Night light, Focus and Mute, plus a Battery, Balanced or Performance switch." },
-  { tab: "clipboard", kicker: "Clipboard & shelf", title: "Everything you copied", body: "Search your clipboard history, even text inside screenshots, read on your PC. Password managers are skipped. Drop files on the shelf for later." },
-  { tab: "pdf", kicker: "PDF Studio", title: "33 PDF tools, built in", body: "Merge, split, compress, convert, organize, sign, protect and more, on your PC. A 1,500-page file opens at once." },
-  { tab: "meetings", kicker: "Meetings", title: "Notes from your calls", body: "Record a meeting when you choose to. It's transcribed on your PC by Whisper, with a written summary and the action items." },
+  { tab: "home", kicker: "Home", title: "A Home page you arrange", body: "22 cards you arrange: clock, music, sound, Bluetooth and more." },
+  { tab: "music", kicker: "Music", title: "Your music, right at the top", body: "Any player. Album art, scrubbing and synced lyrics." },
+  { tab: "controls", kicker: "Controls", title: "Quick settings, quicker", body: "Wi-Fi, Bluetooth, Night light, Focus and power, one click each." },
+  { tab: "clipboard", kicker: "Clipboard & shelf", title: "Everything you copied", body: "Search everything you copied, even text in screenshots." },
+  { tab: "pdf", kicker: "PDF Studio", title: "33 PDF tools, built in", body: "Merge, compress, convert, sign. A 1,500-page file opens at once." },
+  { tab: "meetings", kicker: "Meetings", title: "Notes from your calls", body: "Recorded when you say so, transcribed on your PC." },
 ];
 
 export function ScreenZoom() {
@@ -74,7 +74,7 @@ export function ScreenZoom() {
   const state: IslandState = step < 0 ? { mode: "activity", kind: "music" } : { mode: "open", tab: manual ?? s.tab };
 
   return (
-    <section ref={section} id="tour" className="relative" data-island="The tour" data-tone="teal">
+    <section ref={section} id="tour"  className="relative" data-island="The tour" data-tone="teal">
       <div ref={stage} className="relative h-[100svh] overflow-hidden">
         <div ref={heading} className="pointer-events-none absolute inset-x-0 top-[9vh] z-10 text-center">
           <div className="eyebrow">Point at it. It opens.</div>
@@ -95,7 +95,7 @@ export function ScreenZoom() {
 
         {/* The caption floats over the wallpaper like a macOS panel. */}
         <div ref={caption} className="absolute bottom-[clamp(16px,6vh,64px)] left-1/2 z-20 w-[min(560px,calc(100vw-32px))] -translate-x-1/2 opacity-0 lg:left-[clamp(24px,5vw,80px)] lg:translate-x-0">
-          <div className="glass glass-thick rounded-[7px] p-5 sm:p-6">
+          <div className="glass glass-thick rounded-[26px] p-5 sm:p-6">
             <div className="flex items-center justify-between">
               <span className="eyebrow !text-[11px]">{s.kicker}</span>
               <span className="font-mono text-[11px] text-ink/45">
@@ -108,9 +108,9 @@ export function ScreenZoom() {
             </div>
             <div className="mt-5 flex gap-1.5">
               {STEPS.map((x, i) => (
-                <span key={x.tab} className="h-[3px] flex-1 overflow-hidden rounded-[2px] bg-white/15">
+                <span key={x.tab} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/15">
                   <span
-                    className="block h-full rounded-[2px] bg-[linear-gradient(90deg,#6ef5ff,#8f7cff,#ff5ac8)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
+                    className="block h-full rounded-full bg-[linear-gradient(90deg,#6ef5ff,#8f7cff,#ff5ac8)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
                     style={{ transform: `scaleX(${i <= step ? 1 : 0})`, transformOrigin: "left" }}
                   />
                 </span>

@@ -52,7 +52,7 @@ export default function SupportPage() {
           {CARDS.map(({ I, t, b, cta, spot }, i) => (
             <Reveal key={t} delay={i * 0.08}>
               <Spotlight className="flex h-full flex-col p-6" color={spot}>
-                <span className="grid size-10 place-items-center rounded-[7px] bg-white/[0.06]">
+                <span className="grid size-10 place-items-center rounded-[32%] bg-white/[0.06]">
                   <I size={19} />
                 </span>
                 <h2 className="mt-5 text-[18px] font-semibold tracking-tight">{t}</h2>
@@ -62,7 +62,7 @@ export default function SupportPage() {
                     {cta.l} →
                   </Link>
                 ) : (
-                  <a href={cta.href} className="mt-6 inline-flex h-10 w-fit items-center gap-1.5 rounded-[7px] bg-white px-4 text-[14px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff]">
+                  <a href={cta.href} className="mt-6 inline-flex h-10 w-fit items-center gap-1.5 rounded-[26px] bg-white px-4 text-[14px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff]">
                     {cta.l} <ArrowUpRight size={15} />
                   </a>
                 )}

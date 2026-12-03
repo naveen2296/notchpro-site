@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Ambient } from "@/components/fx/Ambient";
 import { Cursor } from "@/components/fx/Cursor";
 import { Intro } from "@/components/fx/Intro";
+import { SitePalette } from "@/components/palette/SitePalette";
 
 // Fonts are downloaded at build time and served from this site: visitors' browsers never contact Google.
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -55,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen">
         <a
           href="#main"
-          className="fixed left-3 top-3 z-[70] -translate-y-20 rounded-[7px] bg-white px-4 py-2 text-sm font-semibold text-black transition focus:translate-y-0"
+          className="fixed left-3 top-3 z-[70] -translate-y-20 rounded-[26px] bg-white px-4 py-2 text-sm font-semibold text-black transition focus:translate-y-0"
         >
           Skip to content
         </a>
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <Cursor />
         <NavIsland />
+        <SitePalette />
         <main id="main">{children}</main>
         <Footer />
         <div className="grain" aria-hidden />

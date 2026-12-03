@@ -53,7 +53,7 @@ export function TiltCard({
         qy.current?.(0);
       }}
     >
-      <div ref={inner} className={clsx(glass, "relative h-full overflow-hidden rounded-[7px] [transform-style:preserve-3d]")} style={{ ["--spot" as string]: color }}>
+      <div ref={inner} className={clsx(glass, "relative h-full overflow-hidden rounded-[26px] [transform-style:preserve-3d]")} style={{ ["--spot" as string]: color }}>
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-500 group-hover/tilt:opacity-100"
@@ -61,7 +61,7 @@ export function TiltCard({
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 z-[2] rounded-[7px] opacity-0 transition-opacity duration-500 group-hover/tilt:opacity-100"
+          className="pointer-events-none absolute inset-0 z-[2] rounded-[26px] opacity-0 transition-opacity duration-500 group-hover/tilt:opacity-100"
           style={{
             padding: 1,
             background: "radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgba(var(--spot),.75), transparent 70%)",

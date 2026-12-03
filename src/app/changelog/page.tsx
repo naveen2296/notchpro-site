@@ -32,14 +32,14 @@ export default function ChangelogPage() {
                     </a>
                     <div className="mt-1 text-[13.5px] text-ink/50">{fmtReleaseDate(r.date)}</div>
                     {i === 0 && (
-                      <span className="mt-3 inline-block rounded-[5px] bg-[linear-gradient(100deg,#6ef5ff,#8f7cff)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0a0b1d]">
+                      <span className="mt-3 inline-block rounded-[12px] bg-[linear-gradient(100deg,#6ef5ff,#8f7cff)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0a0b1d]">
                         LATEST
                       </span>
                     )}
                   </div>
                 </Reveal>
                 <Reveal delay={0.05}>
-                  <article className="glass glass-thin rounded-[7px] p-6 sm:p-8">
+                  <article className="glass glass-thin rounded-[26px] p-6 sm:p-8">
                     <h2 className="text-[clamp(24px,2.8vw,34px)] font-semibold leading-tight tracking-[-0.03em]">{r.title}</h2>
                     <div className="prose-np mt-2 max-w-[78ch]" dangerouslySetInnerHTML={{ __html: r.html }} />
                   </article>

@@ -24,7 +24,7 @@ export function PageHero({
       <ShaderGradient className="absolute inset-0 -z-10 opacity-75 [mask-image:linear-gradient(#000_40%,transparent)]" />
       <Link href="/" className="absolute left-[clamp(16px,3vw,36px)] top-5 hidden items-center gap-2.5 text-[15px] font-semibold md:flex">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/icon.svg")} alt="" width={28} height={28} className="rounded-[6px]" />
+        <img src={asset("/icon.svg")} alt="" width={28} height={28} className="rounded-[18px]" />
         NotchPro
       </Link>
       <div className="container-x">

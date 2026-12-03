@@ -87,7 +87,7 @@ export function Terminal() {
   }, [inView, shown, code.length]);
 
   return (
-    <div ref={ref} className="glass glass-dark overflow-hidden rounded-[7px]" data-cursor="native">
+    <div ref={ref} className="glass glass-dark overflow-hidden rounded-[26px]" data-cursor="native">
       <div className="flex items-center gap-1 border-b border-white/[0.08] bg-white/[0.03] px-2 py-1.5">
         {SNIPPETS.map((s, i) => (
           <button
@@ -97,9 +97,9 @@ export function Terminal() {
               setShown(SNIPPETS[i].code.length);
               setRan(false);
             }}
-            className={clsx("relative h-8 rounded-[6px] px-3 text-[12.5px] transition-colors", i === tab ? "text-white" : "text-white/45 hover:text-white/75")}
+            className={clsx("relative h-8 rounded-[18px] px-3 text-[12.5px] transition-colors", i === tab ? "text-white" : "text-white/45 hover:text-white/75")}
           >
-            {i === tab && <motion.span layoutId="term-tab" className="absolute inset-0 rounded-[6px] bg-white/[0.08]" />}
+            {i === tab && <motion.span layoutId="term-tab" className="absolute inset-0 rounded-[18px] bg-white/[0.08]" />}
             <span className="relative">{s.label}</span>
           </button>
         ))}
@@ -109,7 +109,7 @@ export function Terminal() {
             setCopied(true);
             window.setTimeout(() => setCopied(false), 1400);
           }}
-          className="ml-auto grid size-8 place-items-center rounded-[6px] text-white/50 transition hover:bg-white/[0.06] hover:text-white"
+          className="ml-auto grid size-8 place-items-center rounded-[32%] text-white/50 transition hover:bg-white/[0.06] hover:text-white"
           aria-label="Copy snippet"
         >
           {copied ? <Check size={14} className="text-mint" /> : <Copy size={14} />}
@@ -126,7 +126,7 @@ export function Terminal() {
             notifyIsland(SNIPPETS[tab].notice);
             setRan(true);
           }}
-          className="inline-flex h-9 items-center gap-2 rounded-[7px] bg-white px-3.5 text-[13px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff] active:scale-[.97]"
+          className="inline-flex h-9 items-center gap-2 rounded-[26px] bg-white px-3.5 text-[13px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff] active:scale-[.97]"
         >
           <Play size={13} className="fill-current" /> Run
         </button>
@@ -137,7 +137,7 @@ export function Terminal() {
 
 export function DevSection() {
   return (
-    <section className="relative py-[clamp(80px,10vw,140px)]" data-island="For developers" data-tone="teal">
+    <section className="relative py-[clamp(64px,8vw,112px)]" id="dev" data-island="For developers" data-tone="teal">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_50%_at_75%_50%,rgba(255,90,200,.14),transparent_70%)]" />
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center">
         <div>
@@ -149,15 +149,13 @@ export function DevSection() {
           </SplitReveal>
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-[52ch] text-[clamp(16px,1.4vw,18px)] leading-relaxed text-ink/65">
-              A local HTTP API that only listens on your own PC (127.0.0.1), off until you switch it on, with a token per
-              install. Send notices and live activities from CI, scripts or AI agents, and answer Claude Code&apos;s
-              permission requests from the notch.
+              A local API on 127.0.0.1 for CI, scripts and AI agents. Press Run.
             </p>
           </Reveal>
           <Reveal delay={0.25}>
             <ul className="mt-8 grid gap-2 font-mono text-[12.5px] text-ink/70 sm:grid-cols-2">
               {["POST /v1/notify", "POST /v1/activity", "DELETE /v1/activity/{id}", "POST /v1/claude", "POST /v1/codex", "POST /v1/shell"].map((e) => (
-                <li key={e} className="glass glass-thin rounded-[6px] px-3 py-2">
+                <li key={e} className="glass glass-thin rounded-[18px] px-3 py-2">
                   <span className="text-pink">{e.split(" ")[0]}</span> {e.split(" ")[1]}
                 </li>
               ))}

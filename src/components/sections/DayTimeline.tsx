@@ -67,7 +67,7 @@ function Stage({ state }: { state: IslandState }) {
   const size = state.mode === "notice" ? ACTIVITY_SIZE.notice : state.mode === "activity" ? ACTIVITY_SIZE[state.kind] : { w: 900, h: 318 };
   return (
     <div
-      className="relative overflow-hidden rounded-[6px] border border-white/[0.06]"
+      className="relative overflow-hidden rounded-[18px] border border-white/[0.06]"
       style={{ background: "radial-gradient(90% 120% at 50% 0%, rgba(58,40,140,.6), transparent 70%), radial-gradient(60% 80% at 100% 100%, rgba(16,120,150,.45), transparent 70%), linear-gradient(180deg,#0e1030,#080918)" }}
       data-cursor="native"
     >
@@ -97,7 +97,7 @@ export function DayTimeline() {
 
   const m = MOMENTS[active];
   return (
-    <section ref={section} className="relative py-[clamp(80px,10vw,140px)]" data-island="A day with NotchPro" data-tone="amber">
+    <section ref={section} id="day" className="relative py-[clamp(64px,8vw,112px)]" data-island="A day with NotchPro" data-tone="amber">
       <div className="container-x">
         <div className="eyebrow">A day with NotchPro</div>
         <SplitReveal className="display-lg mt-5 max-w-[15ch]">
@@ -107,7 +107,7 @@ export function DayTimeline() {
         <div className="mt-16 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div className="hidden lg:block">
             <div className="sticky top-[22vh]">
-              <div className="glass glass-thick rounded-[7px] p-8">
+              <div className="glass glass-thick rounded-[26px] p-8">
                 <div className="eyebrow !text-[11px]">Now</div>
                 <div className="relative mt-3 h-[clamp(84px,9vw,132px)] overflow-hidden">
                   <AnimatePresence mode="popLayout" initial={false}>
@@ -123,9 +123,9 @@ export function DayTimeline() {
                     </motion.div>
                   </AnimatePresence>
                 </div>
-                <div className="mt-6 h-[3px] overflow-hidden rounded-[2px] bg-white/10">
+                <div className="mt-6 h-[3px] overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-[2px] bg-[linear-gradient(90deg,#ffb36b,#ff5ac8,#8f7cff)] transition-[width] duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
+                    className="h-full rounded-full bg-[linear-gradient(90deg,#ffb36b,#ff5ac8,#8f7cff)] transition-[width] duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
                     style={{ width: `${((active + 1) / MOMENTS.length) * 100}%` }}
                   />
                 </div>
@@ -144,19 +144,18 @@ export function DayTimeline() {
               <li key={x.time} data-moment className="relative">
                 <span
                   aria-hidden
-                  className="absolute -left-8 top-6 size-[19px] rounded-[5px] border transition-all duration-500 lg:-left-10 lg:size-[27px] lg:rounded-[7px]"
+                  className="absolute -left-8 top-6 size-[19px] rounded-[32%] border transition-all duration-500 lg:-left-10 lg:size-[27px] lg:rounded-[26px]"
                   style={{
                     background: i <= active ? "linear-gradient(135deg,#ffb36b,#ff5ac8)" : "rgba(10,11,29,.9)",
                     borderColor: i <= active ? "transparent" : "rgba(255,255,255,.15)",
                     boxShadow: i === active ? "0 0 24px rgba(255,90,200,.6)" : "none",
                   }}
                 />
-                <div className="glass rounded-[7px] p-2">
+                <div className="glass rounded-[26px] p-2">
                   <Stage state={x.state} />
                   <div className="p-4 pb-3">
                     <div className="font-mono text-[12.5px] text-amber/90">{x.time}</div>
                     <h3 className="mt-1 text-[20px] font-semibold tracking-[-0.025em]">{x.title}</h3>
-                    <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink/60">{x.body}</p>
                   </div>
                 </div>
               </li>

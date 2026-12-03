@@ -14,7 +14,7 @@ export default function NotFound() {
         <p className="mx-auto mt-6 max-w-[44ch] text-[17px] text-ink/65">
           This page tucked itself away, like the island when you move the mouse off it.
         </p>
-        <Link href="/" className="mt-9 inline-flex h-12 items-center rounded-[7px] bg-white px-5 text-[15px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff]">
+        <Link href="/" className="mt-9 inline-flex h-12 items-center rounded-[26px] bg-white px-5 text-[15px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff]">
           Back to the home page
         </Link>
       </div>

@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { scrollVelocity } from "./SmoothScroll";
+import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 
 /** Giant rows of words that drift on their own, speed up and lean with the scroll. */
 export function VelocityMarquee({ rows }: { rows: string[][] }) {
@@ -14,9 +13,12 @@ export function VelocityMarquee({ rows }: { rows: string[][] }) {
       const state = tracks.map((t, i) => ({ el: t, x: 0, dir: i % 2 ? 1 : -1, w: t.scrollWidth / 2 }));
       const skew = gsap.quickTo(tracks, "skewX", { duration: 0.6, ease: "power3" });
       const onResize = () => state.forEach((s) => (s.w = s.el.scrollWidth / 2));
+      let vel = 0;
+      const st = ScrollTrigger.create({ trigger: root.current, start: "top bottom", end: "bottom top", onUpdate: (self) => (vel = self.getVelocity() / 60) });
       window.addEventListener("resize", onResize);
       const tick = () => {
-        const v = scrollVelocity();
+        const v = vel;
+        vel *= 0.92;
         const boost = Math.min(18, Math.abs(v) * 0.6);
         state.forEach((s) => {
           s.x += s.dir * (0.6 + boost) * (v < 0 ? -1 : 1);
@@ -29,6 +31,7 @@ export function VelocityMarquee({ rows }: { rows: string[][] }) {
       gsap.ticker.add(tick);
       return () => {
         gsap.ticker.remove(tick);
+        st.kill();
         window.removeEventListener("resize", onResize);
       };
     },
@@ -48,7 +51,7 @@ export function VelocityMarquee({ rows }: { rows: string[][] }) {
                   }`}
                 >
                   {w}
-                  <span className="mx-[0.3em] inline-block h-[0.14em] w-[0.5em] translate-y-[-0.28em] rounded-[3px] bg-[linear-gradient(90deg,#6ef5ff,#ff5ac8)] align-middle" />
+                  <span className="mx-[0.3em] inline-block h-[0.14em] w-[0.5em] translate-y-[-0.28em] rounded-full bg-[linear-gradient(90deg,#6ef5ff,#ff5ac8)] align-middle" />
                 </span>
               ))}
             </div>

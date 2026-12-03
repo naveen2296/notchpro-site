@@ -35,7 +35,7 @@ export function Footer() {
         <div>
           <Link href="/" className="inline-flex items-center gap-3 text-[17px] font-semibold">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/icon.svg")} alt="" width={34} height={34} className="rounded-[7px]" />
+            <img src={asset("/icon.svg")} alt="" width={34} height={34} className="rounded-[26px]" />
             NotchPro
           </Link>
           <p className="mt-4 max-w-[34ch] text-[14.5px] leading-relaxed text-muted">

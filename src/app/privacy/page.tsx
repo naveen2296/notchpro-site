@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <PageHero eyebrow="Privacy policy" title="Your data stays on your PC." accent={["your", "PC."]} meta="Last updated: 27 November 2026" />
       <section className="pb-28" data-tone="deep">
         <div className="container-x">
-          <div className="glass glass-dark max-w-[920px] rounded-[7px] p-6 sm:p-10">
+          <div className="glass glass-dark max-w-[920px] rounded-[26px] p-6 sm:p-10">
             <div className="prose-np" dangerouslySetInnerHTML={{ __html: html }} />
           </div>
         </div>

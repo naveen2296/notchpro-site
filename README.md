@@ -2,13 +2,16 @@
 
 The product site for NotchPro, the Dynamic Island for Windows: https://naveen2296.github.io/notchpro-site/
 
-Built with Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, GSAP (ScrollTrigger, SplitText),
-three.js with React Three Fiber and drei (the 3D glass island in the hero), Motion and Lenis. The island you see on the
-site is drawn in code from the app's real themes and layout, so it never shows anyone's personal data.
+Built with Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, GSAP (ScrollTrigger, SplitText) and
+Motion. The island you see on the site is drawn in code from the app's real themes and layout, so it never shows
+anyone's personal data.
 
-Design system (src/app/globals.css): Apple-style glass (`.glass`, `.glass-thin`, `.glass-thick`, `.glass-dark`), with
-Liquid Glass edge refraction in Chromium (`useLiquidGlass`), over an ambient colour field that changes tone per section
-(`data-tone` on a section, see `Ambient.tsx`). Inter Tight is bundled for the 3D wordmark (`public/fonts`, OFL).
+- **The hero is a notch playground** (`src/components/playground`): tap or drag activities onto the island, hover to
+  expand, click or pull down to open, scroll on it for volume, drop a file on it.
+- **Command palette** (`src/components/palette`): Ctrl+Shift+Space, Ctrl+K or `/` drives the island, jumps around the
+  site, switches themes and does sums.
+- **Design system** (`src/app/globals.css`): painted glass (`.glass` and tiers; `.frost` adds a real blur on small
+  surfaces) over an ambient light that crossfades per section (`data-tone`, see `Ambient.tsx`). Soft corners throughout.
 
 ## Run it
 

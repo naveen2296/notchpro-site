@@ -39,13 +39,12 @@ export function Intro() {
         setShow(false);
       },
     });
-    tl.fromTo(pill.current, { y: -60, width: 44, height: 30 }, { y: 0, duration: 0.7, ease: "expo.out" })
-      .to(pill.current, { width: 260, duration: 0.8, ease: "expo.inOut" }, 0.35)
-      .to(counter, { v: 100, duration: 1.3, ease: "power2.inOut", onUpdate: () => num.current && (num.current.textContent = String(Math.round(counter.v)).padStart(3, "0")) }, 0.5)
-      .to(pill.current, { width: "100vw", height: "100vh", borderBottomLeftRadius: 0, borderBottomRightRadius: 0, duration: 0.9, ease: "expo.inOut" }, 1.85)
-      .to(num.current, { opacity: 0, duration: 0.2 }, 1.85)
-      .add(finish, 2.35)
-      .to(root.current, { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "expo.inOut" }, 2.35);
+    tl.fromTo(pill.current, { y: -60, width: 44, height: 30 }, { y: 0, duration: 0.55, ease: "expo.out" })
+      .to(pill.current, { width: 260, duration: 0.6, ease: "expo.inOut" }, 0.25)
+      .to(counter, { v: 100, duration: 0.85, ease: "power2.inOut", onUpdate: () => num.current && (num.current.textContent = String(Math.round(counter.v)).padStart(3, "0")) }, 0.35)
+      .to(num.current, { opacity: 0, duration: 0.15 }, 1.2)
+      .add(finish, 1.3)
+      .to(root.current, { opacity: 0, duration: 0.5, ease: "power2.out" }, 1.3);
     return () => {
       tl.kill();
     };
@@ -66,7 +65,7 @@ export function Intro() {
           boxShadow: "inset 0 -1px 0 rgba(255,255,255,.12), 0 20px 60px -10px rgba(143,124,255,.5)",
         }}
       >
-        <span className="h-[3px] w-[38px] rounded-[2px] bg-white/70" />
+        <span className="h-[3px] w-[38px] rounded-full bg-white/70" />
         <span ref={num} className="font-mono text-[12px] tabular-nums text-white/80">
           000
         </span>

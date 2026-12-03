@@ -52,7 +52,7 @@ type Props = {
   className?: string;
 };
 
-function Header({ tab, onTab }: { tab: PanelTab; onTab?: (t: PanelTab) => void }) {
+export function IslandHeader({ tab, onTab }: { tab: PanelTab; onTab?: (t: PanelTab) => void }) {
   const now = useNow();
   return (
     <div className="flex h-[62px] items-center gap-1 px-4">
@@ -66,12 +66,12 @@ function Header({ tab, onTab }: { tab: PanelTab; onTab?: (t: PanelTab) => void }
                 e.stopPropagation();
                 onTab?.(id);
               }}
-              className="relative flex w-[62px] flex-col items-center gap-[3px] rounded-[7px] py-1.5 text-[11px] transition-colors"
+              className="relative flex w-[62px] flex-col items-center gap-[3px] rounded-[16px] py-1.5 text-[11px] transition-colors"
               style={{ color: active ? "var(--is-accent)" : "var(--is-fg2)" }}
               aria-pressed={active}
             >
               {active && (
-                <motion.span layoutId="tab-bg" className="absolute inset-0 rounded-[7px]" style={{ background: "var(--is-tint)" }} transition={SPRING} />
+                <motion.span layoutId="tab-bg" className="absolute inset-0 rounded-[16px]" style={{ background: "var(--is-tint)" }} transition={SPRING} />
               )}
               <Icon size={17} className="relative" />
               <span className="relative">{label}</span>
@@ -87,7 +87,7 @@ function Header({ tab, onTab }: { tab: PanelTab; onTab?: (t: PanelTab) => void }
         <span className="text-[12.5px] tabular-nums" style={{ color: "var(--is-fg2)" }}>
           {fmtShortDate(now)} {fmtTime(now)}
         </span>
-        <span className="flex items-center gap-2.5 rounded-[7px] px-2.5 py-1.5" style={{ background: "var(--is-card2)", color: "var(--is-fg2)" }}>
+        <span className="flex items-center gap-2.5 rounded-[16px] px-2.5 py-1.5" style={{ background: "var(--is-card2)", color: "var(--is-fg2)" }}>
           {[Zap, Pencil, Pin, SquareArrowOutUpRight, Settings].map((I, i) => (
             <I key={i} size={14} />
           ))}
@@ -129,8 +129,8 @@ export function ProductIsland({ state, theme = DEFAULT_THEME, shape = "notch", r
         boxShadow: theme.light
           ? "0 30px 70px -24px rgba(20,20,60,.45), 0 0 0 1px rgba(20,20,60,.08)"
           : "0 30px 80px -20px rgba(0,0,0,.8), inset 0 -1px 0 rgba(255,255,255,.06), 0 0 0 1px rgba(255,255,255,.05)",
-        backdropFilter: glass ? "blur(26px) saturate(185%)" : undefined,
-        WebkitBackdropFilter: glass ? "blur(26px) saturate(185%)" : undefined,
+        // No live blur on these replicas: they sit on smooth wallpapers, and a moving blurred layer is what
+        // makes scrolling stutter. The see-through gradient gives the same look.
         overflow: "hidden",
         position: "relative",
         fontFamily: '"Segoe UI Variable Text", "Segoe UI", var(--font-sans)',
@@ -153,7 +153,7 @@ export function ProductIsland({ state, theme = DEFAULT_THEME, shape = "notch", r
         >
           {state.mode === "open" ? (
             <div className="flex h-full flex-col">
-              <Header tab={state.tab} onTab={onTab} />
+              <IslandHeader tab={state.tab} onTab={onTab} />
               <div className="min-h-0 flex-1 px-4 pb-4">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div

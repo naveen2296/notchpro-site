@@ -163,7 +163,7 @@ export default function FeaturesPage() {
       >
         <nav aria-label="Feature groups" className="mt-10 flex flex-wrap gap-2">
           {GROUPS.map((g) => (
-            <a key={g.id} href={`#${g.id}`} className="glass flex h-9 items-center gap-2 rounded-[7px] px-3.5 text-[13.5px] text-ink/80 transition hover:bg-white/10 hover:text-white">
+            <a key={g.id} href={`#${g.id}`} className="glass flex h-9 items-center gap-2 rounded-[26px] px-3.5 text-[13.5px] text-ink/80 transition hover:bg-white/10 hover:text-white">
               <g.I size={14} /> {g.title}
             </a>
           ))}
@@ -177,7 +177,7 @@ export default function FeaturesPage() {
               <Reveal>
                 <div className="lg:sticky lg:top-28">
                   <span
-                    className="grid size-12 place-items-center rounded-[7px]"
+                    className="grid size-12 place-items-center rounded-[32%]"
                     style={{ background: `rgba(${g.color},.12)`, color: `rgb(${g.color})`, boxShadow: `inset 0 0 0 1px rgba(${g.color},.25)` }}
                   >
                     <g.I size={22} />
@@ -205,7 +205,7 @@ export default function FeaturesPage() {
       <section className="py-10">
         <div className="container-x">
           <Reveal>
-            <div className="glass glass-thin flex items-start gap-4 rounded-[7px] p-6 text-[14.5px] leading-relaxed text-ink/65">
+            <div className="glass glass-thin flex items-start gap-4 rounded-[26px] p-6 text-[14.5px] leading-relaxed text-ink/65">
               <Bot size={20} className="mt-0.5 shrink-0 text-ink/40" />
               <p>
                 Some features use a program you may already have: Office conversions use Microsoft Word or LibreOffice, the

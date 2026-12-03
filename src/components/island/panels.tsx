@@ -58,7 +58,7 @@ const IconBtn = ({ children, active, onClick, label }: { children: React.ReactNo
       e.stopPropagation();
       onClick?.();
     }}
-    className="grid size-8 place-items-center rounded-[7px] transition hover:brightness-125"
+    className="grid size-8 place-items-center rounded-[32%] transition hover:brightness-125"
     style={active ? { background: "var(--is-accent)", color: "#fff" } : { background: "var(--is-card2)" }}
   >
     {children}
@@ -128,7 +128,7 @@ function HomePanel() {
             {bri}
           </span>
         </div>
-        <div className="flex items-center justify-between rounded-[7px] px-3 py-2 text-[12.5px]" style={{ background: "var(--is-card2)" }}>
+        <div className="flex items-center justify-between rounded-[16px] px-3 py-2 text-[12.5px]" style={{ background: "var(--is-card2)" }}>
           <span className="flex items-center gap-2">
             <Headphones size={14} /> Buds Pro
           </span>
@@ -150,7 +150,7 @@ function HomePanel() {
           { I: Keyboard, n: "Keys", s: "Connected", b: 100 },
           { I: Mouse, n: "Travel mouse", s: "Connected", b: 41 },
         ].map(({ I, n, s, b }) => (
-          <div key={n} className="flex items-center gap-2.5 rounded-[7px] px-2.5 py-2" style={{ background: "var(--is-card2)" }}>
+          <div key={n} className="flex items-center gap-2.5 rounded-[16px] px-2.5 py-2" style={{ background: "var(--is-card2)" }}>
             <I size={15} />
             <div className="min-w-0 flex-1 leading-tight">
               <div className="truncate text-[12.5px] font-medium">{n}</div>
@@ -158,8 +158,8 @@ function HomePanel() {
                 {s} · {b}%
               </div>
             </div>
-            <div className="h-[8px] w-[16px] rounded-[2px] p-[1.5px]" style={{ boxShadow: "inset 0 0 0 1px var(--is-fg3)" }}>
-              <div className="h-full rounded-[1px]" style={{ width: `${b}%`, background: b < 50 ? "#ffd60a" : "#30d158" }} />
+            <div className="h-[8px] w-[16px] rounded-full p-[1.5px]" style={{ boxShadow: "inset 0 0 0 1px var(--is-fg3)" }}>
+              <div className="h-full rounded-full" style={{ width: `${b}%`, background: b < 50 ? "#ffd60a" : "#30d158" }} />
             </div>
           </div>
         ))}
@@ -225,7 +225,7 @@ function MusicPanel() {
               e.stopPropagation();
               setPlaying((p) => !p);
             }}
-            className="grid size-11 place-items-center rounded-[7px] text-white transition hover:scale-105"
+            className="grid size-11 place-items-center rounded-[32%] text-white transition hover:scale-105"
             style={{ background: "var(--is-accent)" }}
           >
             {playing ? <Pause size={20} /> : <Play size={20} />}
@@ -267,7 +267,7 @@ function MusicPanel() {
 
 function VSlider({ value, icon }: { value: number; icon: React.ReactNode }) {
   return (
-    <div className="relative flex w-[78px] flex-col items-center justify-between overflow-hidden rounded-[7px] py-3" style={{ background: "var(--is-card2)" }}>
+    <div className="relative flex w-[78px] flex-col items-center justify-between overflow-hidden rounded-[16px] py-3" style={{ background: "var(--is-card2)" }}>
       <div className="absolute inset-x-0 bottom-0 transition-[height] duration-500" style={{ height: `${value}%`, background: "var(--is-fg)", opacity: 0.92 }} />
       <span className="relative z-10 text-[13px] font-semibold mix-blend-difference text-white">{value}%</span>
       <span className="relative z-10 mix-blend-difference text-white">{icon}</span>
@@ -302,13 +302,13 @@ function ControlsPanel() {
                   e.stopPropagation();
                   if (k !== "battery") setOn((o) => ({ ...o, [k]: !o[k] }));
                 }}
-                className="flex flex-col items-start justify-between rounded-[7px] p-3 text-left transition-colors duration-300"
+                className="flex flex-col items-start justify-between rounded-[16px] p-3 text-left transition-colors duration-300"
                 style={{
                   background: active ? (green ? "color-mix(in srgb,#30d158 26%,transparent)" : "var(--is-tint)") : "var(--is-card2)",
                 }}
               >
                 <span
-                  className="grid size-7 place-items-center rounded-[6px] transition-colors"
+                  className="grid size-7 place-items-center rounded-[32%] transition-colors"
                   style={{ background: active ? (green ? "#30d158" : "var(--is-accent)") : "var(--is-card2)", color: active ? "#fff" : undefined }}
                 >
                   <I size={15} />
@@ -324,9 +324,9 @@ function ControlsPanel() {
           })}
         </div>
       </div>
-      <div className="relative grid h-[38px] grid-cols-3 rounded-[7px] p-1" style={{ background: "var(--is-card2)" }}>
+      <div className="relative grid h-[38px] grid-cols-3 rounded-[16px] p-1" style={{ background: "var(--is-card2)" }}>
         <div
-          className="absolute inset-y-1 w-[calc((100%-8px)/3)] rounded-[6px] transition-transform duration-500 ease-[cubic-bezier(.34,1.4,.64,1)]"
+          className="absolute inset-y-1 w-[calc((100%-8px)/3)] rounded-[12px] transition-transform duration-500 ease-[cubic-bezier(.34,1.4,.64,1)]"
           style={{ left: 4, transform: `translateX(${mode * 100}%)`, background: "var(--is-fg)", opacity: 0.95 }}
         />
         {["Battery", "Balanced", "Performance"].map((m, i) => (
@@ -361,7 +361,7 @@ function ClipboardPanel() {
     <div className="grid h-full grid-cols-[1.5fr_1fr] gap-2.5">
       <Card className="flex flex-col gap-2 p-3">
         <label
-          className="flex items-center gap-2 rounded-[7px] px-3 py-2 text-[12.5px]"
+          className="flex items-center gap-2 rounded-[16px] px-3 py-2 text-[12.5px]"
           style={{ background: "var(--is-card2)" }}
           onClick={(e) => e.stopPropagation()}
         >
@@ -376,8 +376,8 @@ function ClipboardPanel() {
           />
         </label>
         {items.map(({ I, t, s, pin, swatch }) => (
-          <div key={t} className="flex items-center gap-2.5 rounded-[7px] px-2.5 py-[7px] transition hover:brightness-125" style={{ background: "var(--is-card2)" }}>
-            {swatch ? <span className="size-[15px] rounded-[4px]" style={{ background: swatch }} /> : <I size={15} style={muted} />}
+          <div key={t} className="flex items-center gap-2.5 rounded-[16px] px-2.5 py-[7px] transition hover:brightness-125" style={{ background: "var(--is-card2)" }}>
+            {swatch ? <span className="size-[15px] rounded-[7px]" style={{ background: swatch }} /> : <I size={15} style={muted} />}
             <div className="min-w-0 flex-1 leading-tight">
               <div className="truncate text-[12.5px]">{t}</div>
               <div className="text-[10.5px]" style={faint}>
@@ -406,13 +406,13 @@ function ClipboardPanel() {
             { I: FileArchive, n: "photos.zip", c: "#ffd166" },
             { I: Presentation, n: "pitch.pptx", c: "#ff9f0a" },
           ].map(({ I, n, c }) => (
-            <div key={n} className="flex flex-col items-center gap-1.5 rounded-[7px] px-1 py-3" style={{ background: "var(--is-card2)" }}>
+            <div key={n} className="flex flex-col items-center gap-1.5 rounded-[16px] px-1 py-3" style={{ background: "var(--is-card2)" }}>
               <I size={22} style={{ color: c }} />
               <span className="w-full truncate text-center text-[10.5px]">{n}</span>
             </div>
           ))}
         </div>
-        <div className="grid flex-1 place-items-center rounded-[7px] border border-dashed text-center text-[11.5px]" style={{ borderColor: "var(--is-fg3)", ...faint }}>
+        <div className="grid flex-1 place-items-center rounded-[16px] border border-dashed text-center text-[11.5px]" style={{ borderColor: "var(--is-fg3)", ...faint }}>
           <span className="flex flex-col items-center gap-1">
             <Upload size={15} /> Drop files on the notch
           </span>
@@ -435,14 +435,14 @@ function PdfPanel() {
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="absolute h-[110px] w-[84px] rounded-[5px] bg-white shadow-[0_8px_24px_rgba(0,0,0,.35)]"
+              className="absolute h-[110px] w-[84px] rounded-[10px] bg-white shadow-[0_8px_24px_rgba(0,0,0,.35)]"
               style={{ left: 18 + i * 22, top: 8 - i * 4, transform: `rotate(${(i - 1) * 7}deg)`, zIndex: i }}
             >
-              <div className="m-2 h-[5px] w-[60%] rounded-[2px] bg-[#c9cbe0]" />
+              <div className="m-2 h-[5px] w-[60%] rounded-full bg-[#c9cbe0]" />
               {[0, 1, 2, 3, 4].map((r) => (
-                <div key={r} className="mx-2 mt-1.5 h-[3px] rounded-[2px] bg-[#e4e5f0]" style={{ width: `${70 - r * 7}%` }} />
+                <div key={r} className="mx-2 mt-1.5 h-[3px] rounded-full bg-[#e4e5f0]" style={{ width: `${70 - r * 7}%` }} />
               ))}
-              <div className="mx-2 mt-2 h-[26px] rounded-[3px]" style={{ background: i === 2 ? "var(--is-accent)" : "#eef0f7", opacity: i === 2 ? 0.75 : 1 }} />
+              <div className="mx-2 mt-2 h-[26px] rounded-full" style={{ background: i === 2 ? "var(--is-accent)" : "#eef0f7", opacity: i === 2 ? 0.75 : 1 }} />
             </div>
           ))}
         </div>
@@ -466,7 +466,7 @@ function PdfPanel() {
               key={t}
               onMouseEnter={() => setHover(t)}
               onMouseLeave={() => setHover(null)}
-              className="grid place-items-center rounded-[7px] text-[12.5px] font-medium transition-all duration-200 hover:-translate-y-0.5"
+              className="grid place-items-center rounded-[16px] text-[12.5px] font-medium transition-all duration-200 hover:-translate-y-0.5"
               style={{ background: hover === t ? "var(--is-tint)" : "var(--is-card2)", color: hover === t ? "var(--is-accent)" : undefined }}
             >
               {t}
@@ -504,7 +504,7 @@ function MeetingsPanel() {
             {Array.from({ length: 18 }).map((_, i) => (
               <span
                 key={i}
-                className="block h-full w-[2px] origin-center rounded-[1px]"
+                className="block h-full w-[2px] origin-center rounded-full"
                 style={{ background: "var(--is-accent)", animation: `eq ${0.6 + (i % 4) / 7}s ease-in-out ${i * 0.05}s infinite` }}
               />
             ))}
@@ -533,7 +533,7 @@ function MeetingsPanel() {
         </div>
         {["Launch once the Store review passes", "Alex: release notes tonight", "Priya: screenshots by Thursday"].map((s, i) => (
           <div key={s} className="flex items-start gap-2 text-[12.5px] leading-snug" style={{ opacity: n > i + 2 ? 1 : 0.35, transition: "opacity .5s" }}>
-            <span className="mt-[7px] h-[3px] w-[8px] shrink-0 rounded-[2px]" style={{ background: "var(--is-accent)" }} />
+            <span className="mt-[7px] h-[3px] w-[8px] shrink-0 rounded-full" style={{ background: "var(--is-accent)" }} />
             {s}
           </div>
         ))}
@@ -568,8 +568,8 @@ function TimerPanel() {
         <div className="mt-1 font-mono text-[64px] font-semibold leading-none tracking-tight tabular-nums">
           {String(Math.floor(s / 60)).padStart(2, "0")}:{String(s % 60).padStart(2, "0")}
         </div>
-        <div className="relative mt-5 h-[8px] rounded-[3px]" style={{ background: "var(--is-track)" }}>
-          <div className="absolute inset-y-0 left-0 rounded-[3px] transition-[width] duration-1000 ease-linear" style={{ width: `${pct}%`, background: "var(--is-accent)" }} />
+        <div className="relative mt-5 h-[8px] rounded-full" style={{ background: "var(--is-track)" }}>
+          <div className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-1000 ease-linear" style={{ width: `${pct}%`, background: "var(--is-accent)" }} />
           <span className="absolute -top-[22px] text-[16px] transition-[left] duration-1000 ease-linear" style={{ left: `calc(${pct}% - 9px)` }}>
             {mascots[mascot]}
           </span>
@@ -580,7 +580,7 @@ function TimerPanel() {
         <div className="mt-3 flex flex-1 items-end gap-2">
           {[3, 5, 2, 6, 4, 7, 3].map((h, i) => (
             <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
-              <div className="w-full rounded-[3px]" style={{ height: `${h * 12}px`, background: i === 5 ? "var(--is-accent)" : "var(--is-card2)" }} />
+              <div className="w-full rounded-full" style={{ height: `${h * 12}px`, background: i === 5 ? "var(--is-accent)" : "var(--is-card2)" }} />
               <span className="text-[10px]" style={faint}>
                 {"MTWTFSS"[i]}
               </span>
@@ -613,22 +613,22 @@ function DesktopsPanel() {
             e.stopPropagation();
             setCur(i);
           }}
-          className="flex flex-col gap-2 rounded-[7px] p-3 text-left transition-all"
+          className="flex flex-col gap-2 rounded-[16px] p-3 text-left transition-all"
           style={{ background: "var(--is-card)", boxShadow: cur === i ? "inset 0 0 0 2px var(--is-accent)" : "inset 0 0 0 1px var(--is-line)" }}
         >
           <div className="flex items-center justify-between text-[12.5px] font-semibold">
             Desktop {i + 1} · {d.n}
             {cur === i && (
-              <span className="rounded-[4px] px-1.5 py-0.5 text-[10px] text-white" style={{ background: "var(--is-accent)" }}>
+              <span className="rounded-[7px] px-1.5 py-0.5 text-[10px] text-white" style={{ background: "var(--is-accent)" }}>
                 Current
               </span>
             )}
           </div>
-          <div className="relative flex-1 overflow-hidden rounded-[5px]" style={{ background: "linear-gradient(135deg,#3a288c55,#10789655)" }}>
+          <div className="relative flex-1 overflow-hidden rounded-[10px]" style={{ background: "linear-gradient(135deg,#3a288c55,#10789655)" }}>
             {d.w.map(([x, y, w, h], j) => (
               <div
                 key={j}
-                className={clsx("absolute rounded-[3px] shadow-[0_4px_12px_rgba(0,0,0,.3)]")}
+                className={clsx("absolute rounded-full shadow-[0_4px_12px_rgba(0,0,0,.3)]")}
                 style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`, background: "var(--is-solid)", boxShadow: "inset 0 0 0 1px var(--is-line)" }}
               >
                 <div className="h-[6px] rounded-t-[3px]" style={{ background: "var(--is-card2)" }} />

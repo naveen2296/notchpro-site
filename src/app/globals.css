@@ -46,6 +46,17 @@
   --amb-4: #6ef5ff;
 }
 
+@property --room-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3a288c;
+}
+@property --room-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #107896;
+}
+
 * {
   border-color: var(--color-line);
 }
@@ -80,21 +91,7 @@ h3,
 :focus-visible {
   outline: 2px solid var(--color-cyan);
   outline-offset: 3px;
-  border-radius: 5px;
-}
-
-/* Custom cursor (Cursor.tsx) on precise pointers; text fields keep the I-beam. */
-html.has-cursor,
-html.has-cursor a,
-html.has-cursor button,
-html.has-cursor [role="button"],
-html.has-cursor [role="slider"],
-html.has-cursor label {
-  cursor: none;
-}
-html.has-cursor input,
-html.has-cursor textarea {
-  cursor: text;
+  border-radius: 10px;
 }
 
 /* The first-visit intro (Intro.tsx) never shows twice, or for reduced motion. */
@@ -105,18 +102,6 @@ html[data-intro-seen] .intro {
   .intro {
     display: none;
   }
-}
-
-/* Lenis smooth scrolling. */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-.lenis [data-lenis-prevent] {
-  overscroll-behavior: contain;
 }
 
 /* ================================================================================================
@@ -130,11 +115,12 @@ html.lenis body {
     --g-sat: 190%;
     position: relative;
     isolation: isolate;
+    /* Painted frost: the look of glass without a live blur, so scrolling stays smooth. Add .frost to blur
+       what's really behind (only on small or fixed surfaces: the menu, the dock, overlays). */
     background:
       radial-gradient(120% 80% at 10% 0%, rgb(255 255 255 / calc(var(--g-a) * 0.9)), transparent 60%),
-      linear-gradient(165deg, rgb(255 255 255 / calc(var(--g-a) + 0.04)), rgb(255 255 255 / calc(var(--g-a) * 0.45)) 60%, rgb(255 255 255 / calc(var(--g-a) * 0.7)));
-    backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(1.06);
-    -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(1.06);
+      linear-gradient(165deg, rgb(255 255 255 / calc(var(--g-a) + 0.04)), rgb(255 255 255 / calc(var(--g-a) * 0.45)) 60%, rgb(255 255 255 / calc(var(--g-a) * 0.7))),
+      rgb(10 11 28 / 0.35);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.26),
       inset 0 -1px 0 rgb(255 255 255 / 0.05),
@@ -155,6 +141,10 @@ html.lenis body {
     mask-composite: exclude;
     pointer-events: none;
   }
+  .frost {
+    backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(1.06);
+    -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(1.06);
+  }
   .glass-thin {
     --g-a: 0.06;
     --g-blur: 18px;
@@ -168,7 +158,7 @@ html.lenis body {
   .glass-dark {
     background:
       radial-gradient(120% 80% at 10% 0%, rgb(255 255 255 / 0.07), transparent 60%),
-      linear-gradient(165deg, rgb(14 15 34 / 0.62), rgb(8 9 24 / 0.5));
+      linear-gradient(165deg, rgb(14 15 34 / 0.72), rgb(8 9 24 / 0.62));
   }
 
   /* Buttons: a solid primary (Apple's filled style) and a glass secondary. */
@@ -178,9 +168,9 @@ html.lenis body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    height: 52px;
-    padding: 0 22px;
-    border-radius: 7px;
+    height: 54px;
+    padding: 0 26px;
+    border-radius: 999px;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -331,9 +321,8 @@ html.lenis body {
   position: fixed;
   inset: -50%;
   z-index: 60;
-  opacity: 0.045;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 1.2s steps(6) infinite;
 }
 @keyframes grain {
   0% { transform: translate(0, 0); }
@@ -441,7 +430,7 @@ html.lenis body {
   background: rgb(110 245 255 / 0.08);
   border: 1px solid rgb(110 245 255 / 0.12);
   padding: 0.12em 0.4em;
-  border-radius: 5px;
+  border-radius: 8px;
 }
 .prose-np pre {
   margin: 1.2em 0;
@@ -492,7 +481,7 @@ html.lenis body {
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
-  border-radius: 7px;
+  border-radius: 22px;
   padding: 22px 24px;
   margin: 0 0 28px;
 }
@@ -510,8 +499,8 @@ html.lenis body {
 .prose-np .chip {
   border: 1px solid var(--color-line-2);
   background: rgb(255 255 255 / 0.06);
-  border-radius: 6px;
-  padding: 4px 10px;
+  border-radius: 999px;
+  padding: 4px 12px;
   font-size: 13px;
   color: var(--color-ink);
 }
@@ -524,7 +513,7 @@ html.lenis body {
   border: 1px solid var(--color-line);
   background: rgb(255 255 255 / 0.03);
   backdrop-filter: blur(18px);
-  border-radius: 7px;
+  border-radius: 22px;
   padding: 18px 22px;
   margin: 0 0 8px;
 }
@@ -546,7 +535,7 @@ html.lenis body {
   border: 1px solid var(--color-line);
   background: rgb(255 255 255 / 0.025);
   backdrop-filter: blur(18px);
-  border-radius: 7px;
+  border-radius: 22px;
   margin: 1.2em 0;
 }
 .prose-np .table-box table {

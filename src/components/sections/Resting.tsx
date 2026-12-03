@@ -33,7 +33,7 @@ export function Resting() {
   const face = FACES[pick === "turns" ? turn : pick];
 
   return (
-    <section className="relative overflow-hidden py-[clamp(80px,10vw,140px)]" data-island="Resting faces" data-tone="teal">
+    <section className="relative overflow-hidden py-[clamp(64px,8vw,112px)]" data-island="Resting faces" data-tone="teal">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_80%_50%,rgba(16,120,150,.25),transparent_70%)]" />
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div>
@@ -55,7 +55,7 @@ export function Resting() {
                 role="radio"
                 aria-checked={pick === "turns"}
                 onClick={() => setPick("turns")}
-                className={`h-9 rounded-[7px] px-3.5 text-[13.5px] font-medium transition ${
+                className={`h-9 rounded-[26px] px-3.5 text-[13.5px] font-medium transition ${
                   pick === "turns" ? "bg-white text-[#0a0b1d]" : "glass glass-thin text-ink/80"
                 }`}
               >
@@ -67,7 +67,7 @@ export function Resting() {
                   role="radio"
                   aria-checked={pick === i}
                   onClick={() => setPick(i)}
-                  className={`h-9 rounded-[7px] px-3.5 text-[13.5px] transition ${
+                  className={`h-9 rounded-[26px] px-3.5 text-[13.5px] transition ${
                     pick === i ? "bg-white text-[#0a0b1d]" : "glass glass-thin text-ink/80"
                   }`}
                 >
@@ -80,7 +80,7 @@ export function Resting() {
 
         <Reveal delay={0.1}>
           <div
-            className="glass relative flex aspect-[16/11] justify-center overflow-hidden rounded-[7px]"
+            className="glass relative flex aspect-[16/11] justify-center overflow-hidden rounded-[26px]"
             data-cursor="native"
             style={{
               background:
