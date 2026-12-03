@@ -216,7 +216,7 @@ export function Hero() {
                       return (
                         <g key={s.id}>
                           <path data-beam d={d} fill="none" stroke="url(#beam)" strokeWidth={1.2} strokeDasharray="600" />
-                          <path d={d} fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth={1.6} strokeLinecap="round" strokeDasharray="2 22" style={{ animation: "beam-flow 1.6s linear infinite" }} />
+                          <path d={d} fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth={1.6} strokeLinecap="round" strokeDasharray="2 22" />
                         </g>
                       );
                     })}
