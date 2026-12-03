@@ -8,6 +8,7 @@ import { ArrowUpRight, Check, MessageSquare, Terminal } from "lucide-react";
 import { NAV, SITE, asset } from "@/lib/site";
 import { onIslandNotice } from "@/lib/islandBus";
 import type { Notice } from "@/components/island/activities";
+import { useLiquidGlass } from "@/components/fx/LiquidGlass";
 
 // The site's navigation is a NotchPro island: it hugs the top edge, shows where you are and how far you've
 // read, opens into the menu when you point at it, and pops notices (try "Run" in the developer section).
@@ -58,6 +59,8 @@ export function NavIsland() {
   const closeTimer = useRef<number | undefined>(undefined);
   const noticeTimer = useRef<number | undefined>(undefined);
   const root = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  useLiquidGlass(navRef, { radius: 18, band: 16, scale: 34, blur: 24 });
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
@@ -121,6 +124,7 @@ export function NavIsland() {
   return (
     <div ref={root} className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3">
       <motion.nav
+        ref={navRef}
         aria-label="Main"
         onPointerEnter={enter}
         onPointerLeave={leave}
@@ -135,10 +139,13 @@ export function NavIsland() {
         transition={SPRING}
         className="pointer-events-auto relative overflow-hidden text-[#f2f3fb]"
         style={{
-          background: "linear-gradient(180deg, rgba(8,9,22,.92), rgba(12,13,32,.88))",
-          backdropFilter: "blur(22px) saturate(160%)",
-          WebkitBackdropFilter: "blur(22px) saturate(160%)",
-          boxShadow: "0 18px 50px -12px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(255,255,255,.05)",
+          // Liquid glass: see-through, frosted and saturated, with a bright lower rim where light catches it.
+          background:
+            "radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.08), transparent 60%), linear-gradient(180deg, rgba(16,17,40,.58), rgba(12,13,32,.46))",
+          backdropFilter: "blur(24px) saturate(200%) brightness(1.05)",
+          WebkitBackdropFilter: "blur(24px) saturate(200%) brightness(1.05)",
+          boxShadow:
+            "0 24px 60px -18px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,255,255,.28), inset 1px 0 0 rgba(255,255,255,.08), inset -1px 0 0 rgba(255,255,255,.08), inset 0 -14px 24px -18px rgba(180,170,255,.35)",
         }}
       >
         <AnimatePresence mode="popLayout" initial={false}>
@@ -221,7 +228,7 @@ export function NavIsland() {
                         href={n.href}
                         onClick={() => setOpen(false)}
                         className={`group flex h-full flex-col justify-between rounded-[7px] p-3 transition-colors ${
-                          active ? "bg-white/[0.1]" : "bg-white/[0.04] hover:bg-white/[0.08]"
+                          active ? "bg-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,.2)]" : "bg-white/[0.05] hover:bg-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,.08)]"
                         }`}
                       >
                         <span className="flex items-center justify-between text-[14px] font-semibold">

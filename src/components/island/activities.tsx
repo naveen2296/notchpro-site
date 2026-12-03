@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import {
   AlarmClock,
+  CalendarDays,
+  FileText,
+  Mic,
   ArrowDown,
   BatteryCharging,
   Check,
@@ -42,7 +45,7 @@ export type ActivityKind =
   | "shell"
   | "reminder";
 
-export type Notice = { title: string; message?: string; accent?: string; icon?: "check" | "terminal" | "message" };
+export type Notice = { title: string; message?: string; accent?: string; icon?: "check" | "terminal" | "message" | "calendar" | "mic" | "pdf" };
 
 /** The collapsed island's size for each activity, in px (the app grows the pill to fit what it shows). */
 export const ACTIVITY_SIZE: Record<ActivityKind | "notice", { w: number; h: number }> = {
@@ -287,7 +290,8 @@ function ShellActivity() {
 
 export function NoticeContent({ notice }: { notice: Notice }) {
   const accent = notice.accent ?? "var(--is-accent)";
-  const Icon = notice.icon === "terminal" ? Terminal : notice.icon === "message" ? MessageSquare : Check;
+  const Icon =
+    notice.icon === "terminal" ? Terminal : notice.icon === "message" ? MessageSquare : notice.icon === "calendar" ? CalendarDays : notice.icon === "mic" ? Mic : notice.icon === "pdf" ? FileText : Check;
   return (
     <Row>
       <span

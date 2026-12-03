@@ -2,8 +2,13 @@
 
 The product site for NotchPro, the Dynamic Island for Windows: https://naveen2296.github.io/notchpro-site/
 
-Built with Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, Motion and Lenis. The island you
-see on the site is drawn in code from the app's real themes and layout, so it never shows anyone's personal data.
+Built with Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, GSAP (ScrollTrigger, SplitText),
+three.js with React Three Fiber and drei (the 3D glass island in the hero), Motion and Lenis. The island you see on the
+site is drawn in code from the app's real themes and layout, so it never shows anyone's personal data.
+
+Design system (src/app/globals.css): Apple-style glass (`.glass`, `.glass-thin`, `.glass-thick`, `.glass-dark`), with
+Liquid Glass edge refraction in Chromium (`useLiquidGlass`), over an ambient colour field that changes tone per section
+(`data-tone` on a section, see `Ambient.tsx`). Inter Tight is bundled for the 3D wordmark (`public/fonts`, OFL).
 
 ## Run it
 

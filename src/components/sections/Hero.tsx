@@ -1,30 +1,41 @@
 "use client";
 
 import { useRef } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ShaderGradient } from "@/components/fx/ShaderGradient";
-import { SplitWords } from "@/components/fx/Reveal";
+import { gsap, useGSAP, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
+import { SplitReveal } from "@/components/fx/Split";
 import { Magnetic } from "@/components/fx/Magnetic";
-import { FitScale } from "@/components/island/FitScale";
+import { useLiquidGlass } from "@/components/fx/LiquidGlass";
+import { INTRO_DONE, introFinished } from "@/components/fx/Intro";
 import { scrollToTarget } from "@/components/fx/SmoothScroll";
-import { DemoScreen, SCREEN } from "./DemoScreen";
-import { SITE, asset } from "@/lib/site";
+import { SITE } from "@/lib/site";
+import { useClientValue } from "@/lib/useClient";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+let webglCache: boolean | undefined;
+function hasWebGL() {
+  if (webglCache === undefined) {
+    try {
+      const c = document.createElement("canvas");
+      webglCache = !!(c.getContext("webgl2") || c.getContext("webgl"));
+    } catch {
+      webglCache = false;
+    }
+  }
+  return webglCache;
+}
+
+const HeroScene = dynamic(() => import("@/components/hero3d/HeroScene"), { ssr: false });
 
 export function StoreButton({ className = "", label = "Get it from the Microsoft Store" }: { className?: string; label?: string }) {
   return (
     <Magnetic>
-      <a
-        href={SITE.storeUrl}
-        className={`group relative inline-flex h-[52px] items-center gap-3 overflow-hidden rounded-[7px] bg-white pl-4 pr-5 text-[15px] font-semibold text-[#0a0b1d] shadow-[0_10px_40px_-10px_rgba(110,245,255,.55)] transition-shadow hover:shadow-[0_14px_50px_-8px_rgba(255,90,200,.6)] ${className}`}
-      >
+      <a href={SITE.storeUrl} className={`btn btn-primary group ${className}`} data-cursor="Buy">
         <span
           aria-hidden
-          className="absolute inset-0 -z-0 bg-[linear-gradient(100deg,transparent_30%,rgba(110,245,255,.35)_50%,transparent_70%)]"
-          style={{ animation: "sweep 3.2s ease-in-out infinite" }}
+          className="absolute inset-0 bg-[linear-gradient(100deg,transparent_30%,rgba(110,245,255,.4)_50%,transparent_70%)]"
+          style={{ animation: "sweep 3.4s ease-in-out infinite" }}
         />
         <svg aria-hidden viewBox="0 0 23 23" className="relative size-[18px]">
           <path fill="#f25022" d="M1 1h10v10H1z" />
@@ -33,104 +44,106 @@ export function StoreButton({ className = "", label = "Get it from the Microsoft
           <path fill="#ffb900" d="M12 12h10v10H12z" />
         </svg>
         <span className="relative">{label}</span>
-        <ArrowUpRight size={17} className="relative transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowUpRight size={17} className="relative transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>
     </Magnetic>
   );
 }
 
+function GlassChip({ children, href }: { children: React.ReactNode; href: string }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  useLiquidGlass(ref, { radius: 7, band: 14, scale: 30, blur: 16 });
+  return (
+    <Link ref={ref} href={href} className="glass glass-thin group inline-flex items-center gap-2.5 rounded-[7px] py-1.5 pl-1.5 pr-3.5 text-[13px] text-ink/90">
+      {children}
+    </Link>
+  );
+}
+
+/** Shown where WebGL isn't available: the same composition in CSS, with a frosted pill over the wordmark. */
+function FallbackScene() {
+  return (
+    <div className="absolute inset-0 grid place-items-center overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_25%_35%,rgba(58,40,140,.9),transparent_70%),radial-gradient(50%_45%_at_80%_40%,rgba(16,120,150,.8),transparent_70%),radial-gradient(40%_40%_at_55%_75%,rgba(255,90,200,.45),transparent_70%)]" />
+      <div className="font-display text-[22vw] font-extrabold leading-none tracking-[-0.07em] text-white/90">NotchPro</div>
+      <div className="glass absolute h-[16vw] max-h-[150px] w-[52vw] max-w-[520px] rounded-[7px]" />
+    </div>
+  );
+}
+
 export function Hero() {
-  const screenRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: screenRef, offset: ["start end", "start 0.2"] });
-  const rotateX = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [26, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0.86, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [60, 0]);
-  const glow = useTransform(scrollYProgress, [0, 1], [0.2, 0.9]);
+  const section = useRef<HTMLElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
+  const progress = useRef(0);
+  const webgl = useClientValue<boolean | null>(hasWebGL, null);
+
+  useGSAP(
+    () => {
+      const reduce = prefersReducedMotion();
+      // Scroll: the island lifts away and the words drift up and fade.
+      ScrollTrigger.create({
+        trigger: section.current,
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+        onUpdate: (self) => (progress.current = reduce ? 0 : self.progress),
+      });
+      if (!reduce) {
+        gsap.to(overlay.current, {
+          yPercent: -18,
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: { trigger: section.current, start: "top top", end: "70% top", scrub: true },
+        });
+      }
+      // Entrance, after the intro.
+      const items = overlay.current!.querySelectorAll("[data-in]");
+      gsap.set(items, { y: 30, opacity: 0 });
+      const play = () => gsap.to(items, { y: 0, opacity: 1, duration: 1.3, stagger: 0.08, delay: 0.35, ease: "expo.out" });
+      if (introFinished()) play();
+      else window.addEventListener(INTRO_DONE, play, { once: true });
+    },
+    { scope: section },
+  );
 
   return (
-    <section className="relative isolate pt-[120px]" data-island="NotchPro">
-      <ShaderGradient className="absolute inset-x-0 top-0 -z-10 h-[118vh]" />
-      <div aria-hidden className="absolute inset-x-0 top-[70vh] -z-10 h-[50vh] bg-[linear-gradient(180deg,transparent,#05060f)]" />
+    <section ref={section} className="relative h-[100svh] min-h-[640px] overflow-hidden" data-island="NotchPro" data-tone="brand">
+      <div className="absolute inset-0">{webgl === null ? null : webgl ? <HeroScene progress={progress} /> : <FallbackScene />}</div>
+      {/* Fade the scene into the page and keep the text readable. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,5,13,.35)_0%,transparent_22%,transparent_55%,rgba(4,5,13,.85)_88%,#04050d)]" />
 
-      {/* Corner wordmark: the island is the menu, so this just says where you are. */}
-      <Link href="/" className="absolute left-[clamp(16px,3vw,36px)] top-5 hidden items-center gap-2.5 text-[15px] font-semibold md:flex">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/icon.svg")} alt="" width={28} height={28} className="rounded-[6px]" />
-        NotchPro
-      </Link>
-      <a
-        href={SITE.storeUrl}
-        className="glass absolute right-[clamp(16px,3vw,36px)] top-4 hidden h-10 items-center gap-1.5 rounded-[7px] px-4 text-[13.5px] font-medium transition hover:bg-white/10 md:flex"
-      >
-        Get NotchPro <ArrowUpRight size={15} />
-      </a>
-
-      <div className="container-x flex flex-col items-center text-center">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease }}>
-          <Link
-            href="/changelog"
-            className="glass group mt-8 inline-flex items-center gap-2.5 rounded-[7px] py-1.5 pl-1.5 pr-3.5 text-[13px] text-ink/85 transition hover:bg-white/10"
-          >
-            <span className="shrink-0 whitespace-nowrap rounded-[5px] bg-[linear-gradient(100deg,#6ef5ff,#8f7cff)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0a0b1d]">
-              NEW {SITE.version}
-            </span>
-            PDF Studio flies through 1,000-page files
-            <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </motion.div>
-
-        <h1 className="mt-7 max-w-[15ch] text-[clamp(46px,8.2vw,118px)] font-semibold leading-[0.95] tracking-[-0.045em]">
-          <SplitWords text="The top of your screen, finally useful." accent={["useful"]} delay={0.25} />
-        </h1>
-
-        <motion.p
-          className="mt-7 max-w-[58ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-ink/70"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.75, ease }}
-        >
-          NotchPro is a Dynamic Island for Windows. It grows when something happens and opens when you point at it:
-          music, files, clipboard, PDFs, meetings and more, one hover away.
-        </motion.p>
-
-        <motion.div
-          className="mt-9 flex flex-col items-center gap-4 sm:flex-row"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.9, ease }}
-        >
-          <StoreButton />
-          <button
-            onClick={() => scrollToTarget("#tour", 0)}
-            className="group inline-flex h-[52px] items-center gap-2 rounded-[7px] px-5 text-[15px] font-medium text-ink/85 transition hover:text-white"
-          >
-            Take the tour
-            <span className="grid size-6 place-items-center rounded-[5px] bg-white/10 transition group-hover:translate-y-0.5">↓</span>
-          </button>
-        </motion.div>
-
-        <motion.p
-          className="mt-6 font-mono text-[12px] tracking-wide text-ink/45"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.1 }}
-        >
-          Windows 10 &amp; 11 · One-time purchase · No account, no ads, no tracking
-        </motion.p>
-      </div>
-
-      <div ref={screenRef} className="container-x mt-16 pb-10 [perspective:1800px] md:mt-20">
-        <motion.div style={{ rotateX, scale, y, transformOrigin: "50% 0%" }} className="relative">
-          <motion.div
-            aria-hidden
-            className="absolute -inset-x-10 -top-10 bottom-0 -z-10 blur-[80px]"
-            style={{ opacity: glow, background: "radial-gradient(60% 50% at 50% 30%, rgba(143,124,255,.55), transparent 70%)" }}
-          />
-          <FitScale width={SCREEN.w} height={SCREEN.h}>
-            <DemoScreen />
-          </FitScale>
-        </motion.div>
+      <div ref={overlay} className="container-x pointer-events-none relative flex h-full flex-col justify-end pb-[clamp(28px,6vh,64px)]">
+        <div className="pointer-events-auto grid items-end gap-8 lg:grid-cols-[1.25fr_1fr]">
+          <div>
+            <div data-in>
+              <GlassChip href="/changelog">
+                <span className="shrink-0 rounded-[5px] bg-[linear-gradient(100deg,#6ef5ff,#8f7cff)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#07081a]">
+                  NEW {SITE.version}
+                </span>
+                PDF Studio flies through 1,000-page files
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+              </GlassChip>
+            </div>
+            <SplitReveal as="h1" onLoad type="words" stagger={0.05} delay={0.25} className="mt-6 max-w-[14ch] text-[clamp(40px,6vw,92px)] font-bold leading-[0.95] tracking-[-0.05em]">
+              The top of your screen, <span className="accent-grad font-serif font-normal italic tracking-[-0.02em]">finally useful.</span>
+            </SplitReveal>
+          </div>
+          <div className="lg:pb-2">
+            <p data-in className="max-w-[46ch] text-[clamp(16px,1.35vw,18.5px)] leading-relaxed text-ink/75">
+              NotchPro is a Dynamic Island for Windows. It grows when something happens and opens when you point at it:
+              music, files, clipboard, PDFs, meetings and more, one hover away.
+            </p>
+            <div data-in className="mt-7 flex flex-wrap items-center gap-3">
+              <StoreButton />
+              <button onClick={() => scrollToTarget("#how", 0)} className="btn btn-glass glass glass-thin" data-cursor="Tour">
+                See how it works
+              </button>
+            </div>
+            <p data-in className="mt-5 font-mono text-[11.5px] tracking-wide text-ink/45">
+              Windows 10 &amp; 11 · One-time purchase · No account, no ads, no tracking
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

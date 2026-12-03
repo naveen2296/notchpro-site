@@ -72,7 +72,7 @@ export default function SupportPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-16" data-tone="violet">
         <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <div className="eyebrow">Getting started</div>

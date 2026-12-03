@@ -5,7 +5,8 @@ import { motion } from "motion/react";
 import { ProductIsland } from "@/components/island/ProductIsland";
 import type { ActivityKind } from "@/components/island/activities";
 import { THEMES } from "@/components/island/themes";
-import { Reveal, SplitWords } from "@/components/fx/Reveal";
+import { Reveal } from "@/components/fx/Reveal";
+import { SplitReveal } from "@/components/fx/Split";
 
 const FACES: { kind: ActivityKind; label: string }[] = [
   { kind: "time", label: "Time" },
@@ -32,16 +33,16 @@ export function Resting() {
   const face = FACES[pick === "turns" ? turn : pick];
 
   return (
-    <section className="relative overflow-hidden py-[clamp(72px,9vw,128px)]" data-island="Resting faces">
+    <section className="relative overflow-hidden py-[clamp(80px,10vw,140px)]" data-island="Resting faces" data-tone="teal">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_80%_50%,rgba(16,120,150,.25),transparent_70%)]" />
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <Reveal>
             <div className="eyebrow">Resting faces</div>
           </Reveal>
-          <h2 className="mt-4 text-[clamp(34px,5vw,68px)] font-semibold leading-[1] tracking-[-0.045em]">
-            <SplitWords text="When nothing's going on, it rests your way." accent={["rests"]} />
-          </h2>
+          <SplitReveal className="display-md mt-5 max-w-[14ch]">
+            When nothing&apos;s going on, it <span className="accent-grad font-serif font-normal italic">rests</span> your way.
+          </SplitReveal>
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-[52ch] text-[clamp(16px,1.4vw,18px)] leading-relaxed text-ink/65">
               Show the time, the date, the weather, your battery or CPU. Or keep a pixel pet: a cat, dog or bunny that
@@ -55,7 +56,7 @@ export function Resting() {
                 aria-checked={pick === "turns"}
                 onClick={() => setPick("turns")}
                 className={`h-9 rounded-[7px] px-3.5 text-[13.5px] font-medium transition ${
-                  pick === "turns" ? "bg-white text-[#0a0b1d]" : "bg-white/[0.06] text-ink/75 hover:bg-white/[0.1]"
+                  pick === "turns" ? "bg-white text-[#0a0b1d]" : "glass glass-thin text-ink/80"
                 }`}
               >
                 Take turns
@@ -67,7 +68,7 @@ export function Resting() {
                   aria-checked={pick === i}
                   onClick={() => setPick(i)}
                   className={`h-9 rounded-[7px] px-3.5 text-[13.5px] transition ${
-                    pick === i ? "bg-white text-[#0a0b1d]" : "bg-white/[0.06] text-ink/75 hover:bg-white/[0.1]"
+                    pick === i ? "bg-white text-[#0a0b1d]" : "glass glass-thin text-ink/80"
                   }`}
                 >
                   {f.label}
@@ -79,7 +80,8 @@ export function Resting() {
 
         <Reveal delay={0.1}>
           <div
-            className="relative flex aspect-[16/11] justify-center overflow-hidden rounded-[7px] border border-white/[0.07]"
+            className="glass relative flex aspect-[16/11] justify-center overflow-hidden rounded-[7px]"
+            data-cursor="native"
             style={{
               background:
                 "radial-gradient(70% 60% at 30% 20%, rgba(58,40,140,.7), transparent 65%), radial-gradient(60% 60% at 90% 90%, rgba(16,120,150,.55), transparent 65%), linear-gradient(160deg,#0e1030,#0b0c22)",

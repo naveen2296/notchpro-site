@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------------------------------------
-   NotchPro design tokens. Colours come from the app icon: deep navy, violet, teal, cyan and pink.
-   Shape rule from the app: rounded rectangles with a radius of 7px or less, never circles or ovals
-   (small status dots are the exception). The island itself keeps the app's real notch shape.
+   NotchPro design system.
+   Colour: the app icon's deep navy, violet, teal, cyan and pink, glowing behind frosted glass.
+   Material: Apple-style glass (blur + saturation + a bright rim + a soft sheen). In Chromium the
+   main surfaces also bend what's behind their edges (see LiquidGlass.tsx).
+   Shape: rounded rectangles with a radius of 7px or less, never circles or ovals (the app's rule;
+   small status dots are fine). The island keeps the app's real notch shape.
    ------------------------------------------------------------------------------------------------ */
 
 @theme {
-  --color-bg: #05060f;
+  --color-bg: #04050d;
   --color-bg-2: #0a0b1d;
-  --color-ink: #eceefb;
-  --color-muted: #a3a7c6;
+  --color-ink: #f2f3fb;
+  --color-muted: #a6aacb;
   --color-faint: #6f739a;
   --color-line: rgb(255 255 255 / 0.08);
   --color-line-2: rgb(255 255 255 / 0.14);
@@ -23,12 +26,10 @@
   --color-indigo: #3a288c;
   --color-amber: #ffb36b;
 
-  --font-sans: var(--font-geist), "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), "Segoe UI Variable Display", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
   --font-serif: var(--font-instrument), "Times New Roman", serif;
-
-  --radius-ui: 7px;
-  --radius-sm: 5px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -38,7 +39,11 @@
   color-scheme: dark;
   --grad-aurora: linear-gradient(100deg, #6ef5ff 0%, #8f7cff 38%, #ff5ac8 72%, #ffb36b 100%);
   --grad-cool: linear-gradient(120deg, #6ef5ff, #8f7cff);
-  --island-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.06);
+  /* The ambient light behind the glass; Ambient.tsx tweens these per section. */
+  --amb-1: #3a288c;
+  --amb-2: #107896;
+  --amb-3: #ff5ac8;
+  --amb-4: #6ef5ff;
 }
 
 * {
@@ -52,25 +57,57 @@ html {
 }
 
 body {
-  background: var(--color-bg);
+  background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
+  font-feature-settings: "cv11", "ss01", "ss03";
   overflow-x: clip;
+  letter-spacing: -0.006em;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
 }
 
 ::selection {
-  background: rgb(143 124 255 / 0.45);
+  background: rgb(143 124 255 / 0.5);
   color: #fff;
 }
 
 :focus-visible {
   outline: 2px solid var(--color-cyan);
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
+  border-radius: 5px;
 }
 
-/* Lenis smooth scrolling (from lenis/dist/lenis.css). */
+/* Custom cursor (Cursor.tsx) on precise pointers; text fields keep the I-beam. */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role="button"],
+html.has-cursor [role="slider"],
+html.has-cursor label {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text;
+}
+
+/* The first-visit intro (Intro.tsx) never shows twice, or for reduced motion. */
+html[data-intro-seen] .intro {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+/* Lenis smooth scrolling. */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -81,11 +118,106 @@ html.lenis body {
 .lenis [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
+
+/* ================================================================================================
+   Glass
+   ================================================================================================ */
+
+@layer components {
+  .glass {
+    --g-a: 0.1;
+    --g-blur: 28px;
+    --g-sat: 190%;
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(120% 80% at 10% 0%, rgb(255 255 255 / calc(var(--g-a) * 0.9)), transparent 60%),
+      linear-gradient(165deg, rgb(255 255 255 / calc(var(--g-a) + 0.04)), rgb(255 255 255 / calc(var(--g-a) * 0.45)) 60%, rgb(255 255 255 / calc(var(--g-a) * 0.7)));
+    backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(1.06);
+    -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.26),
+      inset 0 -1px 0 rgb(255 255 255 / 0.05),
+      0 1px 2px rgb(0 0 0 / 0.25),
+      0 30px 80px -32px rgb(0 0 0 / 0.7);
+  }
+  /* The rim: brighter where light hits (top left), fading round the sides. */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.08) 32%, rgb(255 255 255 / 0.02) 58%, rgb(255 255 255 / 0.22));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass-thin {
+    --g-a: 0.06;
+    --g-blur: 18px;
+    --g-sat: 170%;
+  }
+  .glass-thick {
+    --g-a: 0.15;
+    --g-blur: 40px;
+    --g-sat: 210%;
+  }
+  .glass-dark {
+    background:
+      radial-gradient(120% 80% at 10% 0%, rgb(255 255 255 / 0.07), transparent 60%),
+      linear-gradient(165deg, rgb(14 15 34 / 0.62), rgb(8 9 24 / 0.5));
+  }
+
+  /* Buttons: a solid primary (Apple's filled style) and a glass secondary. */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      box-shadow 0.5s var(--ease-out-expo),
+      background-color 0.3s;
+  }
+  .btn-primary {
+    color: #07081a;
+    background: linear-gradient(180deg, #ffffff, #e9ebf7);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -2px 0 rgb(0 0 0 / 0.08),
+      0 10px 40px -10px rgb(110 245 255 / 0.55),
+      0 2px 6px rgb(0 0 0 / 0.3);
+    overflow: hidden;
+  }
+  .btn-primary:hover {
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -2px 0 rgb(0 0 0 / 0.08),
+      0 16px 60px -8px rgb(255 90 200 / 0.6),
+      0 2px 6px rgb(0 0 0 / 0.3);
+  }
+  .btn-glass {
+    color: var(--color-ink);
+  }
+  .btn-glass:hover {
+    --g-a: 0.16;
+  }
 }
 
-/* ---------- Utilities ---------- */
+/* ================================================================================================
+   Utilities
+   ================================================================================================ */
 
 @utility text-aurora {
   background-image: var(--grad-aurora);
@@ -103,77 +235,106 @@ html.lenis body {
   color: transparent;
 }
 
-@utility glass {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025));
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgb(255 255 255 / 0.09);
-}
-
-@utility hairline {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.06);
+/* Metallic white for big display type: brighter at the top, like light on glass. */
+@utility text-chrome {
+  background-image: linear-gradient(180deg, #ffffff 20%, #c9cbe6 70%, #8e92b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @utility container-x {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1280px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 4vw, 40px);
+  padding-inline: clamp(20px, 4vw, 44px);
 }
 
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-muted);
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(48px, 9vw, 148px);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 6.4vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(32px, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 @keyframes aurora-pan {
   from { background-position: 0% 50%; }
   to { background-position: 100% 50%; }
 }
-
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-
 @keyframes blink {
   50% { opacity: 0; }
 }
-
 @keyframes eq {
   0%, 100% { transform: scaleY(0.25); }
   50% { transform: scaleY(1); }
 }
-
 @keyframes sweep {
   from { transform: translateX(-120%); }
   to { transform: translateX(220%); }
 }
-
 @keyframes pulse-soft {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
 }
-
 @keyframes float-y {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
 }
+@keyframes drift-a {
+  0% { transform: translate3d(-10%, -6%, 0) scale(1); }
+  50% { transform: translate3d(8%, 6%, 0) scale(1.15); }
+  100% { transform: translate3d(-10%, -6%, 0) scale(1); }
+}
+@keyframes drift-b {
+  0% { transform: translate3d(8%, 4%, 0) scale(1.1); }
+  50% { transform: translate3d(-6%, -8%, 0) scale(0.95); }
+  100% { transform: translate3d(8%, 4%, 0) scale(1.1); }
+}
+@keyframes drift-c {
+  0% { transform: translate3d(0, 10%, 0) scale(1); }
+  50% { transform: translate3d(-12%, -4%, 0) scale(1.2); }
+  100% { transform: translate3d(0, 10%, 0) scale(1); }
+}
 
-/* Film grain over everything, very faint: gives flat gradients a printed feel. */
+/* Film grain: very faint, gives flat gradients a printed feel. */
 .grain {
   pointer-events: none;
   position: fixed;
   inset: -50%;
   z-index: 60;
-  opacity: 0.05;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 1.2s steps(6) infinite;
 }
-
 @keyframes grain {
   0% { transform: translate(0, 0); }
   20% { transform: translate(-3%, 2%); }
@@ -183,7 +344,28 @@ html.lenis body {
   100% { transform: translate(0, 0); }
 }
 
-/* Long-form pages (privacy, support, changelog, developers). */
+/* Gradient words that still work after SplitText wraps each word in its own box. */
+.accent-grad,
+.accent-grad div {
+  background-image: var(--grad-aurora);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.04em;
+}
+
+/* GSAP SplitText lines and words that rise out of a mask. */
+.split-line {
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* ================================================================================================
+   Long-form pages (privacy, support, changelog, developers)
+   ================================================================================================ */
+
 .prose-np {
   color: var(--color-muted);
   font-size: 16.5px;
@@ -191,11 +373,11 @@ html.lenis body {
 }
 .prose-np h2 {
   color: var(--color-ink);
-  font-size: clamp(22px, 2.4vw, 28px);
+  font-size: clamp(22px, 2.4vw, 30px);
   line-height: 1.2;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-  margin: 2.6em 0 0.7em;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  margin: 2.4em 0 0.7em;
   scroll-margin-top: 110px;
 }
 .prose-np h3 {
@@ -265,7 +447,8 @@ html.lenis body {
   margin: 1.2em 0;
   padding: 18px 20px;
   overflow-x: auto;
-  background: #070817;
+  background: rgb(6 7 20 / 0.7);
+  backdrop-filter: blur(20px);
   border: 1px solid var(--color-line);
   border-radius: 7px;
   font-size: 13.5px;
@@ -294,7 +477,7 @@ html.lenis body {
   font-weight: 600;
   font-size: 13px;
   letter-spacing: 0.02em;
-  background: rgb(255 255 255 / 0.03);
+  background: rgb(255 255 255 / 0.04);
 }
 .prose-np blockquote {
   border-left: 3px solid var(--color-violet);
@@ -302,24 +485,13 @@ html.lenis body {
   margin: 1em 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-  .grain {
-    animation: none;
-  }
-}
-
 /* Pieces of the privacy policy (content/legal/privacy.html). */
 .prose-np .summary {
-  border: 1px solid var(--color-line);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.015));
+  border: 1px solid var(--color-line-2);
+  background: linear-gradient(165deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03));
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
   border-radius: 7px;
   padding: 22px 24px;
   margin: 0 0 28px;
@@ -327,7 +499,7 @@ html.lenis body {
 .prose-np .summary p {
   margin: 0;
   color: var(--color-ink);
-  opacity: 0.85;
+  opacity: 0.88;
 }
 .prose-np .chips {
   display: flex;
@@ -337,7 +509,7 @@ html.lenis body {
 }
 .prose-np .chip {
   border: 1px solid var(--color-line-2);
-  background: rgb(255 255 255 / 0.04);
+  background: rgb(255 255 255 / 0.06);
   border-radius: 6px;
   padding: 4px 10px;
   font-size: 13px;
@@ -345,11 +517,13 @@ html.lenis body {
 }
 .prose-np .chip.yes {
   border-color: rgb(40 230 210 / 0.35);
-  background: rgb(40 230 210 / 0.08);
+  background: rgb(40 230 210 / 0.1);
   color: var(--color-mint);
 }
 .prose-np .toc {
   border: 1px solid var(--color-line);
+  background: rgb(255 255 255 / 0.03);
+  backdrop-filter: blur(18px);
   border-radius: 7px;
   padding: 18px 22px;
   margin: 0 0 8px;
@@ -370,6 +544,8 @@ html.lenis body {
 .prose-np .table-box {
   overflow-x: auto;
   border: 1px solid var(--color-line);
+  background: rgb(255 255 255 / 0.025);
+  backdrop-filter: blur(18px);
   border-radius: 7px;
   margin: 1.2em 0;
 }
@@ -404,5 +580,19 @@ html.lenis body {
     content: attr(data-l) ": ";
     color: var(--color-faint);
     font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain {
+    animation: none;
   }
 }

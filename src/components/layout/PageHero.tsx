@@ -20,9 +20,8 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden pb-14 pt-[clamp(130px,16vw,190px)]" data-island={eyebrow}>
-      <ShaderGradient className="absolute inset-0 -z-10 opacity-70" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(5,6,15,.25),#05060f_92%)]" />
+    <section className="relative isolate overflow-hidden pb-14 pt-[clamp(130px,16vw,190px)]" data-island={eyebrow} data-tone="brand">
+      <ShaderGradient className="absolute inset-0 -z-10 opacity-75 [mask-image:linear-gradient(#000_40%,transparent)]" />
       <Link href="/" className="absolute left-[clamp(16px,3vw,36px)] top-5 hidden items-center gap-2.5 text-[15px] font-semibold md:flex">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset("/icon.svg")} alt="" width={28} height={28} className="rounded-[6px]" />
@@ -32,7 +31,7 @@ export function PageHero({
         <Reveal>
           <div className="eyebrow">{eyebrow}</div>
         </Reveal>
-        <h1 className="mt-4 max-w-[18ch] text-[clamp(42px,6.8vw,96px)] font-semibold leading-[0.98] tracking-[-0.045em]">
+        <h1 className="display-lg mt-5 max-w-[16ch]">
           <SplitWords text={title} accent={accent} />
         </h1>
         {lead && (

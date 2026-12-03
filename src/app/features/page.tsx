@@ -150,6 +150,8 @@ const GROUPS: { id: string; I: typeof Music; title: string; lead: string; color:
   },
 ];
 
+const TONE: Record<string, string> = { island: "brand", music: "pink", productivity: "violet", pdf: "amber", meetings: "mint", system: "teal", developers: "deep", yours: "violet" };
+
 export default function FeaturesPage() {
   return (
     <>
@@ -170,7 +172,7 @@ export default function FeaturesPage() {
 
       <div className="pb-10">
         {GROUPS.map((g) => (
-          <section key={g.id} id={g.id} className="scroll-mt-24 py-16" data-island={g.title}>
+          <section key={g.id} id={g.id} className="scroll-mt-24 py-16" data-island={g.title} data-tone={TONE[g.id] ?? "brand"}>
             <div className="container-x grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
               <Reveal>
                 <div className="lg:sticky lg:top-28">
@@ -203,7 +205,7 @@ export default function FeaturesPage() {
       <section className="py-10">
         <div className="container-x">
           <Reveal>
-            <div className="flex items-start gap-4 rounded-[7px] border border-white/[0.07] bg-white/[0.02] p-6 text-[14.5px] leading-relaxed text-ink/60">
+            <div className="glass glass-thin flex items-start gap-4 rounded-[7px] p-6 text-[14.5px] leading-relaxed text-ink/65">
               <Bot size={20} className="mt-0.5 shrink-0 text-ink/40" />
               <p>
                 Some features use a program you may already have: Office conversions use Microsoft Word or LibreOffice, the

@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import clsx from "clsx";
 import { Bell, CalendarDays, Camera, Coffee, CornerDownLeft, EyeOff, Mail, MessageSquare, Mic, Pipette, Search, SquareArrowOutUpRight, Users } from "lucide-react";
-import { Reveal, SplitWords } from "@/components/fx/Reveal";
-import { Spotlight } from "@/components/fx/Spotlight";
+import { Reveal } from "@/components/fx/Reveal";
+import { SplitReveal } from "@/components/fx/Split";
+import { TiltCard } from "@/components/fx/TiltCard";
 
 /* ---------- Little live illustrations, one per card ---------- */
 
@@ -43,7 +44,7 @@ function Palette() {
   }, [typed, qi]);
   const done = typed.length === QUERIES[qi].q.length;
   return (
-    <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[7px] border border-white/10 bg-[#0d0f24]/90 shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]">
+    <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[7px] border border-white/10 bg-[#0d0f24]/55 backdrop-blur-xl shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]">
       <div className="flex items-center gap-2.5 border-b border-white/[0.07] px-4 py-3 text-[14px]">
         <Search size={15} className="text-white/40" />
         <span className="font-mono">
@@ -83,7 +84,7 @@ function Reminder() {
   ];
   return (
     <div className="w-full">
-      <div className="rounded-[7px] border border-white/10 bg-[#0d0f24]/90 px-4 py-3 font-mono text-[14px]">
+      <div className="rounded-[7px] border border-white/10 bg-[#0d0f24]/55 backdrop-blur-xl px-4 py-3 font-mono text-[14px]">
         {parts.map((p, i) => (
           <motion.span
             key={p.t}
@@ -184,7 +185,7 @@ function Toasts() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 300, damping: 26 }}
-                className="flex items-center gap-3 rounded-[7px] border border-white/[0.08] bg-[#11132c] px-3 py-2.5"
+                className="flex items-center gap-3 rounded-[7px] border border-white/[0.08] bg-[#11132c]/60 backdrop-blur-xl px-3 py-2.5"
               >
                 <span className="grid size-7 place-items-center rounded-[6px] text-[#0a0b1d]" style={{ background: t.c }}>
                   <t.I size={14} />
@@ -282,7 +283,7 @@ function PopOut() {
     <div className="relative h-[150px] w-full">
       <div className="absolute left-1/2 top-0 h-[30px] w-[150px] -translate-x-1/2 rounded-b-[12px] bg-[#0d0f24] shadow-[0_0_0_1px_rgba(255,255,255,.06)]" />
       <motion.div
-        className="absolute left-1/2 top-2 w-[200px] -translate-x-1/2 rounded-[7px] border border-white/10 bg-[#11132c]/95 p-3 shadow-[0_24px_50px_-16px_rgba(0,0,0,.8)] backdrop-blur"
+        className="absolute left-1/2 top-2 w-[200px] -translate-x-1/2 rounded-[7px] border border-white/10 bg-[#11132c]/60 p-3 shadow-[0_24px_50px_-16px_rgba(0,0,0,.8)] backdrop-blur"
         initial={{ y: 0, scale: 0.7, opacity: 0 }}
         whileInView={{ y: 52, scale: 1, opacity: 1, x: 40 }}
         viewport={{ once: false, amount: 0.7 }}
@@ -397,14 +398,17 @@ const ITEMS = [
 
 export function Bento() {
   return (
-    <section className="relative py-[clamp(72px,9vw,128px)]" data-island="And more">
+    <section className="relative py-[clamp(80px,10vw,140px)]" data-island="And more" data-tone="brand">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="max-w-[16ch] text-[clamp(34px,5vw,68px)] font-semibold leading-[1] tracking-[-0.045em]">
-            <SplitWords text="A hundred little things, one hover away." accent={["hover"]} />
-          </h2>
+          <div>
+            <div className="eyebrow">And a lot more</div>
+            <SplitReveal className="display-lg mt-5 max-w-[14ch]">
+              A hundred little things, one <span className="accent-grad font-serif font-normal italic">hover</span> away.
+            </SplitReveal>
+          </div>
           <Reveal delay={0.1}>
-            <p className="max-w-[40ch] text-[16px] leading-relaxed text-ink/60">
+            <p className="max-w-[40ch] text-[16.5px] leading-relaxed text-ink/65">
               The island is a home for the small jobs you do all day, so they stop costing you a window, a click or your
               focus.
             </p>
@@ -414,15 +418,17 @@ export function Bento() {
         <div className="mt-14 grid auto-rows-[minmax(300px,auto)] gap-3 md:grid-cols-3">
           {ITEMS.map(({ title, body, V, span, big }, i) => (
             <Reveal key={title} delay={(i % 3) * 0.07} className={span}>
-              <Spotlight className="flex h-full flex-col p-6">
-                <div className={clsx("flex flex-1 items-center justify-center", big ? "py-10" : "py-4")}>
-                  <V />
+              <TiltCard className="h-full" max={big ? 4 : 7}>
+                <div className="flex h-full flex-col p-6">
+                  <div className={clsx("flex flex-1 items-center justify-center", big ? "py-10" : "py-4")}>
+                    <V />
+                  </div>
+                  <div>
+                    <h3 className={clsx("font-semibold tracking-[-0.025em]", big ? "text-[26px]" : "text-[17px]")}>{title}</h3>
+                    <p className={clsx("mt-1.5 leading-relaxed text-ink/60", big ? "max-w-[46ch] text-[15.5px]" : "text-[14px]")}>{body}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className={clsx("font-semibold tracking-tight", big ? "text-[24px]" : "text-[16.5px]")}>{title}</h3>
-                  <p className={clsx("mt-1.5 leading-relaxed text-ink/55", big ? "max-w-[46ch] text-[15.5px]" : "text-[14px]")}>{body}</p>
-                </div>
-              </Spotlight>
+              </TiltCard>
             </Reveal>
           ))}
         </div>

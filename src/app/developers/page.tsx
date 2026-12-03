@@ -39,7 +39,7 @@ export default function DevelopersPage() {
         </Reveal>
       </PageHero>
 
-      <section className="pb-28 pt-10">
+      <section className="pb-28 pt-10" data-tone="teal">
         <div className="container-x grid gap-12 lg:grid-cols-[220px_1fr]">
           <nav aria-label="On this page" className="hidden lg:block">
             <div className="sticky top-28">
@@ -56,7 +56,7 @@ export default function DevelopersPage() {
             </div>
           </nav>
 
-          <article className="prose-np max-w-[820px]">
+          <article className="prose-np glass glass-dark max-w-[860px] rounded-[7px] p-6 sm:p-10">
             <h2 id="start" className="!mt-0">
               Turn it on
             </h2>

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { motion, useInView } from "motion/react";
 import clsx from "clsx";
 import { ArrowRight, Check, Copy, Play } from "lucide-react";
-import { Reveal, SplitWords } from "@/components/fx/Reveal";
+import { Reveal } from "@/components/fx/Reveal";
+import { SplitReveal } from "@/components/fx/Split";
 import { notifyIsland } from "@/lib/islandBus";
 import type { Notice } from "@/components/island/activities";
 
@@ -86,8 +87,8 @@ export function Terminal() {
   }, [inView, shown, code.length]);
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-[7px] border border-white/[0.09] bg-[#070817] shadow-[0_40px_100px_-30px_rgba(0,0,0,.9)]">
-      <div className="flex items-center gap-1 border-b border-white/[0.07] bg-white/[0.02] px-2 py-1.5">
+    <div ref={ref} className="glass glass-dark overflow-hidden rounded-[7px]" data-cursor="native">
+      <div className="flex items-center gap-1 border-b border-white/[0.08] bg-white/[0.03] px-2 py-1.5">
         {SNIPPETS.map((s, i) => (
           <button
             key={s.id}
@@ -136,16 +137,16 @@ export function Terminal() {
 
 export function DevSection() {
   return (
-    <section className="relative py-[clamp(72px,9vw,128px)]" data-island="For developers">
+    <section className="relative py-[clamp(80px,10vw,140px)]" data-island="For developers" data-tone="teal">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_50%_at_75%_50%,rgba(255,90,200,.14),transparent_70%)]" />
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center">
         <div>
           <Reveal>
             <div className="eyebrow">For developers</div>
           </Reveal>
-          <h2 className="mt-4 text-[clamp(34px,5vw,68px)] font-semibold leading-[1] tracking-[-0.045em]">
-            <SplitWords text="Put your builds, agents and scripts on the island." accent={["island."]} />
-          </h2>
+          <SplitReveal className="display-md mt-5 max-w-[14ch]">
+            Put your builds, agents and scripts on the <span className="accent-grad font-serif font-normal italic">island.</span>
+          </SplitReveal>
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-[52ch] text-[clamp(16px,1.4vw,18px)] leading-relaxed text-ink/65">
               A local HTTP API that only listens on your own PC (127.0.0.1), off until you switch it on, with a token per
@@ -156,7 +157,7 @@ export function DevSection() {
           <Reveal delay={0.25}>
             <ul className="mt-8 grid gap-2 font-mono text-[12.5px] text-ink/70 sm:grid-cols-2">
               {["POST /v1/notify", "POST /v1/activity", "DELETE /v1/activity/{id}", "POST /v1/claude", "POST /v1/codex", "POST /v1/shell"].map((e) => (
-                <li key={e} className="rounded-[6px] border border-white/[0.07] bg-white/[0.03] px-3 py-2">
+                <li key={e} className="glass glass-thin rounded-[6px] px-3 py-2">
                   <span className="text-pink">{e.split(" ")[0]}</span> {e.split(" ")[1]}
                 </li>
               ))}

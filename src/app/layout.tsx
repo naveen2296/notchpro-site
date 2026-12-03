@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { NavIsland } from "@/components/nav/NavIsland";
 import { SmoothScroll } from "@/components/fx/SmoothScroll";
 import { Footer } from "@/components/layout/Footer";
+import { Ambient } from "@/components/fx/Ambient";
+import { Cursor } from "@/components/fx/Cursor";
+import { Intro } from "@/components/fx/Intro";
 
 // Fonts are downloaded at build time and served from this site: visitors' browsers never contact Google.
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["italic", "normal"] });
 
@@ -40,7 +44,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${geistMono.variable} ${instrument.variable} antialiased`}>
+      <head>
+        {/* Skip the intro for the rest of the visit, before anything paints. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('np-intro')==='1')document.documentElement.setAttribute('data-intro-seen','')}catch(e){}" }} />
+        <noscript>
+          <style>{".intro{display:none!important}"}</style>
+        </noscript>
+      </head>
       <body className="min-h-screen">
         <a
           href="#main"
@@ -48,7 +59,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <Intro />
+        <Ambient />
         <SmoothScroll />
+        <Cursor />
         <NavIsland />
         <main id="main">{children}</main>
         <Footer />

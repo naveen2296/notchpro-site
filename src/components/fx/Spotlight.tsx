@@ -27,7 +27,7 @@ export function Spotlight({
         el.style.setProperty("--my", `${e.clientY - r.top}px`);
       }}
       className={clsx(
-        "group/spot relative isolate overflow-hidden rounded-[7px] border border-white/[0.07] bg-[linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))]",
+        "glass glass-thin group/spot relative isolate overflow-hidden rounded-[7px]",
         className,
       )}
       style={{ ["--spot" as string]: color }}

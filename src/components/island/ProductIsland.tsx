@@ -121,14 +121,16 @@ export function ProductIsland({ state, theme = DEFAULT_THEME, shape = "notch", r
       transition={SPRING}
       style={{
         ...themeVars(theme),
-        background: glass ? `color-mix(in srgb, ${theme.bg} 82%, transparent)` : theme.bg,
-        backgroundImage: "var(--is-bg)",
+        // With frosted glass on (as in the app), the theme's gradient is see-through and blurs what's behind.
+        background: glass
+          ? `linear-gradient(${theme.angle + 90}deg, color-mix(in srgb, ${theme.bg} ${theme.light ? 74 : 68}%, transparent), color-mix(in srgb, ${theme.grad} ${theme.light ? 66 : 58}%, transparent))`
+          : "var(--is-bg)",
         color: "var(--is-fg)",
         boxShadow: theme.light
           ? "0 30px 70px -24px rgba(20,20,60,.45), 0 0 0 1px rgba(20,20,60,.08)"
           : "0 30px 80px -20px rgba(0,0,0,.8), inset 0 -1px 0 rgba(255,255,255,.06), 0 0 0 1px rgba(255,255,255,.05)",
-        backdropFilter: glass ? "blur(24px) saturate(160%)" : undefined,
-        WebkitBackdropFilter: glass ? "blur(24px) saturate(160%)" : undefined,
+        backdropFilter: glass ? "blur(26px) saturate(185%)" : undefined,
+        WebkitBackdropFilter: glass ? "blur(26px) saturate(185%)" : undefined,
         overflow: "hidden",
         position: "relative",
         fontFamily: '"Segoe UI Variable Text", "Segoe UI", var(--font-sans)',

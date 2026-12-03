@@ -20,11 +20,11 @@ export default function ChangelogPage() {
         lead="NotchPro gets better every few days. Here's what changed in each version, newest first. Updates arrive through the Microsoft Store."
         meta={`Latest: ${SITE.version} · ${releases.length} releases`}
       />
-      <section className="pb-28">
+      <section className="pb-28" data-tone="deep">
         <div className="container-x">
           <ol className="relative">
             {releases.map((r, i) => (
-              <li key={r.version} id={`v${r.version}`} className="grid gap-6 border-t border-white/[0.07] py-12 md:grid-cols-[220px_1fr] md:gap-12">
+              <li key={r.version} id={`v${r.version}`} className="grid gap-6 py-8 md:grid-cols-[220px_1fr] md:gap-12">
                 <Reveal>
                   <div className="md:sticky md:top-24">
                     <a href={`#v${r.version}`} className="font-mono text-[30px] font-semibold tracking-tight text-ink hover:text-cyan">
@@ -39,7 +39,7 @@ export default function ChangelogPage() {
                   </div>
                 </Reveal>
                 <Reveal delay={0.05}>
-                  <article>
+                  <article className="glass glass-thin rounded-[7px] p-6 sm:p-8">
                     <h2 className="text-[clamp(24px,2.8vw,34px)] font-semibold leading-tight tracking-[-0.03em]">{r.title}</h2>
                     <div className="prose-np mt-2 max-w-[78ch]" dangerouslySetInnerHTML={{ __html: r.html }} />
                   </article>
