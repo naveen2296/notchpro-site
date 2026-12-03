@@ -40,7 +40,7 @@ export function Cursor() {
       ref={light}
       aria-hidden
       className="pointer-events-none fixed left-0 top-0 -z-[5] size-[560px] opacity-70"
-      style={{ background: "radial-gradient(closest-side, rgba(143,124,255,.14), rgba(110,245,255,.05) 55%, transparent)" }}
+      style={{ background: "radial-gradient(closest-side, rgba(199,199,204,.14), rgba(245,245,247,.05) 55%, transparent)" }}
     />
   );
 }

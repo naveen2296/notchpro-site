@@ -5,7 +5,7 @@ export function Marquee({ items, speed = 40, reverse = false }: { items: React.R
       {items.map((it, i) => (
         <div key={i} className="flex shrink-0 items-center gap-10">
           {it}
-          <span className="h-[3px] w-[14px] rounded-full bg-[linear-gradient(90deg,#6ef5ff,#ff5ac8)] opacity-60" />
+          <span className="h-[3px] w-[14px] rounded-full bg-[linear-gradient(90deg,#f5f5f7,#8e8e93)] opacity-60" />
         </div>
       ))}
     </div>

@@ -7,7 +7,6 @@ import { SmoothScroll } from "@/components/fx/SmoothScroll";
 import { Footer } from "@/components/layout/Footer";
 import { Ambient } from "@/components/fx/Ambient";
 import { Cursor } from "@/components/fx/Cursor";
-import { Intro } from "@/components/fx/Intro";
 import { SitePalette } from "@/components/palette/SitePalette";
 
 // Fonts are downloaded at build time and served from this site: visitors' browsers never contact Google.
@@ -35,24 +34,17 @@ export const metadata: Metadata = {
     url: `${SITE.url}/`,
   },
   twitter: { card: "summary_large_image", title: "NotchPro: a Dynamic Island for Windows", description: SITE.description },
-  other: { "msapplication-TileColor": "#05060f" },
+  other: { "msapplication-TileColor": "#050505" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05060f",
+  themeColor: "#050505",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${geistMono.variable} ${instrument.variable} antialiased`}>
-      <head>
-        {/* Skip the intro for the rest of the visit, before anything paints. */}
-        <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('np-intro')==='1')document.documentElement.setAttribute('data-intro-seen','')}catch(e){}" }} />
-        <noscript>
-          <style>{".intro{display:none!important}"}</style>
-        </noscript>
-      </head>
       <body className="min-h-screen">
         <a
           href="#main"
@@ -60,7 +52,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Intro />
         <Ambient />
         <SmoothScroll />
         <Cursor />

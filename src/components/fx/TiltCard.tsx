@@ -11,7 +11,7 @@ import { gsap } from "@/lib/gsap";
 export function TiltCard({
   children,
   className,
-  color = "110,245,255",
+  color = "245,245,247",
   max = 7,
   glass = "glass",
 }: {

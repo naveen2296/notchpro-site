@@ -10,21 +10,21 @@
    ------------------------------------------------------------------------------------------------ */
 
 @theme {
-  --color-bg: #04050d;
-  --color-bg-2: #0a0b1d;
+  --color-bg: #050505;
+  --color-bg-2: #0b0b0c;
   --color-ink: #f2f3fb;
-  --color-muted: #a6aacb;
-  --color-faint: #6f739a;
+  --color-muted: #a1a1aa;
+  --color-faint: #71717a;
   --color-line: rgb(255 255 255 / 0.08);
   --color-line-2: rgb(255 255 255 / 0.14);
-  --color-cyan: #6ef5ff;
-  --color-violet: #8f7cff;
-  --color-lilac: #b48cff;
-  --color-pink: #ff5ac8;
-  --color-mint: #28e6d2;
-  --color-teal: #107896;
-  --color-indigo: #3a288c;
-  --color-amber: #ffb36b;
+  --color-cyan: #f5f5f7;
+  --color-violet: #c7c7cc;
+  --color-lilac: #d1d1d6;
+  --color-pink: #8e8e93;
+  --color-mint: #d4d4d8;
+  --color-teal: #2c2c2e;
+  --color-indigo: #1c1c1e;
+  --color-amber: #e4e4e7;
 
   --font-sans: var(--font-inter), "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), "Segoe UI Variable Display", system-ui, sans-serif;
@@ -37,24 +37,24 @@
 
 :root {
   color-scheme: dark;
-  --grad-aurora: linear-gradient(100deg, #6ef5ff 0%, #8f7cff 38%, #ff5ac8 72%, #ffb36b 100%);
-  --grad-cool: linear-gradient(120deg, #6ef5ff, #8f7cff);
+  --grad-aurora: linear-gradient(100deg, #ffffff 0%, #d4d4d8 28%, #8e8e93 52%, #f4f4f5 76%, #a1a1aa 100%);
+  --grad-cool: linear-gradient(120deg, #ffffff, #a1a1aa);
   /* The ambient light behind the glass; Ambient.tsx tweens these per section. */
-  --amb-1: #3a288c;
-  --amb-2: #107896;
-  --amb-3: #ff5ac8;
-  --amb-4: #6ef5ff;
+  --amb-1: #1c1c1e;
+  --amb-2: #2c2c2e;
+  --amb-3: #8e8e93;
+  --amb-4: #f5f5f7;
 }
 
 @property --room-a {
   syntax: "<color>";
   inherits: true;
-  initial-value: #3a288c;
+  initial-value: #1c1c1e;
 }
 @property --room-b {
   syntax: "<color>";
   inherits: true;
-  initial-value: #107896;
+  initial-value: #2c2c2e;
 }
 
 * {
@@ -84,7 +84,7 @@ h3,
 }
 
 ::selection {
-  background: rgb(143 124 255 / 0.5);
+  background: rgb(255 255 255 / 0.28);
   color: #fff;
 }
 
@@ -181,7 +181,7 @@ html[data-intro-seen] .intro {
       background-color 0.3s;
   }
   .btn-primary {
-    color: #07081a;
+    color: #0a0a0a;
     background: linear-gradient(180deg, #ffffff, #e9ebf7);
     box-shadow:
       inset 0 1px 0 #fff,
@@ -280,6 +280,9 @@ html[data-intro-seen] .intro {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+@keyframes beam-flow {
+  to { stroke-dashoffset: -24; }
+}
 @keyframes blink {
   50% { opacity: 0; }
 }
@@ -331,6 +334,12 @@ html[data-intro-seen] .intro {
   60% { transform: translate(-2%, -1%); }
   80% { transform: translate(3%, 3%); }
   100% { transform: translate(0, 0); }
+}
+
+/* White text on the island's accent never vanishes: if the accent is light, its label turns dark. */
+[style*="background:var(--is-accent)"],
+[style*="background: var(--is-accent)"] {
+  color: var(--is-on-accent, #fff) !important;
 }
 
 /* Gradient words that still work after SplitText wraps each word in its own box. */

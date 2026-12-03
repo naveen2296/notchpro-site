@@ -26,7 +26,18 @@ export const THEMES: IslandTheme[] = [
   { name: "Candy", bg: "#FFE4F2", grad: "#DCEBFF", angle: 135, accent: "#FF4FA3", light: true, note: "Pink into sky blue, with hot pink" },
 ];
 
-export const DEFAULT_THEME = THEMES[1];
+/**
+ * The site's own look for its demo islands: black glass with a white accent. Not one of the 13 presets, but a
+ * setup the app allows (any background and accent colour can be set in Settings › Appearance).
+ */
+export const ONYX: IslandTheme = { name: "Black", bg: "#050505", grad: "#161618", angle: 100, accent: "#f5f5f7", light: false, note: "Black glass with a white accent (your own colours)" };
+
+export const DEFAULT_THEME = ONYX;
+
+const luminance = (hex: string) => {
+  const n = parseInt(hex.replace("#", "").slice(-6), 16);
+  return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+};
 
 export function themeVars(t: IslandTheme): React.CSSProperties {
   const light = t.light;
@@ -41,6 +52,7 @@ export function themeVars(t: IslandTheme): React.CSSProperties {
     ["--is-card2" as string]: light ? "rgba(21,22,42,.06)" : "rgba(255,255,255,.09)",
     ["--is-line" as string]: light ? "rgba(21,22,42,.09)" : "rgba(255,255,255,.07)",
     ["--is-track" as string]: light ? "rgba(21,22,42,.12)" : "rgba(255,255,255,.14)",
+    ["--is-on-accent" as string]: luminance(t.accent) > 0.6 ? "#0a0a0b" : "#ffffff",
     ["--is-tint" as string]: `color-mix(in srgb, ${t.accent} ${light ? 16 : 22}%, transparent)`,
   };
 }

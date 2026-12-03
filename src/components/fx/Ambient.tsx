@@ -8,13 +8,13 @@ import { ScrollTrigger } from "@/lib/gsap";
 // which the GPU does for free, so nothing behind the page has to repaint while you scroll.
 
 export const TONES: Record<string, [string, string, string]> = {
-  brand: ["#3a288c", "#107896", "#ff5ac8"],
-  violet: ["#4b2fb8", "#2a1f6a", "#ff5ac8"],
-  teal: ["#0c6c7d", "#1fb6c9", "#3a288c"],
-  pink: ["#7a1f6b", "#ff5ac8", "#3a288c"],
-  amber: ["#7a3a10", "#ff9f0a", "#3a288c"],
-  mint: ["#0f5a4a", "#28e6d2", "#107896"],
-  deep: ["#1a1446", "#0b2a3a", "#2a1f6a"],
+  brand: ["#2a2a2e", "#18181b", "#3a3a40"],
+  violet: ["#2c2a32", "#18181b", "#3a3840"],
+  teal: ["#262a2a", "#161819", "#34383a"],
+  pink: ["#2e2a2c", "#1a1819", "#3e383b"],
+  amber: ["#2e2b26", "#1a1816", "#3e3a33"],
+  mint: ["#262b28", "#161917", "#343a36"],
+  deep: ["#1c1c1f", "#111113", "#26262a"],
 };
 
 export function Ambient() {
@@ -46,7 +46,7 @@ export function Ambient() {
           }}
         />
       ))}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,rgba(4,5,13,.3),rgba(4,5,13,.8))]" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,rgba(5,5,5,.3),rgba(5,5,5,.8))]" />
     </div>
   );
 }

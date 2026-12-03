@@ -44,7 +44,7 @@ const ONLINE = [
 
 export function Numbers() {
   return (
-    <section className="relative py-[clamp(64px,8vw,112px)]" data-island="Light and private" data-tone="mint">
+    <section className="relative py-[clamp(48px,6vw,88px)]" data-island="Light and private" data-tone="mint">
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
@@ -63,7 +63,7 @@ export function Numbers() {
         <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {NUMBERS.map((n, i) => (
             <Reveal key={n.l} delay={i * 0.07}>
-              <TiltCard className="h-full" color="40,230,210" max={5}>
+              <TiltCard className="h-full" color="235,235,240" max={5}>
                 <div className="flex h-full flex-col p-6">
                   <div className="font-display text-[clamp(56px,6vw,88px)] font-bold leading-none tracking-[-0.06em] text-chrome">
                     {n.dec ? (

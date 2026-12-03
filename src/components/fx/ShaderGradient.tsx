@@ -49,12 +49,12 @@ void main(){
   vec2 r = vec2(snoise(p * 0.75 + q * 0.85 + vec2(1.7, 9.2) + t * 1.1 + m), snoise(p * 0.75 + q * 0.85 + vec2(8.3, 2.8) - t + m));
   float f = snoise(p * 0.5 + r * 0.7);
 
-  vec3 bg     = vec3(0.020, 0.024, 0.059);
-  vec3 indigo = vec3(0.227, 0.157, 0.549);
-  vec3 violet = vec3(0.561, 0.486, 1.000);
-  vec3 teal   = vec3(0.063, 0.471, 0.588);
-  vec3 pink   = vec3(1.000, 0.353, 0.784);
-  vec3 cyan   = vec3(0.431, 0.961, 1.000);
+  vec3 bg     = vec3(0.02, 0.02, 0.022);
+  vec3 indigo = vec3(0.10, 0.10, 0.11);
+  vec3 violet = vec3(0.42, 0.42, 0.45);
+  vec3 teal   = vec3(0.18, 0.18, 0.19);
+  vec3 pink   = vec3(0.62, 0.62, 0.66);
+  vec3 cyan   = vec3(0.92, 0.92, 0.95);
 
   vec3 col = mix(bg, indigo, smoothstep(-0.7, 0.9, f));
   col = mix(col, teal, smoothstep(0.05, 1.0, r.x) * 0.85);
@@ -170,7 +170,7 @@ export function ShaderGradient({ className, fade = 1 }: { className?: string; fa
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(60% 50% at 20% 30%, rgba(58,40,140,.8), transparent 70%), radial-gradient(50% 45% at 80% 35%, rgba(16,120,150,.7), transparent 70%), radial-gradient(40% 35% at 60% 70%, rgba(255,90,200,.35), transparent 70%), #05060f",
+            "radial-gradient(60% 50% at 20% 30%, rgba(44,44,46,.8), transparent 70%), radial-gradient(50% 45% at 80% 35%, rgba(58,58,60,.7), transparent 70%), radial-gradient(40% 35% at 60% 70%, rgba(142,142,147,.35), transparent 70%), #050505",
         }}
       />
       <canvas ref={ref} className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000" />

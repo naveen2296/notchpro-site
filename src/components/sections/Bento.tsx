@@ -19,7 +19,7 @@ const QUERIES = [
 function PaletteCard() {
   return (
     <div className="relative w-full">
-      <div aria-hidden className="absolute -inset-10 -z-10 bg-[radial-gradient(50%_60%_at_50%_50%,rgba(143,124,255,.28),transparent_70%)] blur-xl" />
+      <div aria-hidden className="absolute -inset-10 -z-10 bg-[radial-gradient(50%_60%_at_50%_50%,rgba(199,199,204,.28),transparent_70%)] blur-xl" />
       <div className="scale-100 md:scale-[1.12]">
         <Palette />
       </div>
@@ -44,7 +44,7 @@ function Palette() {
   }, [typed, qi]);
   const done = typed.length === QUERIES[qi].q.length;
   return (
-    <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[26px] border border-white/10 bg-[#0d0f24]/55 shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]">
+    <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[26px] border border-white/10 bg-[#0d0d0f]/55 shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]">
       <div className="flex items-center gap-2.5 border-b border-white/[0.07] px-4 py-3 text-[14px]">
         <Search size={15} className="text-white/40" />
         <span className="font-mono">
@@ -78,13 +78,13 @@ function Palette() {
 
 function Reminder() {
   const parts = [
-    { t: "call Sam", c: "#6ef5ff", l: "What" },
-    { t: "tomorrow", c: "#b48cff", l: "Day" },
-    { t: "9am", c: "#ff5ac8", l: "Time" },
+    { t: "call Sam", c: "#f5f5f7", l: "What" },
+    { t: "tomorrow", c: "#d1d1d6", l: "Day" },
+    { t: "9am", c: "#8e8e93", l: "Time" },
   ];
   return (
     <div className="w-full">
-      <div className="rounded-[26px] border border-white/10 bg-[#0d0f24]/55 px-4 py-3 font-mono text-[14px]">
+      <div className="rounded-[26px] border border-white/10 bg-[#0d0d0f]/55 px-4 py-3 font-mono text-[14px]">
         {parts.map((p, i) => (
           <motion.span
             key={p.t}
@@ -157,9 +157,9 @@ function Keys() {
 function Toasts() {
   const all = [
     { a: "Messages", m: "Sam: running 5 min late", c: "#30d158", I: MessageSquare },
-    { a: "Mail", m: "Invoice #2041 is ready", c: "#4cc2ff", I: Mail },
-    { a: "Calendar", m: "Design review in 10 min", c: "#ff5ac8", I: CalendarDays },
-    { a: "Chat", m: "Priya: shipped it 🚀", c: "#8f7cff", I: Users },
+    { a: "Mail", m: "Invoice #2041 is ready", c: "#e5e5ea", I: Mail },
+    { a: "Calendar", m: "Design review in 10 min", c: "#8e8e93", I: CalendarDays },
+    { a: "Chat", m: "Priya: shipped it 🚀", c: "#c7c7cc", I: Users },
   ];
   const [n, setN] = useState(1);
   useEffect(() => {
@@ -167,7 +167,7 @@ function Toasts() {
     return () => window.clearInterval(id);
   }, [all.length]);
   return (
-    <div className="relative h-[150px] w-full">
+    <div className="relative h-[170px] w-full overflow-hidden">
       <div className="absolute right-0 top-0 flex items-center gap-1.5 rounded-[18px] bg-white/[0.06] px-2 py-1 text-[11.5px] text-white/70">
         <Bell size={12} /> <span className="rounded-[8px] bg-[#ff453a] px-1.5 font-semibold text-white">{n}</span>
       </div>
@@ -185,9 +185,9 @@ function Toasts() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 300, damping: 26 }}
-                className="flex items-center gap-3 rounded-[26px] border border-white/[0.08] bg-[#11132c]/60 px-3 py-2.5"
+                className="flex items-center gap-3 rounded-[26px] border border-white/[0.08] bg-[#121214]/60 px-3 py-2.5"
               >
-                <span className="grid size-7 place-items-center rounded-[32%] text-[#0a0b1d]" style={{ background: t.c }}>
+                <span className="grid size-7 place-items-center rounded-[32%] text-[#0a0a0b]" style={{ background: t.c }}>
                   <t.I size={14} />
                 </span>
                 <span className="min-w-0 leading-tight">
@@ -205,8 +205,8 @@ function Toasts() {
 function Usage() {
   const rows = [
     { n: "Claude Code", v: 42, c: "#e88a63", s: "resets in 2 h" },
-    { n: "Codex", v: 18, c: "#8f7cff", s: "weekly" },
-    { n: "Copilot", v: 63, c: "#6ef5ff", s: "this month" },
+    { n: "Codex", v: 18, c: "#c7c7cc", s: "weekly" },
+    { n: "Copilot", v: 63, c: "#f5f5f7", s: "this month" },
   ];
   return (
     <div className="w-full space-y-3.5">
@@ -251,7 +251,7 @@ function Capture() {
       />
       <div className="absolute bottom-3 right-3 flex items-center gap-2">
         <span className="flex items-center gap-1.5 rounded-[18px] bg-white/[0.08] px-2 py-1 text-[11.5px] text-white/70">
-          <Pipette size={12} /> #6EF5FF
+          <Pipette size={12} /> #f5f5f7
         </span>
         <span className="flex items-center gap-1.5 rounded-[18px] bg-cyan/15 px-2 py-1 text-[11.5px] text-cyan">Text copied</span>
       </div>
@@ -281,9 +281,9 @@ function Privacy() {
 function PopOut() {
   return (
     <div className="relative h-[150px] w-full">
-      <div className="absolute left-1/2 top-0 h-[30px] w-[150px] -translate-x-1/2 rounded-b-[12px] bg-[#0d0f24] shadow-[0_0_0_1px_rgba(255,255,255,.06)]" />
+      <div className="absolute left-1/2 top-0 h-[30px] w-[150px] -translate-x-1/2 rounded-b-[12px] bg-[#0d0d0f] shadow-[0_0_0_1px_rgba(255,255,255,.06)]" />
       <motion.div
-        className="absolute left-1/2 top-2 w-[200px] -translate-x-1/2 rounded-[26px] border border-white/10 bg-[#11132c]/60 p-3 shadow-[0_24px_50px_-16px_rgba(0,0,0,.8)]"
+        className="absolute left-1/2 top-2 w-[200px] -translate-x-1/2 rounded-[26px] border border-white/10 bg-[#121214]/60 p-3 shadow-[0_24px_50px_-16px_rgba(0,0,0,.8)]"
         initial={{ y: 0, scale: 0.7, opacity: 0 }}
         whileInView={{ y: 52, scale: 1, opacity: 1, x: 40 }}
         viewport={{ once: false, amount: 0.7 }}
@@ -315,10 +315,10 @@ function Desktops() {
         <div
           key={i}
           className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-[linear-gradient(135deg,#2a1d6b,#0d3a4a)] transition-all duration-500"
-          style={{ boxShadow: cur === i ? "inset 0 0 0 2px #6ef5ff" : "inset 0 0 0 1px rgba(255,255,255,.08)", opacity: cur === i ? 1 : 0.6 }}
+          style={{ boxShadow: cur === i ? "inset 0 0 0 2px #f5f5f7" : "inset 0 0 0 1px rgba(255,255,255,.08)", opacity: cur === i ? 1 : 0.6 }}
         >
           {w.map(([x, y, ww, h], j) => (
-            <span key={j} className="absolute rounded-full bg-[#0d0f24] shadow-[0_0_0_1px_rgba(255,255,255,.08)]" style={{ left: `${x}%`, top: `${y}%`, width: `${ww}%`, height: `${h}%` }} />
+            <span key={j} className="absolute rounded-full bg-[#0d0d0f] shadow-[0_0_0_1px_rgba(255,255,255,.08)]" style={{ left: `${x}%`, top: `${y}%`, width: `${ww}%`, height: `${h}%` }} />
           ))}
           <span className="absolute bottom-1 left-1.5 font-mono text-[9px] text-white/50">{i + 1}</span>
         </div>
@@ -361,12 +361,12 @@ function KeepAwake() {
 function Hidden() {
   return (
     <div className="flex w-full items-center justify-center gap-3">
-      <div className="relative h-[110px] w-[150px] overflow-hidden rounded-[26px] border border-white/[0.08] bg-[linear-gradient(135deg,#1a1446,#0b2a3a)]">
+      <div className="relative h-[110px] w-[150px] overflow-hidden rounded-[26px] border border-white/[0.08] bg-[linear-gradient(135deg,#141416,#111113)]">
         <div className="absolute left-1/2 top-0 h-[16px] w-[70px] -translate-x-1/2 rounded-b-[8px] bg-black/80" />
         <span className="absolute bottom-2 left-2 text-[10.5px] text-white/50">Your screen</span>
       </div>
       <span className="text-white/30">→</span>
-      <div className="relative h-[110px] w-[150px] overflow-hidden rounded-[26px] border border-white/[0.08] bg-[linear-gradient(135deg,#1a1446,#0b2a3a)]">
+      <div className="relative h-[110px] w-[150px] overflow-hidden rounded-[26px] border border-white/[0.08] bg-[linear-gradient(135deg,#141416,#111113)]">
         <motion.div
           className="absolute left-1/2 top-0 h-[16px] w-[70px] -translate-x-1/2 rounded-b-[8px] bg-black/80"
           initial={{ opacity: 1 }}
@@ -398,24 +398,24 @@ const ITEMS = [
 
 export function Bento() {
   return (
-    <section className="relative py-[clamp(64px,8vw,112px)]" data-island="And more" data-tone="brand">
-      <div className="container-x">
+    <section className="relative py-[clamp(48px,6vw,88px)]" data-island="And more" data-tone="brand">
+      <div className="mx-auto w-full max-w-[1560px] px-[clamp(20px,3.5vw,56px)]">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <div className="eyebrow">And a lot more</div>
-            <SplitReveal className="display-lg mt-5 max-w-[14ch]">
+            <SplitReveal className="display-md mt-4 max-w-[20ch]">
               A hundred little things, one <span className="accent-grad font-serif font-normal italic">hover</span> away.
             </SplitReveal>
           </div>
 
         </div>
 
-        <div className="mt-14 grid auto-rows-[minmax(300px,auto)] gap-3 md:grid-cols-3">
+        <div className="mt-10 grid auto-rows-[minmax(250px,auto)] gap-3 md:grid-cols-3">
           {ITEMS.map(({ title, body, V, span, big }, i) => (
             <Reveal key={title} delay={(i % 3) * 0.07} className={span}>
               <TiltCard className="h-full" max={big ? 4 : 7}>
                 <div className="flex h-full flex-col p-6">
-                  <div className={clsx("flex flex-1 items-center justify-center", big ? "py-10" : "py-4")}>
+                  <div className={clsx("flex flex-1 items-center justify-center", big ? "py-6" : "py-3")}>
                     <V />
                   </div>
                   <div>

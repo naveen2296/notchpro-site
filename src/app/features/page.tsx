@@ -27,7 +27,7 @@ const GROUPS: { id: string; I: typeof Music; title: string; lead: string; color:
     I: Sparkles,
     title: "The island",
     lead: "Grows when something happens, opens when you point at it, and gets out of the way the rest of the time.",
-    color: "110,245,255",
+    color: "245,245,247",
     items: [
       ["Live activities", "Music, timers, downloads, drives, reminders and agents show on the pill, side by side, ranked by priority."],
       ["Resting faces", "Time, date, weather, battery, CPU, your next event, or a pixel cat, dog or bunny. Or let them take turns."],
@@ -44,7 +44,7 @@ const GROUPS: { id: string; I: typeof Music; title: string; lead: string; color:
     I: Music,
     title: "Music and sound",
     lead: "Whatever's playing, right at the top: Spotify, YouTube Music, Apple Music, your browser or any Windows player.",
-    color: "255,90,200",
+    color: "200,200,205",
     items: [
       ["Now playing", "Album art, play, pause, skip, scrub, shuffle and repeat. Click the cover to jump to the player."],
       ["Synced lyrics", "Line by line in the Music tab or on the pill."],
@@ -60,7 +60,7 @@ const GROUPS: { id: string; I: typeof Music; title: string; lead: string; color:
     I: Clipboard,
     title: "Get things done",
     lead: "The small jobs you do all day, one hover away instead of one window away.",
-    color: "143,124,255",
+    color: "220,220,225",
     items: [
       ["Clipboard history", "Search everything you copied, even the text inside screenshots. Pins, smart actions for links, colours and emails. Password managers are skipped."],
       ["File shelf", "Drop files on the notch, drag them out later. Zip, unzip and convert pictures on the spot."],
@@ -79,7 +79,7 @@ const GROUPS: { id: string; I: typeof Music; title: string; lead: string; color:
     I: FileText,
     title: "PDF Studio",
     lead: "33 PDF tools in one tab, and a workspace that opens a 1,500-page file at once.",
-    color: "255,179,107",
+    color: "235,235,240",
     items: [
       ["Organize", "Merge, split, remove, extract, rotate, crop and reorder pages, with live previews."],
       ["Optimize", "Compress (using every core on big files), repair, OCR and PDF/A."],
@@ -107,7 +107,7 @@ const GROUPS: { id: string; I: typeof Music; title: string; lead: string; color:
     I: Monitor,
     title: "Your PC at a glance",
     lead: "Quick settings and status, without digging through Windows Settings.",
-    color: "40,230,210",
+    color: "235,235,240",
     items: [
       ["Controls", "Brightness, volume, Wi-Fi, Bluetooth, Night light, Focus, Mute and a Battery, Balanced or Performance switch."],
       ["On-screen indicators", "Volume, brightness and Caps Lock, as an island, an edge bar or a gauge. Can replace the Windows volume pop-up."],
@@ -138,7 +138,7 @@ const GROUPS: { id: string; I: typeof Music; title: string; lead: string; color:
     I: Palette,
     title: "Make it yours",
     lead: "Thirteen themes and every dial you'd want.",
-    color: "180,140,255",
+    color: "230,230,235",
     items: [
       ["13 themes", "Seven dark and six light, each a background, gradient and accent that go together."],
       ["Size and shape", "From very small to very large, or your own size. Corners, width and height, live."],

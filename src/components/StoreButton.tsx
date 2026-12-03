@@ -8,7 +8,7 @@ export function StoreButton({ className = "", label = "Get it from the Microsoft
   return (
     <Magnetic>
       <a href={SITE.storeUrl} className={`btn btn-primary group ${className}`}>
-        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,transparent_30%,rgba(110,245,255,.4)_50%,transparent_70%)]" style={{ animation: "sweep 3.4s ease-in-out infinite" }} />
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,transparent_30%,rgba(245,245,247,.4)_50%,transparent_70%)]" style={{ animation: "sweep 3.4s ease-in-out infinite" }} />
         <svg aria-hidden viewBox="0 0 23 23" className="relative size-[18px]">
           <path fill="#f25022" d="M1 1h10v10H1z" />
           <path fill="#7fba00" d="M12 1h10v10H12z" />

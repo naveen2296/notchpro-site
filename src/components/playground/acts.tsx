@@ -47,18 +47,18 @@ export type ActSpec = {
 };
 
 export const ACTS: Record<ActId, ActSpec> = {
-  idle: { id: "idle", label: "Resting", Icon: CloudSun, color: "#8f7cff", room: ["#3a288c", "#107896"], compact: [250, 46], expanded: [460, 156] },
-  music: { id: "music", label: "Music", Icon: Play, color: "#ff5ac8", room: ["#a1287f", "#ff8a4c"], compact: [350, 48], expanded: [560, 206] },
-  timer: { id: "timer", label: "Focus", Icon: AlarmClock, color: "#ff6b6b", room: ["#8a1f2e", "#ff6b6b"], compact: [290, 48], expanded: [460, 168] },
-  call: { id: "call", label: "Call", Icon: Phone, color: "#30d158", room: ["#0f6b3a", "#30d158"], compact: [400, 60], expanded: [480, 168] },
-  download: { id: "download", label: "Download", Icon: Download, color: "#4cc2ff", room: ["#0f4f8a", "#4cc2ff"], compact: [360, 48], expanded: [460, 140] },
-  message: { id: "message", label: "Message", Icon: MessageSquare, color: "#30d158", room: ["#0f5a4a", "#28e6d2"], compact: [420, 66], expanded: [480, 150], transient: 5200 },
-  claude: { id: "claude", label: "Claude", Icon: Bot, color: "#e88a63", room: ["#7a3a10", "#e88a63"], compact: [440, 104], expanded: [460, 150] },
-  charging: { id: "charging", label: "Charge", Icon: BatteryCharging, color: "#30d158", room: ["#0f5a2a", "#30d158"], compact: [290, 48], expanded: [420, 110], transient: 3800 },
-  focus: { id: "focus", label: "Focus mode", Icon: Moon, color: "#8f7cff", room: ["#2a1f6a", "#8f7cff"], compact: [280, 48], expanded: [420, 110], transient: 3800 },
-  buds: { id: "buds", label: "Earbuds", Icon: Headphones, color: "#6ef5ff", room: ["#0c6c7d", "#6ef5ff"], compact: [350, 48], expanded: [440, 150], transient: 4600 },
-  volume: { id: "volume", label: "Volume", Icon: Volume2, color: "#6ef5ff", room: ["#2a1f6a", "#6ef5ff"], compact: [340, 48], expanded: [340, 48], transient: 1600 },
-  file: { id: "file", label: "Shelf", Icon: FileUp, color: "#ffd166", room: ["#7a5a10", "#ffd166"], compact: [400, 66], expanded: [400, 66], transient: 4200 },
+  idle: { id: "idle", label: "Resting", Icon: CloudSun, color: "#c7c7cc", room: ["#3a3a3f", "#1c1c1e"], compact: [250, 46], expanded: [460, 156] },
+  music: { id: "music", label: "Music", Icon: Play, color: "#8e8e93", room: ["#5a3a4c", "#3a2a30"], compact: [350, 48], expanded: [560, 206] },
+  timer: { id: "timer", label: "Focus", Icon: AlarmClock, color: "#ff6b6b", room: ["#5a2a2c", "#341a1c"], compact: [290, 48], expanded: [460, 168] },
+  call: { id: "call", label: "Call", Icon: Phone, color: "#30d158", room: ["#1e4a2c", "#16301e"], compact: [400, 60], expanded: [480, 168] },
+  download: { id: "download", label: "Download", Icon: Download, color: "#e5e5ea", room: ["#4a4a50", "#2c2c2e"], compact: [360, 48], expanded: [460, 140] },
+  message: { id: "message", label: "Message", Icon: MessageSquare, color: "#30d158", room: ["#1e4a2c", "#2c2c2e"], compact: [420, 66], expanded: [480, 150], transient: 5200 },
+  claude: { id: "claude", label: "Claude", Icon: Bot, color: "#e88a63", room: ["#5a3a26", "#3a2618"], compact: [440, 104], expanded: [460, 150] },
+  charging: { id: "charging", label: "Charge", Icon: BatteryCharging, color: "#30d158", room: ["#1e4a2c", "#16301e"], compact: [290, 48], expanded: [420, 110], transient: 3800 },
+  focus: { id: "focus", label: "Focus mode", Icon: Moon, color: "#c7c7cc", room: ["#3c3852", "#232326"], compact: [280, 48], expanded: [420, 110], transient: 3800 },
+  buds: { id: "buds", label: "Earbuds", Icon: Headphones, color: "#f5f5f7", room: ["#4a4a50", "#2c2c2e"], compact: [350, 48], expanded: [440, 150], transient: 4600 },
+  volume: { id: "volume", label: "Volume", Icon: Volume2, color: "#f5f5f7", room: ["#4a4a50", "#2c2c2e"], compact: [340, 48], expanded: [340, 48], transient: 1600 },
+  file: { id: "file", label: "Shelf", Icon: FileUp, color: "#ffd166", room: ["#5a4a22", "#3a3016"], compact: [400, 66], expanded: [400, 66], transient: 4200 },
 };
 
 /** The activities on the dock, in order. */
@@ -163,7 +163,7 @@ export function Compact({ id, live }: { id: ActId; live: Live }) {
       if (live.call === "ringing")
         return (
           <div className={`${row} pl-3`}>
-            <span className="grid size-10 place-items-center rounded-[32%] bg-[linear-gradient(135deg,#8f7cff,#ff5ac8)] text-[14px] font-bold text-white">PR</span>
+            <span className="grid size-10 place-items-center rounded-[32%] bg-[linear-gradient(135deg,#c7c7cc,#8e8e93)] text-[14px] font-bold text-white">PR</span>
             <div className="min-w-0 flex-1 leading-tight">
               <div className="text-[14px] font-semibold">Priya</div>
               <div className="text-[12px]" style={dim}>
@@ -190,7 +190,7 @@ export function Compact({ id, live }: { id: ActId; live: Live }) {
     case "download":
       return (
         <div className={row}>
-          <Download size={17} style={{ color: "#4cc2ff" }} />
+          <Download size={17} style={{ color: "#e5e5ea" }} />
           <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold">{live.dl >= 100 ? "report.pdf downloaded" : "report.pdf"}</span>
           <span className="font-mono text-[13px] tabular-nums" style={dim}>
             {live.dl >= 100 ? <Check size={16} className="text-[#30d158]" /> : `${Math.round(live.dl)}%`}
@@ -263,7 +263,7 @@ export function Compact({ id, live }: { id: ActId; live: Live }) {
     case "buds":
       return (
         <div className={row}>
-          <Headphones size={18} style={{ color: "#6ef5ff" }} />
+          <Headphones size={18} style={{ color: "#f5f5f7" }} />
           <span className="flex-1 text-[13.5px] font-semibold">Buds Pro</span>
           {[82, 79].map((b, i) => (
             <span key={i} className="flex items-center gap-1 text-[11.5px]" style={dim}>
@@ -282,7 +282,7 @@ export function Compact({ id, live }: { id: ActId; live: Live }) {
           <div className="relative h-[7px] flex-1 overflow-hidden rounded-full" style={{ background: "var(--is-track)" }}>
             <div
               className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-200 ease-out"
-              style={{ width: `${live.volume}%`, background: "linear-gradient(90deg,#6ef5ff,var(--is-accent),#ff5ac8)" }}
+              style={{ width: `${live.volume}%`, background: "linear-gradient(90deg,#f5f5f7,var(--is-accent),#8e8e93)" }}
             />
           </div>
           <span className="w-10 text-right font-mono text-[13px] tabular-nums">{live.volume}%</span>
@@ -336,7 +336,7 @@ export function Expanded({ id, live }: { id: ActId; live: Live }) {
       const line = Math.floor(live.pos / 20) % LYRIC.length;
       return (
         <div className="flex h-full items-center gap-5 px-5">
-          <CoverArt size={150} className="!rounded-[22px] shadow-[0_20px_40px_-12px_rgba(255,90,200,.55)]" />
+          <CoverArt size={150} className="!rounded-[22px] shadow-[0_20px_40px_-12px_rgba(142,142,147,.55)]" />
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between">
               <div className="min-w-0">
@@ -396,14 +396,14 @@ export function Expanded({ id, live }: { id: ActId; live: Live }) {
           </div>
           <div className="mt-1 font-mono text-[56px] font-semibold leading-none tracking-tight tabular-nums">{mmss(live.timer)}</div>
           <div className="mt-4 h-[7px] overflow-hidden rounded-full" style={{ background: "var(--is-track)" }}>
-            <div className="h-full rounded-full transition-[width] duration-1000 ease-linear" style={{ width: `${100 - (live.timer / 1500) * 100}%`, background: "linear-gradient(90deg,#ff6b6b,#ffb36b)" }} />
+            <div className="h-full rounded-full transition-[width] duration-1000 ease-linear" style={{ width: `${100 - (live.timer / 1500) * 100}%`, background: "linear-gradient(90deg,#ff6b6b,#d1d1d6)" }} />
           </div>
         </div>
       );
     case "call":
       return (
         <div className="flex h-full items-center gap-5 px-6">
-          <span className="grid size-16 shrink-0 place-items-center rounded-[32%] bg-[linear-gradient(135deg,#8f7cff,#ff5ac8)] text-[20px] font-bold text-white">PR</span>
+          <span className="grid size-16 shrink-0 place-items-center rounded-[32%] bg-[linear-gradient(135deg,#c7c7cc,#8e8e93)] text-[20px] font-bold text-white">PR</span>
           <div className="min-w-0 flex-1">
             <div className="text-[18px] font-semibold">Priya</div>
             <div className="text-[13px]" style={dim}>
@@ -442,7 +442,7 @@ export function Expanded({ id, live }: { id: ActId; live: Live }) {
       return (
         <div className="flex h-full flex-col justify-center gap-3 px-6">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-[32%] bg-[#4cc2ff]/20 text-[#4cc2ff]">
+            <span className="grid size-10 place-items-center rounded-[32%] bg-[#e5e5ea]/20 text-[#e5e5ea]">
               <Download size={18} />
             </span>
             <div className="min-w-0 flex-1 leading-tight">
@@ -458,7 +458,7 @@ export function Expanded({ id, live }: { id: ActId; live: Live }) {
             )}
           </div>
           <div className="h-[7px] overflow-hidden rounded-full" style={{ background: "var(--is-track)" }}>
-            <div className="h-full rounded-full bg-[#4cc2ff] transition-[width] duration-300" style={{ width: `${live.dl}%` }} />
+            <div className="h-full rounded-full bg-[#e5e5ea] transition-[width] duration-300" style={{ width: `${live.dl}%` }} />
           </div>
         </div>
       );
@@ -515,7 +515,7 @@ export function Expanded({ id, live }: { id: ActId; live: Live }) {
     case "buds":
       return (
         <div className="flex h-full items-center gap-5 px-6">
-          <Headphones size={34} style={{ color: "#6ef5ff" }} />
+          <Headphones size={34} style={{ color: "#f5f5f7" }} />
           <div className="grid flex-1 grid-cols-3 gap-3">
             {[
               ["Left", 82],
@@ -546,4 +546,65 @@ export function Bubble({ id, live }: { id: ActId; live: Live }) {
   if (id === "download") return <span className="font-mono text-[12px] tabular-nums">{Math.round(live.dl)}%</span>;
   const A = ACTS[id];
   return <A.Icon size={16} style={{ color: A.color }} />;
+}
+
+/** Self-running live values for decorative islands (the hero's satellites). Buttons inside still work. */
+export function useDemoLive(): Live {
+  const [playing, setPlaying] = useState(true);
+  const [pos, setPos] = useState(38);
+  const [timer, setTimer] = useState(24 * 60 + 12);
+  const [timerRunning, setTimerRunning] = useState(true);
+  const [dl, setDl] = useState(18);
+  const [call, setCall] = useState<Live["call"]>("ringing");
+  const [callSecs, setCallSecs] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const [claude, setClaude] = useState<Live["claude"]>(null);
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setPos((p) => (p >= 99 ? 0 : p + 0.6));
+      setDl((d) => (d >= 100 ? 6 : d + 1.4));
+    }, 400);
+    return () => window.clearInterval(id);
+  }, []);
+  useEffect(() => {
+    if (!timerRunning) return;
+    const id = window.setInterval(() => setTimer((s) => (s <= 0 ? 1500 : s - 1)), 1000);
+    return () => window.clearInterval(id);
+  }, [timerRunning]);
+  useEffect(() => {
+    if (call !== "on") return;
+    const id = window.setInterval(() => setCallSecs((s) => s + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [call]);
+  // Answered things reset after a moment, so the hero always has something to press.
+  useEffect(() => {
+    if (call === "ringing" && claude === null) return;
+    const t = window.setTimeout(() => {
+      setCall("ringing");
+      setCallSecs(0);
+      setClaude(null);
+    }, 6000);
+    return () => window.clearTimeout(t);
+  }, [call, claude]);
+  return {
+    playing,
+    setPlaying,
+    pos,
+    setPos,
+    timer,
+    timerRunning,
+    setTimerRunning,
+    resetTimer: () => setTimer(1500),
+    dl,
+    call,
+    setCall,
+    callSecs,
+    muted,
+    setMuted,
+    claude,
+    setClaude,
+    volume: 64,
+    file: null,
+    dismiss: () => {},
+  };
 }

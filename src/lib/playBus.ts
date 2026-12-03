@@ -16,4 +16,4 @@ export function onPlay(fn: (e: PlayEvent) => void) {
   return () => window.removeEventListener(EVENT, h);
 }
 
-export const hasPlayground = () => typeof document !== "undefined" && !!document.querySelector("[data-hero-notch]");
+export const hasPlayground = () => typeof document !== "undefined" && !!document.querySelector("[data-playground]");

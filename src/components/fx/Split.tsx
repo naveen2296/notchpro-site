@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { INTRO_DONE, introFinished } from "./Intro";
 
 /**
  * A heading whose lines (or words or characters) rise out of a mask with GSAP SplitText. Starts when it
@@ -50,8 +49,7 @@ export function SplitReveal({
             });
             const play = () => tween?.play();
             if (onLoad) {
-              if (introFinished()) play();
-              else window.addEventListener(INTRO_DONE, play, { once: true });
+              play();
             } else {
               gsap.timeline({ scrollTrigger: { trigger: el, start: "top 88%", once: true, onEnter: play } });
             }

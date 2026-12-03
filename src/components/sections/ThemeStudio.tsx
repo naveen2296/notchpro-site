@@ -5,7 +5,10 @@ import { motion } from "motion/react";
 import clsx from "clsx";
 import { FitScale } from "@/components/island/FitScale";
 import type { PanelTab } from "@/components/island/panels";
-import { THEMES } from "@/components/island/themes";
+import { ONYX, THEMES as PRESETS } from "@/components/island/themes";
+
+// The 13 presets, plus the site's own black (any colours can be set in the app).
+const THEMES = [ONYX, ...PRESETS];
 import { Reveal } from "@/components/fx/Reveal";
 import { SplitReveal } from "@/components/fx/Split";
 import { Desktop, SCREEN, type Wallpaper } from "./DemoScreen";
@@ -19,7 +22,7 @@ function Seg<T extends string>({ value, options, onChange, label }: { value: T; 
           role="radio"
           aria-checked={value === o.v}
           onClick={() => onChange(o.v)}
-          className={clsx("relative h-8 rounded-[18px] text-[13px] transition-colors", value === o.v ? "text-[#0a0b1d]" : "text-ink/60 hover:text-ink")}
+          className={clsx("relative h-8 rounded-[18px] text-[13px] transition-colors", value === o.v ? "text-[#0a0a0b]" : "text-ink/60 hover:text-ink")}
         >
           {value === o.v && <motion.span layoutId={`seg-${label}`} className="absolute inset-0 rounded-[18px] bg-white" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
           <span className="relative">{o.l}</span>
@@ -60,7 +63,7 @@ function Controls({
           <span className="text-[13px] font-semibold">Theme</span>
           <span className="text-[12px] text-ink/60">{theme.name}</span>
         </div>
-        <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="Theme">
+        <div className="grid grid-cols-7 gap-2" role="radiogroup" aria-label="Theme">
           {THEMES.map((t, i) => (
             <button
               key={t.name}
@@ -99,7 +102,7 @@ function Controls({
         </div>
         <div>
           <div className="mb-2 text-[13px] font-semibold">Wallpaper</div>
-          <Seg label="Wallpaper" value={wall} onChange={setWall} options={[{ v: "dusk", l: "Dusk" }, { v: "ocean", l: "Sea" }, { v: "paper", l: "Light" }]} />
+          <Seg label="Wallpaper" value={wall} onChange={setWall} options={[{ v: "dusk", l: "Black" }, { v: "ocean", l: "Smoke" }, { v: "paper", l: "Light" }]} />
         </div>
       </div>
     </div>
@@ -107,7 +110,7 @@ function Controls({
 }
 
 export function ThemeStudio() {
-  const [ti, setTi] = useState(1);
+  const [ti, setTi] = useState(0);
   const [shape, setShape] = useState<"notch" | "pill">("notch");
   const [radius, setRadius] = useState(28);
   const [glass, setGlass] = useState<"on" | "off">("on");
@@ -117,29 +120,29 @@ export function ThemeStudio() {
   const props = { ti, setTi, shape, setShape, radius, setRadius, glass, setGlass, wall, setWall };
 
   return (
-    <section className="relative py-[clamp(64px,8vw,112px)]" id="themes" data-island="Make it yours" data-tone="pink">
+    <section className="relative py-[clamp(48px,6vw,88px)]" id="themes" data-island="Make it yours" data-tone="pink">
       <div
         aria-hidden
         className="absolute inset-0 -z-10 transition-[background] duration-700"
         style={{ background: `radial-gradient(50% 50% at 50% 55%, color-mix(in srgb, ${theme.accent} 20%, transparent), transparent 70%)` }}
       />
-      <div className="container-x">
+      <div className="mx-auto w-full max-w-[1560px] px-[clamp(20px,3.5vw,56px)]">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <div className="eyebrow">Make it yours</div>
-            <SplitReveal className="display-lg mt-5 max-w-[13ch]">
-              Thirteen themes. <span className="accent-grad font-serif font-normal italic">Endless</span> ways to tune them.
+            <SplitReveal className="display-md mt-4 max-w-[16ch]">
+              Thirteen themes, <span className="accent-grad font-serif font-normal italic">or your own.</span>
             </SplitReveal>
           </div>
           <Reveal delay={0.1}>
             <p className="max-w-[44ch] text-[16.5px] leading-relaxed text-ink/65">
-              Seven dark, six light. Go on, play with it.
+              Seven dark, six light, or any colours you like. Play with it.
             </p>
           </Reveal>
         </div>
 
         <Reveal delay={0.1}>
-          <div className="relative mt-14">
+          <div className="relative mt-10">
             {/* The preview desktop, with the Settings panel floating over its wallpaper like a macOS window. */}
             <FitScale width={SCREEN.w} height={SCREEN.h}>
               <div data-cursor="native">

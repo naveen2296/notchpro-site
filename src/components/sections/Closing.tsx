@@ -82,21 +82,29 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="relative py-[clamp(64px,8vw,112px)]" id="faq" data-island="Questions" data-tone="deep">
-      <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+    <section className="relative py-[clamp(48px,6vw,88px)]" id="faq" data-island="Questions" data-tone="deep">
+      <div className="mx-auto grid w-full max-w-[1560px] gap-10 px-[clamp(20px,3.5vw,56px)] lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <div className="eyebrow">Questions</div>
           <SplitReveal className="display-md mt-5">
             Good to <span className="accent-grad font-serif font-normal italic">know.</span>
           </SplitReveal>
           <Reveal delay={0.15}>
-            <p className="mt-5 max-w-[38ch] text-[16px] leading-relaxed text-ink/60">
-              Something else? The{" "}
-              <Link href="/support" className="text-cyan underline decoration-cyan/30 underline-offset-4">
-                support page
-              </Link>{" "}
-              has more, and how to reach us.
-            </p>
+            <div className="mt-8 grid gap-3 lg:sticky lg:top-24">
+              {[
+                { t: "Support and refunds", d: "Getting started, your data, and refunds through Microsoft.", href: "/support" },
+                { t: "Every feature", d: "The full list, from the island to PDF Studio and Meetings.", href: "/features" },
+                { t: "What's new", d: `Release notes for every version, up to ${SITE.version}.`, href: "/changelog" },
+              ].map((c) => (
+                <Link key={c.t} href={c.href} className="glass group flex items-center justify-between gap-4 rounded-[24px] p-5 transition hover:bg-white/[0.08]">
+                  <span>
+                    <span className="block text-[16px] font-semibold">{c.t}</span>
+                    <span className="mt-1 block text-[13.5px] text-ink/55">{c.d}</span>
+                  </span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-white/[0.08] transition group-hover:bg-white group-hover:text-black">→</span>
+                </Link>
+              ))}
+            </div>
           </Reveal>
         </div>
         <div className="space-y-2">
@@ -111,7 +119,7 @@ export function Faq() {
                     className="group flex w-full items-center justify-between gap-6 px-5 py-4 text-left text-[clamp(16px,1.4vw,18px)] font-medium"
                   >
                     <span className="transition-colors group-hover:text-cyan">{f.q}</span>
-                    <span className={`grid size-8 shrink-0 place-items-center rounded-[32%] transition-colors ${isOpen ? "bg-white text-[#0a0b1d]" : "bg-white/[0.08]"}`}>
+                    <span className={`grid size-8 shrink-0 place-items-center rounded-[32%] transition-colors ${isOpen ? "bg-white text-[#0a0a0b]" : "bg-white/[0.08]"}`}>
                       <motion.span animate={{ rotate: isOpen ? 45 : 0 }} transition={{ type: "spring", stiffness: 300, damping: 20 }} className="grid place-items-center">
                         <Plus size={16} />
                       </motion.span>
@@ -144,7 +152,7 @@ export function Faq() {
 
 export function FinalCta() {
   return (
-    <section className="relative isolate overflow-hidden py-[clamp(110px,14vw,200px)]" data-island="Get NotchPro" data-tone="brand">
+    <section className="relative isolate overflow-hidden py-[clamp(60px,8vw,110px)]" data-island="Get NotchPro" data-tone="brand">
       {/* Faded in and out with a mask, so there's no seam against the page's own light. */}
       <ShaderGradient className="absolute inset-0 -z-10 [mask-image:linear-gradient(transparent,#000_30%,#000_70%,transparent)]" fade={0} />
       <div className="container-x">

@@ -51,7 +51,7 @@ export function VelocityMarquee({ rows }: { rows: string[][] }) {
                   }`}
                 >
                   {w}
-                  <span className="mx-[0.3em] inline-block h-[0.14em] w-[0.5em] translate-y-[-0.28em] rounded-full bg-[linear-gradient(90deg,#6ef5ff,#ff5ac8)] align-middle" />
+                  <span className="mx-[0.3em] inline-block h-[0.14em] w-[0.5em] translate-y-[-0.28em] rounded-full bg-[linear-gradient(90deg,#f5f5f7,#8e8e93)] align-middle" />
                 </span>
               ))}
             </div>

@@ -6,7 +6,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { ProductIsland, type IslandState } from "@/components/island/ProductIsland";
 import { ACTIVITY_SIZE } from "@/components/island/activities";
 import { FitScale } from "@/components/island/FitScale";
-import { THEMES } from "@/components/island/themes";
+import { ONYX } from "@/components/island/themes";
 import { SplitReveal } from "@/components/fx/Split";
 
 // "A day with NotchPro": one ordinary workday, hour by hour, and what the island does at each moment.
@@ -17,7 +17,7 @@ const MOMENTS: { time: string; title: string; body: string; state: IslandState }
     time: "08:55",
     title: "Your first meeting, one click away",
     body: "Calendar alerts come with a Join button for Zoom, Meet or Teams, from the Google, Outlook or iCloud calendars you link.",
-    state: { mode: "notice", notice: { title: "Standup in 5 minutes", message: "Join on Teams", icon: "calendar", accent: "#8f7cff" } },
+    state: { mode: "notice", notice: { title: "Standup in 5 minutes", message: "Join on Teams", icon: "calendar", accent: "#c7c7cc" } },
   },
   {
     time: "09:00",
@@ -68,12 +68,12 @@ function Stage({ state }: { state: IslandState }) {
   return (
     <div
       className="relative overflow-hidden rounded-[18px] border border-white/[0.06]"
-      style={{ background: "radial-gradient(90% 120% at 50% 0%, rgba(58,40,140,.6), transparent 70%), radial-gradient(60% 80% at 100% 100%, rgba(16,120,150,.45), transparent 70%), linear-gradient(180deg,#0e1030,#080918)" }}
+      style={{ background: "radial-gradient(70% 120% at 50% 0%, rgba(255,255,255,.12), transparent 70%), linear-gradient(180deg,#111113,#060607)" }}
       data-cursor="native"
     >
       <FitScale width={size.w + 90} height={112} max={1.25}>
         <div className="flex h-[112px] justify-center">
-          <ProductIsland state={state} theme={THEMES[1]} />
+          <ProductIsland state={state} theme={ONYX} />
         </div>
       </FitScale>
     </div>
@@ -90,21 +90,20 @@ export function DayTimeline() {
         gsap.fromTo(el, { opacity: 0.25, y: 40 }, { opacity: 1, y: 0, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 85%", end: "top 55%", scrub: true } });
         gsap.timeline({ scrollTrigger: { trigger: el, start: "top 55%", end: "bottom 55%", onToggle: (self) => self.isActive && setActive(i) } });
       });
-      gsap.fromTo("[data-line]", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: "[data-list]", start: "top 55%", end: "bottom 55%", scrub: true } });
     },
     { scope: section },
   );
 
   const m = MOMENTS[active];
   return (
-    <section ref={section} id="day" className="relative py-[clamp(64px,8vw,112px)]" data-island="A day with NotchPro" data-tone="amber">
-      <div className="container-x">
+    <section ref={section} id="day" className="relative py-[clamp(48px,6vw,88px)]" data-island="A day with NotchPro" data-tone="deep">
+      <div className="mx-auto w-full max-w-[1560px] px-[clamp(20px,3.5vw,56px)]">
         <div className="eyebrow">A day with NotchPro</div>
-        <SplitReveal className="display-lg mt-5 max-w-[15ch]">
+        <SplitReveal className="display-md mt-4 max-w-[18ch]">
           From the first meeting to the <span className="accent-grad font-serif font-normal italic">last build.</span>
         </SplitReveal>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div className="mt-10 grid gap-8 lg:grid-cols-[0.62fr_1.38fr] lg:gap-10">
           <div className="hidden lg:block">
             <div className="sticky top-[22vh]">
               <div className="glass glass-thick rounded-[26px] p-8">
@@ -125,7 +124,7 @@ export function DayTimeline() {
                 </div>
                 <div className="mt-6 h-[3px] overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-full bg-[linear-gradient(90deg,#ffb36b,#ff5ac8,#8f7cff)] transition-[width] duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
+                    className="h-full rounded-full bg-white transition-[width] duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
                     style={{ width: `${((active + 1) / MOMENTS.length) * 100}%` }}
                   />
                 </div>
@@ -137,25 +136,14 @@ export function DayTimeline() {
             </div>
           </div>
 
-          <ol data-list className="relative space-y-5 pl-8 lg:pl-10">
-            <span aria-hidden className="absolute left-[9px] top-2 bottom-2 w-px bg-white/10 lg:left-[13px]" />
-            <span aria-hidden data-line className="absolute left-[9px] top-2 bottom-2 w-px origin-top bg-[linear-gradient(#ffb36b,#ff5ac8,#8f7cff)] lg:left-[13px]" />
+          <ol data-list className="grid gap-3 sm:grid-cols-2">
             {MOMENTS.map((x, i) => (
               <li key={x.time} data-moment className="relative">
-                <span
-                  aria-hidden
-                  className="absolute -left-8 top-6 size-[19px] rounded-[32%] border transition-all duration-500 lg:-left-10 lg:size-[27px] lg:rounded-[26px]"
-                  style={{
-                    background: i <= active ? "linear-gradient(135deg,#ffb36b,#ff5ac8)" : "rgba(10,11,29,.9)",
-                    borderColor: i <= active ? "transparent" : "rgba(255,255,255,.15)",
-                    boxShadow: i === active ? "0 0 24px rgba(255,90,200,.6)" : "none",
-                  }}
-                />
-                <div className="glass rounded-[26px] p-2">
+                <div className={`glass h-full overflow-hidden rounded-[28px] p-2 transition-shadow duration-500 ${i === active ? "shadow-[0_0_0_1px_rgba(255,255,255,.35),0_30px_80px_-30px_rgba(255,255,255,.25)]" : ""}`}>
                   <Stage state={x.state} />
-                  <div className="p-4 pb-3">
-                    <div className="font-mono text-[12.5px] text-amber/90">{x.time}</div>
-                    <h3 className="mt-1 text-[20px] font-semibold tracking-[-0.025em]">{x.title}</h3>
+                  <div className="flex items-baseline gap-3 px-4 pb-4 pt-3">
+                    <span className="font-mono text-[13px] text-white/80">{x.time}</span>
+                    <h3 className="text-[16.5px] font-semibold leading-snug tracking-[-0.02em]">{x.title}</h3>
                   </div>
                 </div>
               </li>

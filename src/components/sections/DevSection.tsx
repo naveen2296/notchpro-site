@@ -31,7 +31,7 @@ export const SNIPPETS: Snip[] = [
 $body = @{ id = "build"; title = "Building…"; progress = 0.6 } | ConvertTo-Json
 Invoke-RestMethod http://127.0.0.1:9999/v1/activity -Method Post \`
   -Headers $h -ContentType application/json -Body $body`,
-    notice: { title: "Building…", message: "60% · live activity", accent: "#8f7cff", icon: "terminal" },
+    notice: { title: "Building…", message: "60% · live activity", accent: "#c7c7cc", icon: "terminal" },
   },
   {
     id: "claude",
@@ -57,10 +57,10 @@ function highlight(code: string) {
   return parts.map((p, i) => {
     if (!p) return null;
     let c = "";
-    if (/^https?:/.test(p)) c = "text-[#6ef5ff]";
-    else if (/^["']/.test(p)) c = p.endsWith('":') || /^"[A-Za-z]+"$/.test(p) ? "text-[#b48cff]" : "text-[#ffb36b]";
+    if (/^https?:/.test(p)) c = "text-[#f5f5f7]";
+    else if (/^["']/.test(p)) c = p.endsWith('":') || /^"[A-Za-z]+"$/.test(p) ? "text-[#d1d1d6]" : "text-[#d1d1d6]";
     else if (/^\s-/.test(p)) c = "text-[#ff7ab8]";
-    else if (/^\$/.test(p)) c = "text-[#28e6d2]";
+    else if (/^\$/.test(p)) c = "text-[#e5e5ea]";
     return (
       <span key={i} className={c}>
         {p}
@@ -126,7 +126,7 @@ export function Terminal() {
             notifyIsland(SNIPPETS[tab].notice);
             setRan(true);
           }}
-          className="inline-flex h-9 items-center gap-2 rounded-[26px] bg-white px-3.5 text-[13px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff] active:scale-[.97]"
+          className="inline-flex h-9 items-center gap-2 rounded-[26px] bg-white px-3.5 text-[13px] font-semibold text-[#0a0a0b] transition hover:bg-[#e8fbff] active:scale-[.97]"
         >
           <Play size={13} className="fill-current" /> Run
         </button>
@@ -137,8 +137,8 @@ export function Terminal() {
 
 export function DevSection() {
   return (
-    <section className="relative py-[clamp(64px,8vw,112px)]" id="dev" data-island="For developers" data-tone="teal">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_50%_at_75%_50%,rgba(255,90,200,.14),transparent_70%)]" />
+    <section className="relative py-[clamp(48px,6vw,88px)]" id="dev" data-island="For developers" data-tone="teal">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_50%_at_75%_50%,rgba(142,142,147,.14),transparent_70%)]" />
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center">
         <div>
           <Reveal>

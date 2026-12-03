@@ -200,7 +200,7 @@ function MusicPanel() {
   const t = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   return (
     <div className="grid h-full grid-cols-[auto_1fr_1fr] gap-5">
-      <CoverArt size={208} className="shadow-[0_18px_40px_-12px_rgba(255,90,200,.45)]" />
+      <CoverArt size={208} className="shadow-[0_18px_40px_-12px_rgba(142,142,147,.45)]" />
       <div className="flex min-w-0 flex-col justify-center">
         <div className="text-[22px] font-semibold leading-tight">Neon Avenue</div>
         <div className="text-[15px]" style={muted}>
@@ -355,7 +355,7 @@ function ClipboardPanel() {
     { I: ClipboardIcon, t: "Standup moved to 3:30 pm, same link", s: "Text · just now", pin: true },
     { I: ImageIcon, t: "Screenshot · text found: “Invoice #2041”", s: "Picture · 2 min ago" },
     { I: Link2, t: "example.com/launch-plan", s: "Link · Open, copy clean" },
-    { I: Palette, t: "#6EF5FF", s: "Colour · Copy as RGB", swatch: "#6EF5FF" },
+    { I: Palette, t: "#f5f5f7", s: "Colour · Copy as RGB", swatch: "#f5f5f7" },
   ].filter((i) => !q || i.t.toLowerCase().includes(q.toLowerCase()));
   return (
     <div className="grid h-full grid-cols-[1.5fr_1fr] gap-2.5">
@@ -624,7 +624,7 @@ function DesktopsPanel() {
               </span>
             )}
           </div>
-          <div className="relative flex-1 overflow-hidden rounded-[10px]" style={{ background: "linear-gradient(135deg,#3a288c55,#10789655)" }}>
+          <div className="relative flex-1 overflow-hidden rounded-[10px]" style={{ background: "linear-gradient(135deg,#1c1c1e55,#2c2c2e55)" }}>
             {d.w.map(([x, y, w, h], j) => (
               <div
                 key={j}

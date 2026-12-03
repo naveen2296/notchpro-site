@@ -185,7 +185,7 @@ export function SitePalette() {
       island("Turn on Focus", Moon, { act: "focus" }, "do not disturb"),
       island("Open the island", LayoutGrid, { panel: true, tab: "home" }, "panel"),
       island("Open PDF Studio", FileText, { panel: true, tab: "pdf" }),
-      section("The tour", "#tour", Sparkles),
+      section("Inside the island", "#tabs", Sparkles),
       section("Live activities", "#live", Zap),
       section("A day with NotchPro", "#day", History),
       section("Themes", "#themes", PaletteIcon),
@@ -196,7 +196,7 @@ export function SitePalette() {
       page("What's new", "/changelog", History, `v${SITE.version}`),
       page("Support and refunds", "/support", HelpCircle, "Help"),
       page("Privacy policy", "/privacy", ShieldCheck, "Privacy"),
-      ...THEMES.map((t) => island(`Theme: ${t.name}`, PaletteIcon, { theme: t.name }, `theme colour ${t.note}`)).map((x) => ({ ...x, group: "Island theme" })),
+      ...[{ name: "Black", note: "black glass" }, ...THEMES].map((t) => island(`Theme: ${t.name}`, PaletteIcon, { theme: t.name }, `theme colour ${t.note}`)).map((x) => ({ ...x, group: "Island theme" })),
       { id: "store", group: "Get NotchPro", label: "Get it from the Microsoft Store", Icon: ShoppingBag, run: () => window.location.assign(SITE.storeUrl), words: "buy download install" },
     ];
   })();
@@ -219,7 +219,7 @@ export function SitePalette() {
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-[95] flex items-start justify-center px-3 pt-[14vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="absolute inset-0 bg-[#04050d]/55 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 bg-[#050505]/55 backdrop-blur-sm" onClick={() => setOpen(false)} />
           <motion.div
             role="dialog"
             aria-label="Command palette"

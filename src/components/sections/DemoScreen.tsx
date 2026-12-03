@@ -6,7 +6,7 @@ import { ArrowUp } from "lucide-react";
 import { ProductIsland, type IslandState } from "@/components/island/ProductIsland";
 import type { ActivityKind } from "@/components/island/activities";
 import type { PanelTab } from "@/components/island/panels";
-import { THEMES, type IslandTheme } from "@/components/island/themes";
+import { ONYX, type IslandTheme } from "@/components/island/themes";
 import { fmtTime, useNow } from "@/components/island/ui";
 
 // A Windows desktop with the island at the top. It plays live activities on its own; point at the notch
@@ -25,9 +25,9 @@ const LOOP: { kind: ActivityKind; ms: number }[] = [
 export const SCREEN = { w: 1240, h: 700 };
 
 export const WALLPAPERS = {
-  dusk: "radial-gradient(80% 70% at 15% 10%, #3a288c 0%, transparent 60%), radial-gradient(70% 60% at 90% 30%, #107896 0%, transparent 60%), radial-gradient(60% 60% at 60% 100%, #ff5ac8aa 0%, transparent 60%), linear-gradient(160deg, #0e1030, #1a1446 50%, #0b2a3a)",
-  ocean: "radial-gradient(90% 70% at 80% 0%, #1fb6c9 0%, transparent 55%), radial-gradient(80% 80% at 0% 100%, #2a3cff 0%, transparent 60%), linear-gradient(180deg, #06223a, #0a1540)",
-  paper: "radial-gradient(70% 60% at 20% 20%, #ffd9ec 0%, transparent 60%), radial-gradient(70% 60% at 85% 30%, #d9e8ff 0%, transparent 60%), linear-gradient(180deg, #f4f1fb, #e9eef8)",
+  dusk: "radial-gradient(70% 60% at 30% 0%, rgba(255,255,255,.14), transparent 65%), radial-gradient(60% 60% at 90% 90%, rgba(255,255,255,.06), transparent 70%), linear-gradient(160deg, #141416, #070708 60%, #0d0d0f)",
+  ocean: "radial-gradient(80% 70% at 80% 0%, rgba(160,160,170,.28), transparent 60%), radial-gradient(70% 70% at 0% 100%, rgba(255,255,255,.08), transparent 65%), linear-gradient(180deg, #1a1a1d, #060607)",
+  paper: "radial-gradient(70% 60% at 20% 20%, #ffffff 0%, transparent 60%), radial-gradient(70% 60% at 85% 30%, #e9e9ee 0%, transparent 60%), linear-gradient(180deg, #f4f4f6, #e5e5ea)",
 } as const;
 
 export type Wallpaper = keyof typeof WALLPAPERS;
@@ -38,11 +38,11 @@ function Taskbar({ light }: { light?: boolean }) {
     <div
       className="absolute inset-x-0 bottom-0 flex h-[52px] items-center justify-center gap-2.5"
       style={{
-        background: light ? "rgba(255,255,255,.55)" : "rgba(14,15,34,.62)",
+        background: light ? "rgba(255,255,255,.55)" : "rgba(18,18,20,.78)",
         borderTop: light ? "1px solid rgba(20,20,60,.06)" : "1px solid rgba(255,255,255,.06)",
       }}
     >
-      {["#4cc2ff", "#ffd166", "#8f7cff", "#30d158", "#ff7ab8", "#6ef5ff"].map((c, i) => (
+      {["#e5e5ea", "#ffd166", "#c7c7cc", "#30d158", "#ff7ab8", "#f5f5f7"].map((c, i) => (
         <span key={c} className="grid size-[34px] place-items-center rounded-[32%]" style={{ background: i === 0 ? (light ? "rgba(20,20,60,.08)" : "rgba(255,255,255,.08)") : "transparent" }}>
           <span className="size-[20px] rounded-[32%]" style={{ background: `linear-gradient(135deg, ${c}, ${c}88)` }} />
         </span>
@@ -60,7 +60,7 @@ function DesktopWindow({ light }: { light?: boolean }) {
     <div
       className="absolute left-[7%] top-[46%] h-[34%] w-[38%] overflow-hidden rounded-[26px]"
       style={{
-        background: light ? "rgba(255,255,255,.75)" : "rgba(20,21,44,.72)",
+        background: light ? "rgba(255,255,255,.75)" : "rgba(24,24,26,.78)",
         boxShadow: "0 30px 60px -20px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06)",
       }}
     >
@@ -152,7 +152,7 @@ export function DemoScreen() {
   return (
     <Desktop
       state={state}
-      theme={THEMES[1]}
+      theme={ONYX}
       onTab={setTab}
       onPointerEnter={(e) => {
         if (e.pointerType !== "mouse") return;

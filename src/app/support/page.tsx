@@ -24,21 +24,21 @@ const CARDS = [
       </>
     ),
     cta: { l: "Open an issue", href: SITE.newIssueUrl },
-    spot: "110,245,255",
+    spot: "245,245,247",
   },
   {
     I: CreditCard,
     t: "Purchases and refunds",
     b: "Purchases are made through the Microsoft Store, so refunds are handled by Microsoft. Find NotchPro in your order history and choose Request a refund.",
     cta: { l: "Microsoft order history", href: SITE.refundsUrl },
-    spot: "255,90,200",
+    spot: "200,200,205",
   },
   {
     I: ShieldCheck,
     t: "Your data",
     b: "Everything NotchPro saves stays on your PC. Uninstalling the Microsoft Store version removes its data folder.",
     cta: { l: "Read the privacy policy", href: "/privacy", internal: true },
-    spot: "40,230,210",
+    spot: "235,235,240",
   },
 ];
 
@@ -62,7 +62,7 @@ export default function SupportPage() {
                     {cta.l} →
                   </Link>
                 ) : (
-                  <a href={cta.href} className="mt-6 inline-flex h-10 w-fit items-center gap-1.5 rounded-[26px] bg-white px-4 text-[14px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff]">
+                  <a href={cta.href} className="mt-6 inline-flex h-10 w-fit items-center gap-1.5 rounded-[26px] bg-white px-4 text-[14px] font-semibold text-[#0a0a0b] transition hover:bg-[#e8fbff]">
                     {cta.l} <ArrowUpRight size={15} />
                   </a>
                 )}

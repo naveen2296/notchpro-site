@@ -226,7 +226,7 @@ function VolumeHud() {
           className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-300 ease-out"
           style={{
             width: `${v}%`,
-            background: "linear-gradient(90deg,#6ef5ff,var(--is-accent),#ff5ac8)",
+            background: "linear-gradient(90deg,#f5f5f7,var(--is-accent),#8e8e93)",
             backgroundSize: "200% 100%",
             animation: "aurora-pan 2.4s ease-in-out infinite alternate",
           }}
@@ -273,7 +273,7 @@ function ShellActivity() {
     <Row>
       <span
         className="grid size-8 shrink-0 place-items-center rounded-[32%]"
-        style={{ background: done ? "color-mix(in srgb,#30d158 22%,transparent)" : "color-mix(in srgb,#28e6d2 20%,transparent)", color: done ? "#30d158" : "#28e6d2" }}
+        style={{ background: done ? "color-mix(in srgb,#30d158 22%,transparent)" : "color-mix(in srgb,#e5e5ea 20%,transparent)", color: done ? "#30d158" : "#e5e5ea" }}
       >
         {done ? <Check size={16} /> : <Terminal size={16} />}
       </span>

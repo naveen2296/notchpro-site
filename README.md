@@ -6,8 +6,11 @@ Built with Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, GSA
 Motion. The island you see on the site is drawn in code from the app's real themes and layout, so it never shows
 anyone's personal data.
 
-- **The hero is a notch playground** (`src/components/playground`): tap or drag activities onto the island, hover to
-  expand, click or pull down to open, scroll on it for volume, drop a file on it.
+- **The hero** (`sections/Hero.tsx`) is a CSS-drawn laptop (`components/laptop`) whose lid opens on load; its screen runs
+  the notch playground (`playground/IslandScreen.tsx`): taskbar apps send activities to the island, hover expands it,
+  click or pull opens it, scroll on it for volume, drop a file on the screen. Live islands float around the laptop and
+  fly back into the notch on scroll.
+- **Look**: black and glass, silver accents, no blue. Demo islands use `ONYX` (black with a white accent).
 - **Command palette** (`src/components/palette`): Ctrl+Shift+Space, Ctrl+K or `/` drives the island, jumps around the
   site, switches themes and does sums.
 - **Design system** (`src/app/globals.css`): painted glass (`.glass` and tiers; `.frost` adds a real blur on small

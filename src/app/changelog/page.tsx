@@ -32,7 +32,7 @@ export default function ChangelogPage() {
                     </a>
                     <div className="mt-1 text-[13.5px] text-ink/50">{fmtReleaseDate(r.date)}</div>
                     {i === 0 && (
-                      <span className="mt-3 inline-block rounded-[12px] bg-[linear-gradient(100deg,#6ef5ff,#8f7cff)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0a0b1d]">
+                      <span className="mt-3 inline-block rounded-[12px] bg-[linear-gradient(100deg,#f5f5f7,#c7c7cc)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0a0a0b]">
                         LATEST
                       </span>
                     )}

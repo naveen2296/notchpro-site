@@ -1,19 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { ArrowUpRight, Check, MessageSquare, Terminal } from "lucide-react";
+import { ArrowUpRight, Check, Command, MessageSquare, Terminal, X } from "lucide-react";
 import { NAV, SITE, asset } from "@/lib/site";
 import { onIslandNotice } from "@/lib/islandBus";
-import type { Notice } from "@/components/island/activities";
+import type { ActivityKind, Notice } from "@/components/island/activities";
+import { ProductIsland } from "@/components/island/ProductIsland";
+import { ONYX } from "@/components/island/themes";
+import { openPalette } from "@/components/palette/SitePalette";
 
-// The site's navigation is a NotchPro island: it hugs the top edge, shows where you are and how far you've
-// read, opens into the menu when you point at it, and pops notices (try "Run" in the developer section).
+// The site's menu is a NotchPro island: a small glass pill on the top edge that shows where you are and how far
+// you've read, and pops notices (try Run in the developer section). Click it and it grows, from its own shape,
+// into a full-screen menu.
 
 const SPRING = { type: "spring", stiffness: 340, damping: 30, mass: 0.9 } as const;
-
 const PAGE_LABEL: Record<string, string> = {
   "/": "NotchPro",
   "/features": "Features",
@@ -22,16 +25,16 @@ const PAGE_LABEL: Record<string, string> = {
   "/support": "Support",
   "/privacy": "Privacy",
 };
+const MENU_ACTS: ActivityKind[] = ["music", "timer", "download", "cat", "message", "charging"];
 
 function useSectionLabel(pathname: string) {
   const [label, setLabel] = useState(PAGE_LABEL[pathname] ?? "NotchPro");
   useEffect(() => {
     const base = PAGE_LABEL[pathname] ?? "NotchPro";
     const update = () => {
-      const marks = Array.from(document.querySelectorAll<HTMLElement>("[data-island]"));
       let current = base;
       const line = window.innerHeight * 0.45;
-      for (const m of marks) if (m.getBoundingClientRect().top <= line) current = m.dataset.island || base;
+      for (const m of Array.from(document.querySelectorAll<HTMLElement>("[data-island]"))) if (m.getBoundingClientRect().top <= line) current = m.dataset.island || base;
       setLabel(current);
     };
     update();
@@ -45,47 +48,38 @@ function useSectionLabel(pathname: string) {
   return label;
 }
 
+function MenuIsland() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setI((x) => (x + 1) % MENU_ACTS.length), 2600);
+    return () => window.clearInterval(id);
+  }, []);
+  return <ProductIsland state={{ mode: "activity", kind: MENU_ACTS[i] }} theme={ONYX} shape="pill" />;
+}
+
 export function NavIsland() {
-  // With trailingSlash the path can be "/privacy/"; compare without the slash.
   const raw = usePathname() || "/";
-  // The Store links open /privacy.html and /support.html: treat them as /privacy and /support.
   const pathname = raw.length > 1 ? raw.replace(/\.html$/, "").replace(/\/+$/, "") || "/" : raw;
   const label = useSectionLabel(pathname);
   const [open, setOpen] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [booted, setBooted] = useState(false);
   const [vw, setVw] = useState(1440);
-  const closeTimer = useRef<number | undefined>(undefined);
+  const [vh, setVh] = useState(900);
+  const [hot, setHot] = useState<number | null>(null);
   const noticeTimer = useRef<number | undefined>(undefined);
-  const root = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLElement>(null);
-  // On the home page the hero's own island owns the top edge; the menu drops in once it scrolls away.
-  const [heroOwnsTop, setHeroOwnsTop] = useState(false);
-  useEffect(() => {
-    const hero = document.querySelector("[data-hero-notch]");
-    if (!hero) return;
-    const io = new IntersectionObserver(([e]) => setHeroOwnsTop(e.intersectionRatio > 0.35), { threshold: [0, 0.35, 1] });
-    io.observe(hero);
-    return () => {
-      io.disconnect();
-      setHeroOwnsTop(false);
-    };
-  }, [pathname]);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
   useEffect(() => {
-    const t = window.setTimeout(() => setBooted(true), 350);
-    const onResize = () => setVw(window.innerWidth);
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener("resize", onResize);
+    const f = () => {
+      setVw(window.innerWidth);
+      setVh(window.innerHeight);
     };
+    f();
+    window.addEventListener("resize", f);
+    return () => window.removeEventListener("resize", f);
   }, []);
 
-  // Close the menu when the page changes.
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
@@ -95,7 +89,6 @@ export function NavIsland() {
   useEffect(
     () =>
       onIslandNotice((n) => {
-        setOpen(false);
         setNotice(n);
         window.clearTimeout(noticeTimer.current);
         noticeTimer.current = window.setTimeout(() => setNotice(null), 4200);
@@ -106,167 +99,170 @@ export function NavIsland() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onDown = (e: PointerEvent) => {
-      if (root.current && !root.current.contains(e.target as Node)) setOpen(false);
-    };
     window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", onDown);
+    document.documentElement.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", onDown);
+      document.documentElement.style.overflow = "";
     };
   }, [open]);
 
-  // Open on a deliberate hover (not when the mouse just passes on its way to the browser's tabs).
-  const enter = useCallback((e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(() => setOpen(true), 320);
-  }, []);
-  const leave = useCallback((e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    closeTimer.current = window.setTimeout(() => setOpen(false), 260);
-  }, []);
-
-  const mode = open ? "open" : notice ? "notice" : "rest";
-  const size = mode === "open" ? { w: 560, h: 292 } : mode === "notice" ? { w: 380, h: 64 } : { w: booted ? 236 : 120, h: 38 };
-  const r = mode === "open" ? 30 : mode === "notice" ? 26 : 19;
+  const pill = notice ? { w: 380, h: 64, r: 26 } : { w: 250, h: 40, r: 20 };
+  const pw = Math.min(pill.w, vw - 24);
+  // The full-screen menu grows out of the pill's own shape.
+  const from = `inset(0px ${(vw - pw) / 2}px ${vh - pill.h}px ${(vw - pw) / 2}px round 0px 0px ${pill.r}px ${pill.r}px)`;
+  const to = "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
 
   return (
-    <div ref={root} className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3">
-      <motion.nav
-        ref={navRef}
-        aria-label="Main"
-        onPointerEnter={enter}
-        onPointerLeave={leave}
-        initial={{ y: -60 }}
-        animate={{
-          y: heroOwnsTop && !notice ? -70 : 0,
-          width: Math.min(size.w, vw - 24),
-          height: size.h,
-          borderBottomLeftRadius: r,
-          borderBottomRightRadius: r,
-        }}
-        transition={SPRING}
-        className="pointer-events-auto relative overflow-hidden text-[#f2f3fb]"
-        style={{
-          // Liquid glass: see-through, frosted and saturated, with a bright lower rim where light catches it.
-          background:
-            "radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.08), transparent 60%), linear-gradient(180deg, rgba(16,17,40,.58), rgba(12,13,32,.46))",
-          backdropFilter: "blur(24px) saturate(200%) brightness(1.05)",
-          WebkitBackdropFilter: "blur(24px) saturate(200%) brightness(1.05)",
-          boxShadow:
-            "0 24px 60px -18px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,255,255,.28), inset 1px 0 0 rgba(255,255,255,.08), inset -1px 0 0 rgba(255,255,255,.08), inset 0 -14px 24px -18px rgba(180,170,255,.35)",
-        }}
-      >
-        <AnimatePresence mode="popLayout" initial={false}>
-          {mode === "rest" && (
-            <motion.button
-              key="rest"
-              onClick={() => setOpen(true)}
-              aria-expanded={false}
-              aria-label={`Open menu. You're at: ${label}`}
-              className="absolute inset-0 flex items-center gap-3 px-3.5"
-              initial={{ opacity: 0, filter: "blur(4px)" }}
-              animate={{ opacity: 1, filter: "blur(0px)", transition: { delay: 0.1, duration: 0.3 } }}
-              exit={{ opacity: 0, transition: { duration: 0.12 } }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset("/icon.svg")} alt="" width={20} height={20} className="rounded-[12px]" />
-              <span className="relative flex-1 overflow-hidden text-left text-[13px] font-medium">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={label}
-                    className="block truncate"
-                    initial={{ y: 12, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -12, opacity: 0 }}
-                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    {label}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-              <span className="relative h-[4px] w-[38px] overflow-hidden rounded-full bg-white/15">
-                <motion.span
-                  className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-[linear-gradient(90deg,#6ef5ff,#8f7cff,#ff5ac8)]"
-                  style={{ scaleX: progress }}
-                />
-              </span>
-            </motion.button>
-          )}
-
-          {mode === "notice" && notice && (
-            <motion.div
-              key="notice"
-              role="status"
-              className="absolute inset-0 flex items-center gap-3 px-4"
-              initial={{ opacity: 0, y: 8, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: 0.1, duration: 0.35 } }}
-              exit={{ opacity: 0, transition: { duration: 0.12 } }}
-            >
-              <span
-                className="grid size-9 shrink-0 place-items-center rounded-[32%]"
-                style={{ background: `color-mix(in srgb, ${notice.accent ?? "#6ef5ff"} 22%, transparent)`, color: notice.accent ?? "#6ef5ff" }}
-              >
-                {notice.icon === "terminal" ? <Terminal size={18} /> : notice.icon === "message" ? <MessageSquare size={18} /> : <Check size={18} />}
-              </span>
-              <span className="min-w-0 leading-tight">
-                <span className="block truncate text-[14px] font-semibold">{notice.title}</span>
-                {notice.message && <span className="block truncate text-[12px] text-white/60">{notice.message}</span>}
-              </span>
-            </motion.div>
-          )}
-
-          {mode === "open" && (
-            <motion.div
-              key="open"
-              className="absolute inset-0 flex flex-col p-3 pt-3.5"
-              initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: 0.12, duration: 0.35, ease: [0.16, 1, 0.3, 1] } }}
-              exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
-            >
-              <div className="grid flex-1 grid-cols-2 gap-1.5 sm:grid-cols-3">
-                {NAV.map((n, i) => {
-                  const active = n.href === "/" ? pathname === "/" : pathname.startsWith(n.href);
-                  return (
-                    <motion.div
-                      key={n.href}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0, transition: { delay: 0.14 + i * 0.03 } }}
-                    >
-                      <Link
-                        href={n.href}
-                        onClick={() => setOpen(false)}
-                        className={`group flex h-full flex-col justify-between rounded-[26px] p-3 transition-colors ${
-                          active ? "bg-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,.2)]" : "bg-white/[0.05] hover:bg-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,.08)]"
-                        }`}
-                      >
-                        <span className="flex items-center justify-between text-[14px] font-semibold">
-                          {n.label}
-                          <ArrowUpRight size={14} className="opacity-0 transition group-hover:opacity-60" />
-                        </span>
-                        <span className="text-[11.5px] text-white/50">{n.hint}</span>
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-              </div>
-              <div className="mt-2 flex items-center gap-2">
-                <a
-                  href={SITE.storeUrl}
-                  className="flex h-10 flex-1 items-center justify-center gap-2 rounded-[26px] bg-white text-[13.5px] font-semibold text-[#0a0b1d] transition hover:bg-[#e8fbff]"
-                >
-                  Get it from the Microsoft Store <ArrowUpRight size={15} />
-                </a>
-                <span className="hidden h-10 items-center rounded-[26px] bg-white/[0.05] px-3 font-mono text-[11.5px] text-white/55 sm:flex">
-                  v{SITE.version}
+    <>
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3">
+        <motion.button
+          aria-label={notice ? notice.title : `Open the menu. You're at: ${label}`}
+          aria-expanded={open}
+          onClick={() => setOpen(true)}
+          initial={{ y: -60 }}
+          animate={{ y: open ? -70 : 0, width: pw, height: pill.h, borderBottomLeftRadius: pill.r, borderBottomRightRadius: pill.r }}
+          transition={SPRING}
+          className="pointer-events-auto relative overflow-hidden text-left text-[#f5f5f7]"
+          style={{
+            background: "linear-gradient(180deg, rgba(10,10,11,.82), rgba(22,22,24,.72))",
+            backdropFilter: "blur(22px) saturate(180%)",
+            WebkitBackdropFilter: "blur(22px) saturate(180%)",
+            boxShadow: "0 20px 50px -16px rgba(0,0,0,.85), inset 0 -1px 0 rgba(255,255,255,.22), inset 1px 0 0 rgba(255,255,255,.06), inset -1px 0 0 rgba(255,255,255,.06)",
+          }}
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+            {notice ? (
+              <motion.span key="n" role="status" className="absolute inset-0 flex items-center gap-3 px-4" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.1 } }} exit={{ opacity: 0 }}>
+                <span className="grid size-9 shrink-0 place-items-center rounded-[12px]" style={{ background: `color-mix(in srgb, ${notice.accent ?? "#f5f5f7"} 22%, transparent)`, color: notice.accent ?? "#f5f5f7" }}>
+                  {notice.icon === "terminal" ? <Terminal size={18} /> : notice.icon === "message" ? <MessageSquare size={18} /> : <Check size={18} />}
                 </span>
+                <span className="min-w-0 leading-tight">
+                  <span className="block truncate text-[14px] font-semibold">{notice.title}</span>
+                  {notice.message && <span className="block truncate text-[12px] text-white/60">{notice.message}</span>}
+                </span>
+              </motion.span>
+            ) : (
+              <motion.span key="r" className="absolute inset-0 flex items-center gap-3 px-3.5" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.1 } }} exit={{ opacity: 0 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset("/icon.svg")} alt="" width={20} height={20} className="rounded-[6px]" />
+                <span className="relative flex-1 overflow-hidden text-[13px] font-medium">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span key={label} className="block truncate" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }} transition={{ duration: 0.25 }}>
+                      {label}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+                <span className="relative h-[4px] w-[34px] overflow-hidden rounded-full bg-white/15">
+                  <motion.span className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-white" style={{ scaleX: progress }} />
+                </span>
+                <span className="flex flex-col gap-[3px] pl-1" aria-hidden>
+                  <span className="block h-[1.5px] w-3.5 rounded-full bg-white/80" />
+                  <span className="block h-[1.5px] w-2.5 rounded-full bg-white/80" />
+                </span>
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.button>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="dialog"
+            aria-label="Menu"
+            className="fixed inset-0 z-[90] overflow-y-auto text-white"
+            initial={{ clipPath: from }}
+            animate={{ clipPath: to, transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] } }}
+            exit={{ clipPath: from, transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.1 } }}
+            style={{ background: "radial-gradient(60% 55% at 70% 0%, rgba(255,255,255,.10), transparent 70%), radial-gradient(40% 40% at 0% 100%, rgba(255,255,255,.06), transparent 70%), #060607" }}
+          >
+            <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.7)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.7)_1px,transparent_1px)] [background-size:80px_80px]" aria-hidden />
+            <div className="relative mx-auto flex min-h-full w-full max-w-[1560px] flex-col px-[clamp(20px,3.5vw,56px)] pb-10 pt-6">
+              <div className="flex items-center justify-between">
+                <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5 text-[16px] font-semibold">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={asset("/icon.svg")} alt="" width={30} height={30} className="rounded-[8px]" />
+                  NotchPro
+                </Link>
+                <button onClick={() => setOpen(false)} className="flex h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 text-[14px] transition hover:bg-white/[0.12]" aria-label="Close the menu">
+                  Close <X size={16} />
+                </button>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.nav>
-    </div>
+
+              <div className="mt-[6vh] grid flex-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
+                <nav aria-label="Main" onMouseLeave={() => setHot(null)}>
+                  <ul>
+                    {NAV.map((n, k) => {
+                      const active = n.href === "/" ? pathname === "/" : pathname.startsWith(n.href);
+                      return (
+                        <li key={n.href} className="overflow-hidden border-b border-white/[0.08]">
+                          <motion.div initial={{ y: "100%" }} animate={{ y: 0, transition: { delay: 0.28 + k * 0.05, duration: 0.8, ease: [0.16, 1, 0.3, 1] } }} exit={{ y: "100%", transition: { duration: 0.3 } }}>
+                            <Link
+                              href={n.href}
+                              onClick={() => setOpen(false)}
+                              onMouseEnter={() => setHot(k)}
+                              className="group flex items-baseline gap-5 py-[clamp(8px,1.4vh,16px)] transition-opacity duration-300"
+                              style={{ opacity: hot === null || hot === k ? 1 : 0.28 }}
+                            >
+                              <span className="w-8 font-mono text-[12px] text-white/40">{String(k + 1).padStart(2, "0")}</span>
+                              <span className="font-display text-[clamp(40px,6.2vw,96px)] font-bold leading-[0.95] tracking-[-0.055em] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-4">
+                                {n.label}
+                              </span>
+                              {active && <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-black">HERE</span>}
+                              <span className="ml-auto hidden text-[14px] text-white/45 sm:block">{n.hint}</span>
+                              <ArrowUpRight size={26} className="shrink-0 -translate-x-2 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100" />
+                            </Link>
+                          </motion.div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </nav>
+
+                <motion.aside initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.45, duration: 0.8 } }} exit={{ opacity: 0 }} className="flex flex-col gap-4">
+                  <div className="glass relative grid min-h-[240px] place-items-center overflow-hidden rounded-[32px]">
+                    <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_30%,rgba(255,255,255,.12),transparent_70%)]" />
+                    <div className="relative scale-[1.25]">
+                      <MenuIsland />
+                    </div>
+                    <span className="absolute bottom-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">Live on the island</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      onClick={() => {
+                        setOpen(false);
+                        window.setTimeout(() => openPalette(), 450);
+                      }}
+                      className="glass flex flex-col items-start gap-6 rounded-[26px] p-5 text-left transition hover:bg-white/[0.08]"
+                    >
+                      <Command size={22} />
+                      <span>
+                        <span className="block text-[16px] font-semibold">Command palette</span>
+                        <span className="text-[13px] text-white/50">Ctrl Shift Space</span>
+                      </span>
+                    </button>
+                    <a href={SITE.newIssueUrl} className="glass flex flex-col items-start gap-6 rounded-[26px] p-5 transition hover:bg-white/[0.08]">
+                      <MessageSquare size={22} />
+                      <span>
+                        <span className="block text-[16px] font-semibold">Report a problem</span>
+                        <span className="text-[13px] text-white/50">GitHub issues</span>
+                      </span>
+                    </a>
+                  </div>
+                  <a href={SITE.storeUrl} className="btn btn-primary w-full justify-between">
+                    Get NotchPro from the Microsoft Store <ArrowUpRight size={18} />
+                  </a>
+                  <div className="flex justify-between font-mono text-[11.5px] text-white/35">
+                    <span>v{SITE.version}</span>
+                    <span>No account · No ads · No tracking</span>
+                  </div>
+                </motion.aside>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

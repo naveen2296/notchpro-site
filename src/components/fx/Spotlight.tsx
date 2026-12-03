@@ -7,7 +7,7 @@ import clsx from "clsx";
 export function Spotlight({
   children,
   className,
-  color = "110,245,255",
+  color = "245,245,247",
   as: Tag = "div",
 }: {
   children: React.ReactNode;
