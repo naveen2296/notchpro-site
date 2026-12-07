@@ -145,7 +145,7 @@ export function NavIsland() {
             ) : (
               <motion.span key="r" className="absolute inset-0 flex items-center gap-3 px-3.5" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.1 } }} exit={{ opacity: 0 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset("/icon.svg")} alt="" width={20} height={20} className="rounded-[6px]" />
+                <img src={asset("/icon.svg")} alt="" width={20} height={20} className="rounded-[4.5px]" />
                 <span className="relative flex-1 overflow-hidden text-[13px] font-medium">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span key={label} className="block truncate" initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }} transition={{ duration: 0.25 }}>
@@ -182,7 +182,7 @@ export function NavIsland() {
               <div className="flex items-center justify-between">
                 <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5 text-[16px] font-semibold">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset("/icon.svg")} alt="" width={30} height={30} className="rounded-[8px]" />
+                  <img src={asset("/icon.svg")} alt="" width={30} height={30} className="rounded-[7px]" />
                   NotchPro
                 </Link>
                 <button onClick={() => setOpen(false)} className="flex h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 text-[14px] transition hover:bg-white/[0.12]" aria-label="Close the menu">
