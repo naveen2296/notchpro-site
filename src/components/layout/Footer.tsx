@@ -15,7 +15,7 @@ const COLS = [
     links: [
       { href: "/developers", label: "Developer API" },
       { href: "/developers#claude-code", label: "Claude Code hooks" },
-      { href: "/developers#activities", label: "Live activities" },
+      { href: "/developers#endpoints", label: "Endpoints" },
     ],
   },
   {

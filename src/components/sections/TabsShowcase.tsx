@@ -8,18 +8,20 @@ import { ONYX } from "@/components/island/themes";
 import { FitScale } from "@/components/island/FitScale";
 import { prefersReducedMotion } from "@/lib/gsap";
 
-// Inside the island: its eight tabs next to the island itself, open on that tab. It steps through them on its
+// Inside the island: its tabs next to the island itself, open on that tab. It steps through them on its
 // own while you look, until you pick one. On phones the island is drawn narrow (cards stacked, scrolling inside)
 // at full size, so it stays readable.
 
 const COPY: Record<PanelTab, string> = {
-  home: "Clock, weather, music, sound and Bluetooth.",
-  music: "Any player. Cover, scrubbing, synced lyrics.",
+  home: "Clock, weather, music, sound, Bluetooth.",
+  music: "Any player, synced lyrics. Pause: your history.",
+  alerts: "Every app's notifications, grouped.",
   controls: "Wi-Fi, Bluetooth, Night light, Focus, power.",
-  clipboard: "All you copied, searchable, plus a file shelf.",
+  clipboard: "All you copied, searchable. Plus a file shelf.",
   pdf: "33 tools. Big files open at once.",
-  meetings: "Recorded when you say so, transcribed on your PC.",
-  timer: "Focus sessions, streaks and a mascot.",
+  meetings: "Recorded when you say so. Transcribed on your PC.",
+  bot: "Type or say it. The bot does it.",
+  timer: "Focus sessions, streaks, a mascot.",
   desktops: "Every virtual desktop and its windows.",
 };
 
@@ -66,7 +68,7 @@ export function TabsShowcase() {
         <div>
           <div className="eyebrow">Inside the island</div>
           <h2 className="display-md mt-4">
-            Eight tabs. <span className="accent-grad font-serif font-normal italic">One hover.</span>
+            Every tab. <span className="accent-grad font-serif font-normal italic">One hover.</span>
           </h2>
           <ol className="mt-8 hidden space-y-1 lg:block">
             {TABS.map((t, k) => {

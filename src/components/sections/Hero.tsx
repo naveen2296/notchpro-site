@@ -1,33 +1,68 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Command, FileUp, Hand, MousePointer2, MousePointerClick } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { Laptop } from "@/components/laptop/Laptop";
-import { IslandScreen, SCREEN_SIZE } from "@/components/playground/IslandScreen";
+import { IslandScreen, SCREEN_SIZE, type ScreenSize } from "@/components/playground/IslandScreen";
 import { ACTS, Compact, Expanded, useDemoLive, type ActId } from "@/components/playground/acts";
 import { ONYX, themeVars } from "@/components/island/themes";
 import { openPalette } from "@/components/palette/SitePalette";
 import { StoreButton } from "@/components/StoreButton";
 import { SITE } from "@/lib/site";
 
-// The first screen. Left: the words, the numbers and the way in. Right: a laptop that opens its lid on load,
-// with the real, interactive island at the top of its screen; live islands float around it at different
-// depths, wired to the notch by light, and fly back into it as you scroll.
+// The first screen. The words, then a laptop that opens its lid on load, with the real, interactive island at
+// the top of its screen; live islands float around it at different depths, wired to the notch by light, and fly
+// back into it as you scroll. Phones get the same scene, laid out taller: islands above and below the laptop.
 
-const CANVAS = { w: 1400, h: 800 };
-const LID = { x: 150, y: 30, w: 1100 };
-const NOTCH = { x: LID.x + LID.w / 2, y: LID.y + 30 };
+type Sat = { id: ActId; x: number; y: number; f: number; expanded?: boolean; depth: number; anchor?: [number, number] };
+type Scene = { canvas: { w: number; h: number }; lid: { x: number; y: number; w: number }; notch: { x: number; y: number }; screen: ScreenSize; maxScale: number; sats: Sat[] };
 
-type Sat = { id: ActId; x: number; y: number; f: number; expanded?: boolean; depth: number; anchor: [number, number] };
-const SATS: Sat[] = [
-  { id: "timer", x: 0, y: 92, f: 0.9, depth: 1.2, anchor: [261, 114] },
-  { id: "music", x: -30, y: 300, f: 0.64, expanded: true, depth: 1.6, anchor: [328, 366] },
-  { id: "buds", x: 20, y: 600, f: 0.85, depth: 1.1, anchor: [318, 620] },
-  { id: "call", x: 1100, y: 70, f: 0.8, depth: 0.9, anchor: [1100, 94] },
-  { id: "message", x: 1080, y: 290, f: 0.74, depth: 1.4, anchor: [1080, 314] },
-  { id: "claude", x: 1070, y: 540, f: 0.74, depth: 1.8, anchor: [1070, 578] },
-];
+const DESK: Scene = {
+  canvas: { w: 1400, h: 800 },
+  lid: { x: 150, y: 30, w: 1100 },
+  notch: { x: 700, y: 60 },
+  screen: "desktop",
+  maxScale: 1.05,
+  sats: [
+    { id: "timer", x: 0, y: 92, f: 0.9, depth: 1.2, anchor: [261, 114] },
+    { id: "music", x: -30, y: 300, f: 0.64, expanded: true, depth: 1.6, anchor: [328, 366] },
+    { id: "buds", x: 20, y: 600, f: 0.85, depth: 1.1, anchor: [318, 620] },
+    { id: "call", x: 1100, y: 70, f: 0.8, depth: 0.9, anchor: [1100, 94] },
+    { id: "message", x: 1080, y: 290, f: 0.74, depth: 1.4, anchor: [1080, 314] },
+    { id: "claude", x: 1070, y: 540, f: 0.74, depth: 1.8, anchor: [1070, 578] },
+  ],
+};
+
+// Phones and small tablets: the same laptop and islands, two above it and three below.
+const PHONE: Scene = {
+  canvas: { w: 480, h: 816 },
+  lid: { x: 22, y: 132, w: 436 },
+  notch: { x: 240, y: 158 },
+  screen: "mini",
+  maxScale: 1.2,
+  sats: [
+    { id: "timer", x: 2, y: 20, f: 0.8, depth: 1.2 },
+    { id: "call", x: 164, y: 70, f: 0.78, depth: 0.9 },
+    { id: "music", x: 22, y: 468, f: 0.78, expanded: true, depth: 1.6 },
+    { id: "message", x: 0, y: 652, f: 0.8, depth: 1.4 },
+    { id: "claude", x: 120, y: 720, f: 0.8, depth: 1.8 },
+  ],
+};
+
+/** Where a beam meets an island: given, or the middle of the edge that faces the notch. */
+function anchorOf(s: Sat, scene: Scene): [number, number] {
+  if (s.anchor) return s.anchor;
+  const [w, h] = s.expanded ? ACTS[s.id].expanded : ACTS[s.id].compact;
+  return [s.x + (w * s.f) / 2, s.y < scene.lid.y ? s.y + h * s.f : s.y];
+}
+
+const WIDE = "(min-width: 900px)";
+const subscribeWide = (cb: () => void) => {
+  const m = window.matchMedia(WIDE);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
 
 /** Width of whichever element is attached now (a callback ref, so switching layouts re-measures). */
 function useWidth<T extends HTMLElement>() {
@@ -82,20 +117,13 @@ export function Hero() {
   const [stageRef, stageW] = useWidth<HTMLDivElement>();
   const [screenRef, screenW] = useWidth<HTMLDivElement>();
   const [entered, setEntered] = useState(false);
-  const [vw, setVw] = useState(1440);
   const live = useDemoLive();
 
-  useEffect(() => {
-    const f = () => setVw(document.documentElement.clientWidth);
-    f();
-    window.addEventListener("resize", f);
-    return () => window.removeEventListener("resize", f);
-  }, []);
-
-  const compact = vw < 640;
-  const showSats = vw >= 900;
-  const scr = compact ? SCREEN_SIZE.compact : SCREEN_SIZE.desktop;
-  const canvasScale = Math.min(1.05, stageW / CANVAS.w);
+  // One scene at a time: the wide one from 900px, the tall one below (the server draws the wide one).
+  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => true);
+  const S = wide ? DESK : PHONE;
+  const scr = SCREEN_SIZE[S.screen];
+  const canvasScale = Math.min(S.maxScale, stageW / S.canvas.w);
 
   useGSAP(
     () => {
@@ -120,8 +148,8 @@ export function Hero() {
         const cx = box.offsetLeft + box.offsetWidth / 2;
         const cy = box.offsetTop + box.offsetHeight / 2;
         gsap.to(box.querySelector("[data-sat]"), {
-          x: NOTCH.x - cx,
-          y: NOTCH.y - cy,
+          x: S.notch.x - cx,
+          y: S.notch.y - cy,
           scale: 0.1,
           autoAlpha: 0,
           ease: "power2.in",
@@ -130,7 +158,7 @@ export function Hero() {
       });
       gsap.to(q("[data-beams]"), { opacity: 0, ease: "none", scrollTrigger: { trigger: section.current, start: "top top", end: "40% top", scrub: true } });
     },
-    { scope: section },
+    { scope: section, dependencies: [wide], revertOnUpdate: true },
   );
 
   // Depth: the islands drift with the mouse, nearer ones more; the laptop leans a touch.
@@ -156,7 +184,7 @@ export function Hero() {
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
-  }, [showSats, stageW]);
+  }, [wide, stageW]);
 
   return (
     <section ref={section} className="relative isolate overflow-hidden pt-[clamp(76px,10vh,110px)]" data-island="NotchPro" data-tone="brand">
@@ -186,61 +214,48 @@ export function Hero() {
           </div>
         </div>
 
-        {/* The laptop and its islands */}
-        {showSats ? (
-          <div ref={stageRef} className="relative mx-auto mt-8 max-w-[1500px] [perspective:2600px] max-[899px]:hidden" style={{ height: stageW ? CANVAS.h * canvasScale : undefined }}>
-            <div className="absolute left-1/2 top-0" style={{ width: CANVAS.w, height: CANVAS.h, transform: `translateX(-50%) scale(${canvasScale || 0.0001})`, transformOrigin: "top center" }}>
-              <div ref={stageInner} className="relative h-full w-full [transform-style:preserve-3d]">
-                <div className="absolute" style={{ left: LID.x, top: LID.y, width: LID.w }}>
-                  <Laptop lidRef={lid} variant={compact ? "tablet" : "laptop"}>
+        {/* The laptop and its islands: the same scene on every screen, scaled to fit. */}
+        <div ref={stageRef} className="relative mx-auto mt-8 max-w-[1500px] [perspective:2600px] max-[899px]:-mx-1 max-[899px]:mt-6" style={{ height: stageW ? S.canvas.h * canvasScale : undefined }}>
+          <div className="absolute left-1/2 top-0" style={{ width: S.canvas.w, height: S.canvas.h, transform: `translateX(-50%) scale(${canvasScale || 0.0001})`, transformOrigin: "top center" }}>
+            <div ref={stageInner} className="relative h-full w-full [transform-style:preserve-3d]">
+              <div className="absolute" style={{ left: S.lid.x, top: S.lid.y, width: S.lid.w }}>
+                <Laptop lidRef={lid}>
                   <div ref={screenRef} className="relative w-full" style={{ aspectRatio: `${scr.w} / ${scr.h}` }} data-screen>
                     <div className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${screenW / scr.w || 0.0001})` }}>
-                      <IslandScreen compact={compact} entered={entered} />
+                      <IslandScreen screen={S.screen} entered={entered} />
                     </div>
                   </div>
                 </Laptop>
-                </div>
-              <>
-                  <svg data-beams className="pointer-events-none absolute inset-0 z-10 overflow-visible" width={CANVAS.w} height={CANVAS.h} aria-hidden>
-                    <defs>
-                      <linearGradient id="beam" x1="0" x2="1">
-                        <stop offset="0" stopColor="#fff" stopOpacity=".05" />
-                        <stop offset=".5" stopColor="#fff" stopOpacity=".55" />
-                        <stop offset="1" stopColor="#fff" stopOpacity=".05" />
-                      </linearGradient>
-                    </defs>
-                    {SATS.map((s) => {
-                      const [ax, ay] = s.anchor;
-                      const mx = (NOTCH.x + ax) / 2;
-                      const d = `M ${NOTCH.x} ${NOTCH.y} C ${mx} ${NOTCH.y + 40}, ${mx} ${ay}, ${ax} ${ay}`;
-                      return (
-                        <g key={s.id}>
-                          <path data-beam d={d} fill="none" stroke="url(#beam)" strokeWidth={1.2} strokeDasharray="600" />
-                          <path d={d} fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth={1.6} strokeLinecap="round" strokeDasharray="2 22" />
-                        </g>
-                      );
-                    })}
-                  </svg>
-                  <div className="pointer-events-none absolute inset-0 z-20">
-                    {SATS.map((s) => (
-                      <Satellite key={s.id} s={s} live={live} />
-                    ))}
-                  </div>
-                </>
+              </div>
+              <svg data-beams className="pointer-events-none absolute inset-0 z-10 overflow-visible" width={S.canvas.w} height={S.canvas.h} aria-hidden>
+                <defs>
+                  <linearGradient id="beam" x1="0" x2="1">
+                    <stop offset="0" stopColor="#fff" stopOpacity=".05" />
+                    <stop offset=".5" stopColor="#fff" stopOpacity=".55" />
+                    <stop offset="1" stopColor="#fff" stopOpacity=".05" />
+                  </linearGradient>
+                </defs>
+                {S.sats.map((s) => {
+                  const [ax, ay] = anchorOf(s, S);
+                  const { x: nx, y: ny } = S.notch;
+                  const mx = (nx + ax) / 2;
+                  const d = `M ${nx} ${ny} C ${mx} ${ny + (ay < ny ? -30 : 40)}, ${mx} ${ay}, ${ax} ${ay}`;
+                  return (
+                    <g key={s.id}>
+                      <path data-beam d={d} fill="none" stroke="url(#beam)" strokeWidth={wide ? 1.2 : 1.8} strokeDasharray="600" />
+                      <path d={d} fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth={wide ? 1.6 : 2.2} strokeLinecap="round" strokeDasharray={wide ? "2 22" : "2 16"} />
+                    </g>
+                  );
+                })}
+              </svg>
+              <div className="pointer-events-none absolute inset-0 z-20">
+                {S.sats.map((s) => (
+                  <Satellite key={s.id} s={s} live={live} />
+                ))}
               </div>
             </div>
           </div>
-        ) : (
-          <div className={`relative mx-auto mt-7 min-[900px]:hidden ${compact ? "max-w-[420px]" : "max-w-[760px]"}`}>
-            <Laptop lidRef={lid} variant={compact ? "tablet" : "laptop"}>
-                  <div ref={screenRef} className="relative w-full" style={{ aspectRatio: `${scr.w} / ${scr.h}` }} data-screen>
-                    <div className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${screenW / scr.w || 0.0001})` }}>
-                      <IslandScreen compact={compact} entered={entered} />
-                    </div>
-                  </div>
-                </Laptop>
-          </div>
-        )}
+        </div>
 
         <div data-in className="relative z-10 mx-auto mt-6 grid max-w-[1240px] grid-cols-3 items-stretch gap-2 sm:gap-2.5 lg:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,2.2fr)]">
           {[

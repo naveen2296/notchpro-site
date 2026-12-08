@@ -25,6 +25,7 @@ import {
   ShoppingBag,
   Sparkles,
   Zap,
+  Mic,
 } from "lucide-react";
 import { THEMES } from "@/components/island/themes";
 import { hasPlayground, sendPlay } from "@/lib/playBus";
@@ -180,6 +181,7 @@ export function SitePalette() {
       island("Start a focus timer", AlarmClock, { act: "timer" }, "pomodoro"),
       island("Ring me", Phone, { act: "call" }, "call teams"),
       island("Download a file", Download, { act: "download" }),
+      island("Talk to Agent Bot", Mic, { act: "bot" }, "voice assistant hey notch speak"),
       island("Ask Claude for permission", Bot, { act: "claude" }, "agent ai"),
       island("Plug in the charger", Zap, { act: "charging" }, "battery"),
       island("Turn on Focus", Moon, { act: "focus" }, "do not disturb"),
@@ -187,7 +189,7 @@ export function SitePalette() {
       island("Open PDF Studio", FileText, { panel: true, tab: "pdf" }),
       section("Inside the island", "#tabs", Sparkles),
       section("Live activities", "#live", Zap),
-      section("A day with NotchPro", "#day", History),
+      section("Agent Bot", "#bot", Mic),
       section("Themes", "#themes", PaletteIcon),
       section("Developers", "#dev", Code2),
       section("Questions", "#faq", HelpCircle),

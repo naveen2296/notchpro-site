@@ -62,7 +62,11 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Does it record my meetings without asking?",
-    a: "Never. When a call starts NotchPro asks first, nothing is recorded unless you press Record, and a red dot shows on the notch while it records. Speech is transcribed on your PC.",
+    a: "Never. When a call starts NotchPro asks first, nothing is recorded unless you press Record, and a red light shows on the notch while it records. Speech is transcribed on your PC.",
+  },
+  {
+    q: "Is Agent Bot always listening?",
+    a: "No. The microphone is on only while the bot is showing, unless you turn on “Hey Notch” (off by default). Speech is turned into text on your PC, so your voice never leaves it.",
   },
   {
     q: "Can I use it with several monitors, or hide it in games?",

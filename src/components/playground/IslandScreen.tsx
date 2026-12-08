@@ -14,15 +14,16 @@ import { ACTS, Bubble, Compact, DOCK, Expanded, type ActId, type Live } from "./
 // The laptop's screen: a Windows desktop with the NotchPro island hanging from its top edge (under the camera)
 // and the activities as apps on the taskbar. Tap or drag an app onto the island, hover to expand it, click or
 // pull it down to open it, scroll on it for volume, drop a real file on the screen. Drawn at a fixed design
-// size and scaled by the parent.
+// size and scaled by the parent. "mini" is the same 16:10 desktop, drawn smaller for the laptop on phones.
 
-export const SCREEN_SIZE = { desktop: { w: 960, h: 600 }, compact: { w: 400, h: 580 } };
+export type ScreenSize = "desktop" | "mini";
+export const SCREEN_SIZE: Record<ScreenSize, { w: number; h: number }> = { desktop: { w: 960, h: 600 }, mini: { w: 600, h: 375 } };
 
-// The open island: wide on the laptop, narrow (cards stacked, scrolling inside) on a phone-sized screen.
-const PANEL = { desktop: [900, 318], compact: [384, 428] } as const;
+// The open island is the wide one on both; on the mini screen it's scaled down to fit.
+const PANEL_WH = [900, 318] as const;
 const SPRING = { type: "spring", stiffness: 420, damping: 32, mass: 0.85 } as const;
 const LONG: ActId[] = ["music", "timer", "call", "download"];
-const DEMO: ActId[] = ["music", "message", "timer", "download", "claude", "charging", "buds", "call"];
+const DEMO: ActId[] = ["music", "bot", "message", "timer", "download", "claude", "charging", "buds", "call"];
 const SWATCHES: IslandTheme[] = [ONYX, THEMES[0], THEMES[6], THEMES[3], THEMES[5], THEMES[7], THEMES[11]];
 
 function Rim({ w, h, r, progress, color }: { w: number; h: number; r: number; progress: number; color: string }) {
@@ -56,9 +57,9 @@ function Window({ x, y, w, h, title, lines = 5 }: { x: number; y: number; w: num
   );
 }
 
-export function IslandScreen({ compact = false, entered = true }: { compact?: boolean; entered?: boolean }) {
-  const size = compact ? SCREEN_SIZE.compact : SCREEN_SIZE.desktop;
-  const PANEL_WH = compact ? PANEL.compact : PANEL.desktop;
+export function IslandScreen({ screen = "desktop", entered = true }: { screen?: ScreenSize; entered?: boolean }) {
+  const size = SCREEN_SIZE[screen];
+  const mini = screen === "mini";
   // Dragging (the island down, an app onto it) is for mice; on touch screens a tap does it and swipes scroll the page.
   const fine = useClientValue(() => window.matchMedia("(pointer: fine)").matches, false);
   const islandRef = useRef<HTMLDivElement>(null);
@@ -71,6 +72,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
   const [theme, setTheme] = useState<IslandTheme>(ONYX);
   const [dragOver, setDragOver] = useState(false);
   const touched = useRef(0);
+  const busyUntil = useRef(0);
   const now = useNow(15000);
 
   const [playing, setPlaying] = useState(true);
@@ -123,6 +125,8 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
 
   const play = useCallback((id: ActId, fromUser = true) => {
     if (fromUser) touched.current = Date.now();
+    // Let the bot finish what it's saying before the demo moves on.
+    busyUntil.current = id === "bot" ? Date.now() + 7600 : 0;
     setPanel(false);
     const A = ACTS[id];
     if (A.transient) {
@@ -161,7 +165,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
     if (!entered) return;
     let i = 0;
     const id = window.setInterval(() => {
-      if (Date.now() - touched.current < 14000 || hover || panel) return;
+      if (Date.now() - touched.current < 14000 || Date.now() < busyUntil.current || hover || panel) return;
       play(DEMO[i++ % DEMO.length], false);
     }, 4200);
     return () => window.clearInterval(id);
@@ -259,10 +263,10 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
 
       {/* Desktop windows */}
       <motion.div animate={{ opacity: panel ? 0.25 : 1 }} transition={{ duration: 0.5 }}>
-        {compact ? (
+        {mini ? (
           <>
-            <Window x={20} y={104} w={250} h={196} title="Launch plan.docx" lines={5} />
-            <Window x={130} y={250} w={250} h={170} title="report.pdf" lines={4} />
+            <Window x={22} y={96} w={250} h={168} title="Launch plan.docx" lines={5} />
+            <Window x={330} y={128} w={248} h={150} title="report.pdf" lines={4} />
           </>
         ) : (
           <>
@@ -350,7 +354,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
           </motion.div>
 
           <AnimatePresence>
-            {extra && !panel && !compact && (
+            {extra && !panel && (
               <motion.button
                 key={extra}
                 onClick={() => play(extra)}
@@ -385,8 +389,8 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
       </AnimatePresence>
 
       {/* Taskbar: the activities are its apps; the tray holds theme swatches and the clock. */}
-      <div className={`absolute inset-x-0 bottom-0 z-20 flex h-[78px] items-center border-t border-white/[0.07] bg-[rgba(20,20,22,.78)] shadow-[inset_0_1px_0_rgba(255,255,255,.06)] ${compact ? "px-1.5" : "px-5"}`}>
-        <div className={`mx-auto flex items-center ${compact ? "gap-0" : "gap-1"}`} role="toolbar" aria-label="Send an activity to the island">
+      <div className={`absolute inset-x-0 bottom-0 z-20 flex h-[78px] items-center border-t border-white/[0.07] bg-[rgba(20,20,22,.78)] shadow-[inset_0_1px_0_rgba(255,255,255,.06)] ${mini ? "px-2" : "px-5"}`}>
+        <div className={`mx-auto flex items-center ${mini ? "gap-0.5" : "gap-1"}`} role="toolbar" aria-label="Send an activity to the island">
           {DOCK.map((id) => {
             const A = ACTS[id];
             const active = shown === id || extra === id;
@@ -401,7 +405,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
                 whileTap={{ scale: 0.9 }}
                 onDragEnd={onDockDrop(id)}
                 onClick={() => play(id)}
-                className={`group relative grid shrink-0 place-items-center rounded-[16px] transition-colors hover:bg-white/[0.08] ${compact ? "size-[43px]" : "size-[54px]"}`}
+                className={`group relative grid shrink-0 place-items-center rounded-[16px] transition-colors hover:bg-white/[0.08] size-[54px]`}
                 aria-pressed={active}
                 aria-label={A.label}
               >
@@ -417,7 +421,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
             );
           })}
         </div>
-        {!compact && (
+        {!mini && (
           <div className="absolute right-5 flex items-center gap-4">
             <div className="flex items-center gap-1" role="radiogroup" aria-label="Island theme">
               {SWATCHES.map((t) => (

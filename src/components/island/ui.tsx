@@ -125,6 +125,13 @@ const ART = [
   "linear-gradient(160deg, #1b0f3a 0%, #3a288c 42%, #ff5ac8 78%, #ffb36b 100%)",
   "linear-gradient(160deg, #2a1208 0%, #8a3a1c 40%, #ff8a4c 74%, #ffd88a 100%)",
   "linear-gradient(160deg, #0c0c0e 0%, #3a3a40 45%, #a1a1aa 80%, #f4f4f5 100%)",
+  "linear-gradient(160deg, #041a1c 0%, #0d5a5e 42%, #39d0b8 78%, #d6fff2 100%)",
+  "linear-gradient(160deg, #1a0712 0%, #6a1438 42%, #ff4d6d 76%, #ffd0a8 100%)",
+  "linear-gradient(160deg, #0b1020 0%, #24306a 45%, #8aa0ff 80%, #eef0ff 100%)",
+  "linear-gradient(160deg, #141006 0%, #5a4a12 42%, #e6c84a 76%, #fff6cc 100%)",
+  "linear-gradient(160deg, #10061a 0%, #4a1a6a 42%, #c06bff 78%, #ffd6f5 100%)",
+  "linear-gradient(160deg, #061408 0%, #1f5a28 42%, #7ae07a 78%, #eaffd6 100%)",
+  "linear-gradient(160deg, #1c0c06 0%, #6a2a10 40%, #ff7a3a 72%, #ffe2b0 100%)",
 ];
 
 export function CoverArt({ className, size = 64, variant = 0 }: { className?: string; size?: number; variant?: number }) {

@@ -1,217 +1,391 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
+  Activity,
+  AlarmClock,
+  Archive,
+  ArrowRight,
   AudioLines,
+  BatteryCharging,
+  Bell,
+  BellRing,
   Bot,
+  CalendarDays,
+  Camera,
+  Captions,
   Clipboard,
   Code2,
+  Coffee,
+  Combine,
+  Command,
+  Copy,
+  Droplets,
+  Eye,
+  EyeOff,
   FileText,
+  FolderOpen,
+  Gauge,
+  GitCompare,
+  Globe,
+  Hand,
+  History,
+  Keyboard,
+  Languages,
+  Layers,
+  LayoutGrid,
+  ListChecks,
+  Lock,
+  LogIn,
+  Maximize2,
+  Mic,
+  MicOff,
+  Minimize2,
   Monitor,
+  MousePointer2,
+  MousePointerClick,
   Music,
   Palette,
+  PenLine,
+  Pipette,
+  Play,
+  Radio,
+  RefreshCw,
+  Rocket,
+  ScanText,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Smartphone,
+  Smile,
   Sparkles,
+  SquareArrowOutUpRight,
+  SquareTerminal,
+  StickyNote,
+  Sun,
+  Terminal,
+  Timer,
+  Type,
+  Usb,
+  Video,
+  WifiOff,
 } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/fx/Reveal";
-import { Spotlight } from "@/components/fx/Spotlight";
 import { FinalCta } from "@/components/sections/Closing";
+import { ActivityCycle, IslandTab, Stage, ThemePicker } from "@/components/island/IslandDemo";
+import { BotDemo } from "@/components/island/AgentBot";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Features",
-  description: "Everything NotchPro does: live activities, music and lyrics, clipboard with OCR, PDF Studio, meetings, system controls, a developer API and 13 themes.",
+  description: "Everything NotchPro does: live activities, Agent Bot, music and your listening history, alerts, calls, your phone, clipboard, PDF Studio, meetings, system controls, a developer API and 13 themes.",
 };
 
-// Every line here is something the app does today (README, docs/FEATURES.md and the release notes).
-const GROUPS: { id: string; I: typeof Music; title: string; lead: string; color: string; items: [string, string][] }[] = [
+// Every line is something the app does today (the README, docs/FEATURES.md and the release notes up to the
+// current version). Short on purpose: the demo next to each list shows the rest.
+
+type Item = [typeof Music, string, string, boolean?];
+type Group = { id: string; I: typeof Music; title: string; lead: string; tone: string; isNew?: boolean; demo: React.ReactNode; live: string; items: Item[] };
+
+const GROUPS: Group[] = [
   {
     id: "island",
     I: Sparkles,
     title: "The island",
-    lead: "Grows when something happens, opens when you point at it, and gets out of the way the rest of the time.",
-    color: "245,245,247",
+    lead: "Grows when something happens. Gone when nothing does.",
+    tone: "brand",
+    live: "Live activities · tap one",
+    demo: <ActivityCycle />,
     items: [
-      ["Live activities", "Music, timers, downloads, drives, reminders and agents show on the pill, side by side, ranked by priority."],
-      ["Resting faces", "Time, date, weather, battery, CPU, your next event, or a pixel cat, dog or bunny. Or let them take turns."],
-      ["Peek on hover", "Mini play controls without opening the whole panel."],
-      ["Gestures", "Hover to open, scroll or swipe to switch tabs, scroll on the pill to change the volume. Each one can be switched off."],
-      ["Notch or pill, any display", "Hug the top edge or float. Choose the monitor, size and offset, and hide it while an app is full screen."],
-      ["Real frosted glass", "Blurs what's behind it, with tint, sheen, gradients or your own picture."],
-      ["Hidden from recordings", "One switch keeps the island out of screen shares and captures."],
-      ["Pop out any tab", "Float a tab as a glass panel, always on top or pinned to the desktop."],
+      [Layers, "Live activities", "Several at once, by priority"],
+      [Smile, "Resting faces", "Clock, weather or a pixel pet"],
+      [MousePointer2, "Peek on hover", "Play controls, no panel"],
+      [Hand, "Gestures", "Swipe tabs, scroll for volume"],
+      [Monitor, "Any display", "A notch or a floating pill"],
+      [Droplets, "Frosted glass", "Blurs what's behind it"],
+      [EyeOff, "Hidden in recordings", "Left out of screen shares"],
+      [SquareArrowOutUpRight, "Pop out any tab", "Float it, or pin it"],
+    ],
+  },
+  {
+    id: "bot",
+    I: Bot,
+    title: "Agent Bot",
+    lead: "Talk to your PC. It talks back.",
+    tone: "teal",
+    isNew: true,
+    live: "Agent Bot · pick a command",
+    demo: <BotDemo bare />,
+    items: [
+      [Keyboard, "Ctrl Alt Space", "Tap to talk, hold to speak"],
+      [Mic, "“Hey Notch”", "Hands-free, if you turn it on"],
+      [WifiOff, "Works offline", "Apps, volume, timers, sums"],
+      [Sparkles, "Bigger jobs with Claude", "Uses your own Anthropic key"],
+      [ShieldCheck, "Asks first", "Before it sends or deletes"],
+      [Type, "Bot tab", "Type it instead"],
     ],
   },
   {
     id: "music",
     I: Music,
-    title: "Music and sound",
-    lead: "Whatever's playing, right at the top: Spotify, YouTube Music, Apple Music, your browser or any Windows player.",
-    color: "200,200,205",
+    title: "Music",
+    lead: "Any player, right at the top.",
+    tone: "pink",
+    live: "Music tab · press pause",
+    demo: <IslandTab tab="music" />,
     items: [
-      ["Now playing", "Album art, play, pause, skip, scrub, shuffle and repeat. Click the cover to jump to the player."],
-      ["Synced lyrics", "Line by line in the Music tab or on the pill."],
-      ["Live spectrum", "A real spectrum of the sound your PC is playing."],
-      ["Accent from the album", "Tabs and highlights take the cover's colour while music plays."],
-      ["Sound mixer", "Per-app volume and mute, and the output device, in one tab."],
-      ["Mic mute", "Mutes every microphone at once, so every call app goes quiet."],
-      ["The last song stays", "Kept across restarts, with one-click play it again."],
+      [Play, "Now playing", "Spotify, YouTube Music, any player"],
+      [Captions, "Synced lyrics", "Line by line"],
+      [AudioLines, "Live spectrum", "Your PC's real sound"],
+      [Palette, "Album colours", "Tabs take the cover's colour"],
+      [History, "Recently played", "Your own history, on this PC", true],
+      [LogIn, "Connect your music", "Ten services, one click", true],
+      [SlidersHorizontal, "Sound mixer", "Per-app volume and output"],
+      [MicOff, "Mic mute", "Every microphone at once"],
+    ],
+  },
+  {
+    id: "connected",
+    I: Bell,
+    title: "Stay in touch",
+    lead: "Messages, calls and your phone, in the notch.",
+    tone: "mint",
+    live: "Alerts tab · pick an app",
+    demo: <IslandTab tab="alerts" />,
+    items: [
+      [Bell, "Alerts", "Grouped by app, with counts"],
+      [BellRing, "Opens on what's new", "Unread? It opens on Alerts", true],
+      [Video, "Start a call", "Teams, Zoom, Meet, WhatsApp"],
+      [Camera, "Mic and camera check", "Before you join"],
+      [Smartphone, "Your phone", "Swap files over Wi-Fi, no app"],
+      [MousePointerClick, "Phone as a remote", "Trackpad, keyboard, slides"],
+      [Globe, "Web drawer", "Your sites, under the notch"],
+      [CalendarDays, "Calendar", "Join Zoom, Meet or Teams"],
     ],
   },
   {
     id: "productivity",
     I: Clipboard,
     title: "Get things done",
-    lead: "The small jobs you do all day, one hover away instead of one window away.",
-    color: "220,220,225",
+    lead: "The small jobs, one hover away.",
+    tone: "violet",
+    live: "Clipboard tab · search it",
+    demo: <IslandTab tab="clipboard" />,
     items: [
-      ["Clipboard history", "Search everything you copied, even the text inside screenshots. Pins, smart actions for links, colours and emails. Password managers are skipped."],
-      ["File shelf", "Drop files on the notch, drag them out later. Zip, unzip and convert pictures on the spot."],
-      ["Reminders in plain English", "Type “call Sam tomorrow 9am”. Snooze or tick it off from the island."],
-      ["Pomodoro and stopwatch", "Focus sessions, streaks, a 7-day chart and a mascot that runs along."],
-      ["Quick notes", "The newest open note waits on the pill until you tick it off."],
-      ["Command palette", "Ctrl+Shift+Space anywhere: every tab, every action and quick sums."],
-      ["Search and translate", "Nine search engines or your own, live translation and a calculator."],
-      ["Calendar and world clocks", "Google, Outlook or iCloud calendars through their private links, with Join buttons for Zoom, Meet and Teams. Weather for your cities."],
-      ["Notifications", "Other apps' notifications slide out of the notch, with an unread count. Mute apps or hide message text."],
-      ["App launcher and web drawer", "Pin apps and websites to open them from the island."],
+      [Clipboard, "Clipboard history", "Finds text inside screenshots"],
+      [FolderOpen, "File shelf", "Drop now, drag out later"],
+      [AlarmClock, "Reminders", "“Call Sam tomorrow 9am”"],
+      [Timer, "Pomodoro", "Streaks, a chart and a mascot"],
+      [StickyNote, "Quick notes", "The newest waits on the pill"],
+      [Command, "Command palette", "Ctrl Shift Space, anywhere"],
+      [Languages, "Search and translate", "Nine engines, live translation"],
+      [Rocket, "Launcher", "Your apps and sites, pinned"],
     ],
   },
   {
     id: "pdf",
     I: FileText,
     title: "PDF Studio",
-    lead: "33 PDF tools in one tab, and a workspace that opens a 1,500-page file at once.",
-    color: "235,235,240",
+    lead: "33 tools. A 1,500-page file opens at once.",
+    tone: "amber",
+    live: "PDF tab · pick a tool",
+    demo: <IslandTab tab="pdf" />,
     items: [
-      ["Organize", "Merge, split, remove, extract, rotate, crop and reorder pages, with live previews."],
-      ["Optimize", "Compress (using every core on big files), repair, OCR and PDF/A."],
-      ["Convert", "Word, Excel, PowerPoint, pictures and web pages to PDF, and back to Word, PowerPoint, Excel, pictures or Markdown."],
-      ["Edit and secure", "Edit, add page numbers and watermarks, fill forms, sign, protect, unlock and redact."],
-      ["Compare and summarize", "Compare two versions, and summarize or translate with an AI that runs on your PC."],
-      ["A real workspace", "Pages scroll like a reader, with a page sidebar, outline, search, zoom and undo for every change."],
+      [Combine, "Organize", "Merge, split, rotate, reorder"],
+      [Minimize2, "Compress", "Every core on big files"],
+      [RefreshCw, "Convert", "Office, pictures, Markdown"],
+      [PenLine, "Edit and sign", "Numbers, watermarks, forms"],
+      [Lock, "Protect and redact", "Lock, unlock, black out"],
+      [ScanText, "OCR and PDF/A", "Scans become searchable"],
+      [GitCompare, "Compare", "Two versions, side by side"],
+      [Sparkles, "Summarize", "With an AI on your PC"],
     ],
   },
   {
     id: "meetings",
     I: AudioLines,
     title: "Meetings",
-    lead: "Notes from your calls, only when you choose to record.",
-    color: "48,209,88",
+    lead: "Notes from your calls. Only when you say.",
+    tone: "mint",
+    live: "Meetings tab · live transcript",
+    demo: <IslandTab tab="meetings" />,
     items: [
-      ["Asks first", "When a call starts NotchPro asks. Nothing is recorded unless you press Record, and a red dot shows while it does."],
-      ["Transcribed on your PC", "Whisper turns speech into text on your own PC, live, in order, with the right times."],
-      ["Summaries and action items", "Written on your PC, or by Claude if you add your own API key. The audio never leaves."],
-      ["Yours to keep", "Each meeting is saved with its transcript, your notes and the summary. Audio is optional and can delete itself after a few days."],
+      [Hand, "Asks first", "Nothing records until you press"],
+      [Radio, "A red light", "Shows while it records"],
+      [Captions, "Live transcript", "Whisper, on your PC"],
+      [ListChecks, "Summary and to-dos", "On your PC, or with Claude"],
+      [Archive, "Yours to keep", "Audio can delete itself"],
     ],
   },
   {
     id: "system",
     I: Monitor,
-    title: "Your PC at a glance",
-    lead: "Quick settings and status, without digging through Windows Settings.",
-    color: "235,235,240",
+    title: "Your PC",
+    lead: "Quick settings, without Settings.",
+    tone: "teal",
+    live: "Controls tab · flip a switch",
+    demo: <IslandTab tab="controls" />,
     items: [
-      ["Controls", "Brightness, volume, Wi-Fi, Bluetooth, Night light, Focus, Mute and a Battery, Balanced or Performance switch."],
-      ["On-screen indicators", "Volume, brightness and Caps Lock, as an island, an edge bar or a gauge. Can replace the Windows volume pop-up."],
-      ["Battery and devices", "Charging and full-charge alerts, and the battery of every Bluetooth device that reports it."],
-      ["Virtual desktops", "See every desktop and its windows. Click to jump, drag a window to move it."],
-      ["Downloads, drives and screenshots", "Download alerts from any browser, USB drives with Eject, new screenshots staged on the shelf."],
-      ["Capture and colour picker", "Snip any monitor to the clipboard with the text already read, or pick a colour with a loupe."],
-      ["Privacy dot", "See when an app uses your camera or microphone."],
-      ["Keep awake, screen time, system stats", "Stay awake for a while or until a time, see today's app time, and watch CPU, memory, network and disk."],
-      ["External monitors", "Brightness for external displays over DDC/CI."],
+      [SlidersHorizontal, "Controls", "Wi-Fi, Bluetooth, Night light"],
+      [Sun, "Volume and brightness", "Replaces the Windows pop-up"],
+      [BatteryCharging, "Battery and devices", "Earbuds, mouse, keyboard"],
+      [Copy, "Virtual desktops", "Jump, or drag windows across"],
+      [Usb, "Downloads and drives", "Any browser. Eject USB."],
+      [Camera, "Capture and OCR", "Snip any monitor"],
+      [Pipette, "Colour picker", "With a loupe"],
+      [Eye, "Privacy dot", "Camera or mic in use"],
+      [Coffee, "Keep awake", "For a while, or until a time"],
+      [Activity, "System stats", "CPU, memory, network, disk"],
     ],
   },
   {
     id: "developers",
     I: Code2,
     title: "For developers",
-    lead: "Your builds, scripts and agents, on the island.",
-    color: "232,138,99",
+    lead: "Your builds and agents, on the island.",
+    tone: "deep",
+    live: "From your terminal · tap one",
+    demo: (
+      <ActivityCycle
+        kinds={[
+          { kind: "approval", label: "Claude Code" },
+          { kind: "shell", label: "Long command" },
+          { kind: "download", label: "Build" },
+          { kind: "message", label: "Notice" },
+        ]}
+      />
+    ),
     items: [
-      ["Local API", "Notices and live activities over HTTP, on 127.0.0.1 only, off by default, with a token per install."],
-      ["Claude Code approvals", "Allow or Deny permission requests from the island, and see what the agent is doing."],
-      ["Codex and shell activity", "A notice when Codex finishes, and long-running commands as live activities through /v1/shell."],
-      ["AI usage on the pill", "Claude Code, Codex, Copilot and Antigravity limits and resets, read from your PC."],
+      [Terminal, "Local API", "127.0.0.1 only, off by default"],
+      [ShieldCheck, "Claude Code approvals", "Allow or Deny from the notch"],
+      [Bot, "Agents tab", "Working, needs you, done"],
+      [Gauge, "AI usage", "Claude, Codex, Copilot, Antigravity"],
+      [SquareTerminal, "Shell activity", "Long commands go live"],
     ],
   },
   {
     id: "yours",
     I: Palette,
     title: "Make it yours",
-    lead: "Thirteen themes and every dial you'd want.",
-    color: "230,230,235",
+    lead: "13 themes. Every dial.",
+    tone: "violet",
+    live: "Themes · pick one",
+    demo: <ThemePicker />,
     items: [
-      ["13 themes", "Seven dark and six light, each a background, gradient and accent that go together."],
-      ["Size and shape", "From very small to very large, or your own size. Corners, width and height, live."],
-      ["Your tabs", "Reorder, hide or pop out tabs, on one or two rows. Open on a tab you choose, the last one, or the smart one."],
-      ["Settings that make sense", "Nine clear categories, a search box that jumps to any setting, and a live preview of your island."],
-      ["Every shortcut in one place", "Play/pause, mic mute, next output, hide the island, timer, colour picker, screenshot and more: press the keys you want."],
-      ["A friendly first start", "A short welcome to pick a look, see the permissions NotchPro may use and why, and learn the shortcuts."],
+      [Palette, "13 themes", "Seven dark, six light"],
+      [Maximize2, "Five sizes", "Or your own"],
+      [LayoutGrid, "Your tabs", "Reorder, hide, pop out"],
+      [Search, "Settings search", "Jumps to any setting"],
+      [Keyboard, "Your shortcuts", "Any action, your keys"],
+      [Sparkles, "A friendly first start", "Pick a look, learn the keys"],
     ],
   },
 ];
 
-const TONE: Record<string, string> = { island: "brand", music: "pink", productivity: "violet", pdf: "amber", meetings: "mint", system: "teal", developers: "deep", yours: "violet" };
+function NewBadge() {
+  return <span className="rounded-[7px] bg-white px-1.5 py-[1px] text-[9.5px] font-bold uppercase tracking-[0.08em] text-black">New</span>;
+}
 
 export default function FeaturesPage() {
+  const count = GROUPS.reduce((n, g) => n + g.items.length, 0);
   return (
     <>
-      <PageHero
-        eyebrow="Features"
-        title="Everything it does, on one page."
-        accent={["Everything"]}
-        lead="NotchPro turns the top edge of your screen into a home for music, files, notes, PDFs, meetings and your PC's controls. Here's the full list."
-      >
-        <nav aria-label="Feature groups" className="mt-10 flex flex-wrap gap-2">
-          {GROUPS.map((g) => (
-            <a key={g.id} href={`#${g.id}`} className="glass flex h-9 items-center gap-2 rounded-[26px] px-3.5 text-[13.5px] text-ink/80 transition hover:bg-white/10 hover:text-white">
-              <g.I size={14} /> {g.title}
-            </a>
+      <PageHero eyebrow="Features" title="Everything it does." accent={["does."]} lead="Pick a place. Every demo is live.">
+        <nav aria-label="Feature groups" className="mt-9 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {GROUPS.map((g, i) => (
+            <Reveal key={g.id} delay={0.25 + i * 0.03}>
+              <a href={`#${g.id}`} className="glass group relative flex h-full items-center gap-3 rounded-[20px] p-3 transition hover:-translate-y-0.5 hover:bg-white/[0.08]">
+                {g.isNew && (
+                  <span className="absolute right-2.5 top-2.5">
+                    <NewBadge />
+                  </span>
+                )}
+                <span className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-white/[0.08] text-white transition group-hover:bg-white group-hover:text-black">
+                  <g.I size={18} />
+                </span>
+                <span className="min-w-0 leading-tight">
+                  <span className="block text-[13.5px] font-semibold sm:text-[14px]">{g.title}</span>
+                  <span className="text-[12px] text-ink/45">{g.items.length} features</span>
+                </span>
+              </a>
+            </Reveal>
           ))}
         </nav>
+        <Reveal delay={0.5}>
+          <div className="mt-4 font-mono text-[12px] text-ink/40">
+            {count} features · v{SITE.version}
+          </div>
+        </Reveal>
       </PageHero>
 
-      <div className="pb-10">
-        {GROUPS.map((g) => (
-          <section key={g.id} id={g.id} className="scroll-mt-24 py-16" data-island={g.title} data-tone={TONE[g.id] ?? "brand"}>
-            <div className="container-x grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
-              <Reveal>
-                <div className="lg:sticky lg:top-28">
-                  <span
-                    className="grid size-12 place-items-center rounded-[32%]"
-                    style={{ background: `rgba(${g.color},.12)`, color: `rgb(${g.color})`, boxShadow: `inset 0 0 0 1px rgba(${g.color},.25)` }}
-                  >
-                    <g.I size={22} />
-                  </span>
-                  <h2 className="mt-5 text-[clamp(30px,3.6vw,46px)] font-semibold leading-[1.02] tracking-[-0.04em]">{g.title}</h2>
-                  <p className="mt-3 max-w-[40ch] text-[16px] leading-relaxed text-ink/60">{g.lead}</p>
-                  <div className="mt-4 font-mono text-[12px] text-ink/35">{g.items.length} features</div>
-                </div>
-              </Reveal>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {g.items.map(([t, b], i) => (
-                  <Reveal key={t} delay={(i % 2) * 0.06}>
-                    <Spotlight className="h-full p-5" color={g.color}>
-                      <h3 className="text-[16px] font-semibold tracking-tight">{t}</h3>
-                      <p className="mt-1.5 text-[14px] leading-relaxed text-ink/55">{b}</p>
-                    </Spotlight>
-                  </Reveal>
-                ))}
+      <div className="pb-6">
+        {GROUPS.map((g, gi) => {
+          const flip = gi % 2 === 1;
+          return (
+            <section key={g.id} id={g.id} className="scroll-mt-20 py-[clamp(36px,5vw,72px)]" data-island={g.title} data-tone={g.tone}>
+              <div className={`mx-auto grid w-full max-w-[1400px] gap-5 px-[clamp(20px,3.5vw,56px)] lg:gap-x-12 lg:gap-y-6 ${flip ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]" : "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"}`}>
+                {/* Title */}
+                <Reveal className={`lg:self-end ${flip ? "lg:col-start-2" : ""}`}>
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-11 place-items-center rounded-[14px] bg-white text-black shadow-[0_10px_30px_-10px_rgba(255,255,255,.5)]">
+                      <g.I size={20} />
+                    </span>
+                    <span className="font-mono text-[12px] text-ink/35">
+                      {String(gi + 1).padStart(2, "0")} / {GROUPS.length}
+                    </span>
+                    {g.isNew && <NewBadge />}
+                  </div>
+                  <h2 className="mt-4 text-[clamp(30px,3.6vw,48px)] font-semibold leading-[1] tracking-[-0.04em]">{g.title}</h2>
+                  <p className="mt-2.5 text-[clamp(15px,1.3vw,17px)] text-ink/55">{g.lead}</p>
+                </Reveal>
+
+                {/* Demo */}
+                <Reveal delay={0.08} className={`lg:row-span-2 lg:row-start-1 lg:self-center ${flip ? "lg:col-start-1" : "lg:col-start-2"}`}>
+                  <Stage label={g.live}>{g.demo}</Stage>
+                </Reveal>
+
+                {/* Features, short */}
+                <ul className={`grid grid-cols-2 gap-2 self-start ${flip ? "lg:col-start-2" : ""}`}>
+                  {g.items.map(([I, t, s, isNew], i) => (
+                    <Reveal key={t} as="li" delay={0.04 * i} y={16}>
+                      <div className="glass glass-thin group flex h-full items-start gap-2.5 rounded-[18px] p-3 transition hover:bg-white/[0.07]">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-white/[0.07] text-ink/85 transition group-hover:scale-110 group-hover:bg-white group-hover:text-black">
+                          <I size={16} />
+                        </span>
+                        <span className="min-w-0 leading-tight">
+                          <span className="flex flex-wrap items-center gap-1.5 text-[13.5px] font-semibold">
+                            {t} {isNew && <NewBadge />}
+                          </span>
+                          <span className="mt-0.5 block text-[12px] text-ink/50">{s}</span>
+                        </span>
+                      </div>
+                    </Reveal>
+                  ))}
+                </ul>
               </div>
-            </div>
-          </section>
-        ))}
+              {g.id === "developers" && (
+                <div className="mx-auto mt-5 w-full max-w-[1400px] px-[clamp(20px,3.5vw,56px)]">
+                  <Link href="/developers" className="group inline-flex items-center gap-2 text-[14.5px] font-medium text-ink">
+                    The API in one page <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              )}
+            </section>
+          );
+        })}
       </div>
 
-      <section className="py-10">
+      <section className="pb-10">
         <div className="container-x">
           <Reveal>
-            <div className="glass glass-thin flex items-start gap-4 rounded-[26px] p-6 text-[14.5px] leading-relaxed text-ink/65">
-              <Bot size={20} className="mt-0.5 shrink-0 text-ink/40" />
-              <p>
-                Some features use a program you may already have: Office conversions use Microsoft Word or LibreOffice, the
-                strongest compression and PDF/A use Ghostscript, and on-PC AI uses Ollama. NotchPro tells you when one is
-                missing and how to add it.
-              </p>
+            <div className="glass glass-thin flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[22px] px-5 py-4 text-[13px] text-ink/55">
+              <span className="font-semibold text-ink/80">Some tools use apps you may have:</span>
+              {["Word or LibreOffice", "Ghostscript", "Ollama"].map((a) => (
+                <span key={a} className="rounded-[12px] bg-white/[0.06] px-2.5 py-1">
+                  {a}
+                </span>
+              ))}
+              <span>NotchPro tells you if one is missing.</span>
             </div>
           </Reveal>
         </div>
