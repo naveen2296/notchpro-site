@@ -61,6 +61,12 @@
   border-color: var(--color-line);
 }
 
+/* A grid's items may shrink below their content's width, so wide content (code, scaled islands) never
+   pushes the page wider than a phone's screen. */
+.grid > * {
+  min-width: 0;
+}
+
 html {
   background: var(--color-bg);
   -webkit-text-size-adjust: 100%;

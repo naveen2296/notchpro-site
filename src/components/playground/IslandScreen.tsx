@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { FileText, FileUp, X } from "lucide-react";
-import { IslandHeader } from "@/components/island/ProductIsland";
-import { PanelBody, type PanelTab } from "@/components/island/panels";
+import { OpenPanel } from "@/components/island/ProductIsland";
+import type { PanelTab } from "@/components/island/panels";
+import { useClientValue } from "@/lib/useClient";
 import { ONYX, THEMES, themeVars, type IslandTheme } from "@/components/island/themes";
 import { fmtTime, useNow } from "@/components/island/ui";
 import { onPlay } from "@/lib/playBus";
@@ -15,9 +16,10 @@ import { ACTS, Bubble, Compact, DOCK, Expanded, type ActId, type Live } from "./
 // pull it down to open it, scroll on it for volume, drop a real file on the screen. Drawn at a fixed design
 // size and scaled by the parent.
 
-export const SCREEN_SIZE = { desktop: { w: 960, h: 600 }, compact: { w: 640, h: 820 } };
+export const SCREEN_SIZE = { desktop: { w: 960, h: 600 }, compact: { w: 400, h: 580 } };
 
-const PANEL: [number, number] = [900, 318];
+// The open island: wide on the laptop, narrow (cards stacked, scrolling inside) on a phone-sized screen.
+const PANEL = { desktop: [900, 318], compact: [384, 428] } as const;
 const SPRING = { type: "spring", stiffness: 420, damping: 32, mass: 0.85 } as const;
 const LONG: ActId[] = ["music", "timer", "call", "download"];
 const DEMO: ActId[] = ["music", "message", "timer", "download", "claude", "charging", "buds", "call"];
@@ -56,6 +58,9 @@ function Window({ x, y, w, h, title, lines = 5 }: { x: number; y: number; w: num
 
 export function IslandScreen({ compact = false, entered = true }: { compact?: boolean; entered?: boolean }) {
   const size = compact ? SCREEN_SIZE.compact : SCREEN_SIZE.desktop;
+  const PANEL_WH = compact ? PANEL.compact : PANEL.desktop;
+  // Dragging (the island down, an app onto it) is for mice; on touch screens a tap does it and swipes scroll the page.
+  const fine = useClientValue(() => window.matchMedia("(pointer: fine)").matches, false);
   const islandRef = useRef<HTMLDivElement>(null);
   const [main, setMain] = useState<ActId>("idle");
   const [extra, setExtra] = useState<ActId | null>(null);
@@ -90,8 +95,9 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
   const shown: ActId = transient ?? main;
   const spec = ACTS[shown];
   const expandable = hover && !panel && spec.expanded[1] > spec.compact[1];
-  const panelScale = Math.min(1, (size.w - 40) / PANEL[0]);
-  const [w, h] = panel ? PANEL : expandable ? spec.expanded : spec.compact;
+  const panelScale = Math.min(1, (size.w - 16) / PANEL_WH[0]);
+  const [w, h] = panel ? PANEL_WH : expandable ? spec.expanded : spec.compact;
+  const pillScale = Math.min(1, (size.w - 24) / w);
   const r = panel ? 40 : Math.min(h / 2, expandable ? 38 : 30);
 
   useEffect(() => {
@@ -254,7 +260,10 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
       {/* Desktop windows */}
       <motion.div animate={{ opacity: panel ? 0.25 : 1 }} transition={{ duration: 0.5 }}>
         {compact ? (
-          <Window x={40} y={250} w={560} h={300} title="Launch plan.docx" />
+          <>
+            <Window x={20} y={104} w={250} h={196} title="Launch plan.docx" lines={5} />
+            <Window x={130} y={250} w={250} h={170} title="report.pdf" lines={4} />
+          </>
         ) : (
           <>
             <Window x={36} y={170} w={360} h={250} title="Launch plan.docx" lines={6} />
@@ -276,7 +285,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
 
       {/* The island */}
       <div className="absolute inset-x-0 top-0 z-30 flex justify-center">
-        <motion.div animate={{ scale: panel ? panelScale : 1 }} transition={SPRING} style={{ transformOrigin: "top center" }} className="flex items-start gap-3">
+        <motion.div animate={{ scale: panel ? panelScale : pillScale }} transition={SPRING} style={{ transformOrigin: "top center" }} className="flex items-start gap-3">
           <motion.div
             ref={islandRef}
             role="button"
@@ -294,7 +303,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
               touched.current = Date.now();
               if (!panel) setPanel(true);
             }}
-            drag={panel ? false : "y"}
+            drag={panel || !fine ? false : "y"}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.45 }}
             dragSnapToOrigin
@@ -307,7 +316,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
             initial={{ y: -90 }}
             animate={{ y: entered ? 0 : -90, width: w, height: h, borderBottomLeftRadius: r, borderBottomRightRadius: r, scale: dragOver ? 1.06 : 1 }}
             transition={SPRING}
-            className="relative cursor-pointer touch-pan-x overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+            className="relative cursor-pointer overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             style={{
               ...themeVars(theme),
               color: "var(--is-fg)",
@@ -330,12 +339,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
                 exit={{ opacity: 0, scale: 0.97, filter: "blur(6px)", transition: { duration: 0.14 } }}
               >
                 {panel ? (
-                  <div className="flex h-full flex-col">
-                    <IslandHeader tab={tab} onTab={setTab} />
-                    <div className="min-h-0 flex-1 px-4 pb-4">
-                      <PanelBody tab={tab} />
-                    </div>
-                  </div>
+                  <OpenPanel tab={tab} onTab={setTab} />
                 ) : expandable ? (
                   <Expanded id={shown} live={live} />
                 ) : (
@@ -346,7 +350,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
           </motion.div>
 
           <AnimatePresence>
-            {extra && !panel && (
+            {extra && !panel && !compact && (
               <motion.button
                 key={extra}
                 onClick={() => play(extra)}
@@ -373,7 +377,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
             exit={{ opacity: 0 }}
             onClick={() => setPanel(false)}
             className="absolute left-1/2 z-30 flex h-10 -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 text-[13px] text-white"
-            style={{ top: PANEL[1] * panelScale + 16 }}
+            style={{ top: PANEL_WH[1] * panelScale + 14 }}
           >
             <X size={14} /> Close
           </motion.button>
@@ -381,15 +385,15 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
       </AnimatePresence>
 
       {/* Taskbar: the activities are its apps; the tray holds theme swatches and the clock. */}
-      <div className="absolute inset-x-0 bottom-0 z-20 flex h-[78px] items-center border-t border-white/[0.07] bg-[rgba(20,20,22,.78)] px-5 shadow-[inset_0_1px_0_rgba(255,255,255,.06)]">
-        <div className="mx-auto flex items-center gap-1" role="toolbar" aria-label="Send an activity to the island">
+      <div className={`absolute inset-x-0 bottom-0 z-20 flex h-[78px] items-center border-t border-white/[0.07] bg-[rgba(20,20,22,.78)] shadow-[inset_0_1px_0_rgba(255,255,255,.06)] ${compact ? "px-1.5" : "px-5"}`}>
+        <div className={`mx-auto flex items-center ${compact ? "gap-0" : "gap-1"}`} role="toolbar" aria-label="Send an activity to the island">
           {DOCK.map((id) => {
             const A = ACTS[id];
             const active = shown === id || extra === id;
             return (
               <motion.button
                 key={id}
-                drag
+                drag={fine}
                 dragSnapToOrigin
                 dragElastic={0.6}
                 whileDrag={{ scale: 1.2, zIndex: 50 }}
@@ -397,7 +401,7 @@ export function IslandScreen({ compact = false, entered = true }: { compact?: bo
                 whileTap={{ scale: 0.9 }}
                 onDragEnd={onDockDrop(id)}
                 onClick={() => play(id)}
-                className="group relative grid size-[54px] shrink-0 place-items-center rounded-[16px] transition-colors hover:bg-white/[0.08]"
+                className={`group relative grid shrink-0 place-items-center rounded-[16px] transition-colors hover:bg-white/[0.08] ${compact ? "size-[43px]" : "size-[54px]"}`}
                 aria-pressed={active}
                 aria-label={A.label}
               >

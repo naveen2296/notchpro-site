@@ -13,16 +13,13 @@ import { Reveal } from "@/components/fx/Reveal";
 type Tile = { id: ActId; span: string; title: string; note: string; compact?: boolean };
 
 const TILES: Tile[] = [
-  { id: "music", span: "lg:col-span-7", title: "Now playing", note: "Cover, lyrics, scrubbing" },
+  { id: "music", span: "sm:col-span-2 lg:col-span-7", title: "Now playing", note: "Cover, lyrics, scrubbing" },
   { id: "call", span: "lg:col-span-5", title: "Calls", note: "Answer from the notch" },
   { id: "timer", span: "lg:col-span-4", title: "Focus", note: "A rim that counts down" },
-  { id: "claude", span: "lg:col-span-4", title: "AI agents", note: "Allow or deny Claude Code", compact: true },
-  { id: "message", span: "lg:col-span-4", title: "Notifications", note: "With an unread count" },
-  { id: "download", span: "lg:col-span-4", title: "Downloads", note: "Any browser, no extension" },
-  { id: "buds", span: "lg:col-span-4", title: "Earbuds", note: "Every bud and the case" },
-  { id: "idle", span: "lg:col-span-4", title: "At rest", note: "Time, weather, next event" },
-  { id: "charging", span: "lg:col-span-6", title: "Charging", note: "Plugged in, unplugged, full" },
-  { id: "focus", span: "lg:col-span-6", title: "Focus mode", note: "Low-priority islands stay quiet" },
+  { id: "claude", span: "lg:col-span-4", title: "AI agents", note: "Allow or deny", compact: true },
+  { id: "message", span: "lg:col-span-4", title: "Notifications", note: "Reply in a tap" },
+  { id: "download", span: "lg:col-span-6", title: "Downloads", note: "Any browser" },
+  { id: "buds", span: "lg:col-span-6", title: "Earbuds", note: "Both buds and the case" },
 ];
 
 function FitIsland({ id, live, compact }: { id: ActId; live: Live; compact?: boolean }) {
@@ -40,7 +37,7 @@ function FitIsland({ id, live, compact }: { id: ActId; live: Live; compact?: boo
   const s = w ? Math.min(1.12, (w - 40) / iw) : 0;
   const r = compact ? Math.min(ih / 2, 30) : 36;
   return (
-    <div ref={ref} className="flex w-full justify-center" style={{ height: ih * s }}>
+    <div ref={ref} className="flex w-full justify-center overflow-hidden" style={{ height: ih * s }}>
       <div
         className="relative shrink-0 overflow-hidden"
         style={{
@@ -74,10 +71,10 @@ export function ActivityWall() {
               It comes <span className="accent-grad font-serif font-normal italic">alive</span> when something happens.
             </SplitReveal>
           </div>
-          <p className="max-w-[36ch] text-[15px] text-ink/55 lg:text-right">Every tile is the real island. Press the buttons.</p>
+          <p className="max-w-[36ch] text-[15px] text-ink/55 lg:text-right">Every tile is the real island. Try the buttons.</p>
         </div>
 
-        <div className="grid auto-rows-[minmax(230px,auto)] gap-3 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid auto-rows-[minmax(200px,auto)] gap-3 sm:grid-cols-2 lg:auto-rows-[minmax(230px,auto)] lg:grid-cols-12">
           {TILES.map((t, i) => (
             <Reveal key={t.id} delay={(i % 4) * 0.05} className={clsx(t.span)}>
               <div className="glass group relative flex h-full flex-col overflow-hidden rounded-[30px]">

@@ -8,7 +8,6 @@ import {
   Copy,
   FileText,
   Home,
-  MoreHorizontal,
   Music,
   Pencil,
   Pin,
@@ -50,40 +49,42 @@ type Props = {
   glass?: boolean;
   onTab?: (t: PanelTab) => void;
   className?: string;
+  /** Size of the open island; narrow sizes stack the cards (phones). */
+  openSize?: { w: number; h: number };
 };
 
 export function IslandHeader({ tab, onTab }: { tab: PanelTab; onTab?: (t: PanelTab) => void }) {
   const now = useNow();
+  const groupId = useId();
   return (
-    <div className="flex h-[62px] items-center gap-1 px-4">
-      <div className="flex items-center gap-0.5">
-        {TABS.map(({ id, label, Icon }) => {
-          const active = id === tab;
-          return (
-            <button
-              key={id}
-              onClick={(e) => {
-                e.stopPropagation();
-                onTab?.(id);
-              }}
-              className="relative flex w-[62px] flex-col items-center gap-[3px] rounded-[16px] py-1.5 text-[11px] transition-colors"
-              style={{ color: active ? "var(--is-accent)" : "var(--is-fg2)" }}
-              aria-pressed={active}
-            >
-              {active && (
-                <motion.span layoutId="tab-bg" className="absolute inset-0 rounded-[16px]" style={{ background: "var(--is-tint)" }} transition={SPRING} />
-              )}
-              <Icon size={17} className="relative" />
-              <span className="relative">{label}</span>
-            </button>
-          );
-        })}
-        <span className="flex w-[48px] flex-col items-center gap-[3px] py-1.5 text-[11px]" style={{ color: "var(--is-fg3)" }}>
-          <MoreHorizontal size={17} />
-          More
-        </span>
-      </div>
-      <div className="ml-auto flex items-center gap-3">
+    <div className="flex h-[58px] shrink-0 items-center gap-1 px-2 @2xl:h-[62px] @2xl:px-4">
+      <LayoutGroup id={groupId}>
+        <div className="flex min-w-0 flex-1 items-center gap-0.5 @2xl:flex-none" role="tablist" aria-label="Island tabs">
+          {TABS.map(({ id, label, Icon }) => {
+            const active = id === tab;
+            return (
+              <button
+                key={id}
+                role="tab"
+                aria-selected={active}
+                aria-label={label}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onTab?.(id);
+                }}
+                className={`relative flex min-w-0 flex-col items-center gap-[3px] rounded-[14px] py-1.5 text-[10px] transition-[color,flex-grow] duration-300 @2xl:w-[62px] @2xl:flex-none @2xl:rounded-[16px] @2xl:text-[11px] ${active ? "flex-[2.2]" : "flex-1"}`}
+                style={{ color: active ? "var(--is-accent)" : "var(--is-fg2)" }}
+              >
+                {active && <motion.span layoutId="tab-bg" className="absolute inset-0 rounded-[inherit]" style={{ background: "var(--is-tint)" }} transition={SPRING} />}
+                <Icon size={17} className="relative" />
+                {/* Narrow islands name only the open tab; the wide one names them all. */}
+                <span className={`relative max-w-full truncate ${active ? "" : "hidden @2xl:block"}`}>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </LayoutGroup>
+      <div className="ml-auto hidden items-center gap-3 @2xl:flex">
         <span className="text-[12.5px] tabular-nums" style={{ color: "var(--is-fg2)" }}>
           {fmtShortDate(now)} {fmtTime(now)}
         </span>
@@ -97,9 +98,31 @@ export function IslandHeader({ tab, onTab }: { tab: PanelTab; onTab?: (t: PanelT
   );
 }
 
-export function ProductIsland({ state, theme = DEFAULT_THEME, shape = "notch", radius = 28, glass = true, onTab, className }: Props) {
+/** The open island: the tab bar and the tab, which slides in when you switch. Lays itself out by its own width. */
+export function OpenPanel({ tab, onTab }: { tab: PanelTab; onTab?: (t: PanelTab) => void }) {
+  return (
+    <div className="@container flex h-full flex-col">
+      <IslandHeader tab={tab} onTab={onTab} />
+      <div className="min-h-0 flex-1 px-3 pb-3 @2xl:px-4 @2xl:pb-4">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={tab}
+            className="h-full"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] } }}
+            exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
+          >
+            <PanelBody tab={tab} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+export function ProductIsland({ state, theme = DEFAULT_THEME, shape = "notch", radius = 28, glass = true, onTab, className, openSize = OPEN_SIZE }: Props) {
   const size =
-    state.mode === "open" ? OPEN_SIZE : state.mode === "notice" ? ACTIVITY_SIZE.notice : ACTIVITY_SIZE[state.kind];
+    state.mode === "open" ? openSize : state.mode === "notice" ? ACTIVITY_SIZE.notice : ACTIVITY_SIZE[state.kind];
   const open = state.mode === "open";
   const r = open ? radius : Math.min(size.h / 2, 18);
   const key = state.mode === "open" ? "open" : state.mode === "notice" ? `n-${state.notice.title}` : state.kind;
@@ -152,22 +175,7 @@ export function ProductIsland({ state, theme = DEFAULT_THEME, shape = "notch", r
           exit={{ opacity: 0, y: open ? -8 : -4, filter: "blur(4px)", transition: { duration: 0.16 } }}
         >
           {state.mode === "open" ? (
-            <div className="flex h-full flex-col">
-              <IslandHeader tab={state.tab} onTab={onTab} />
-              <div className="min-h-0 flex-1 px-4 pb-4">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={state.tab}
-                    className="h-full"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0, transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] } }}
-                    exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
-                  >
-                    <PanelBody tab={state.tab} />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
+            <OpenPanel tab={state.tab} onTab={onTab} />
           ) : state.mode === "notice" ? (
             <NoticeContent notice={state.notice} />
           ) : (

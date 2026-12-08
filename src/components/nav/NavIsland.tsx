@@ -171,7 +171,7 @@ export function NavIsland() {
           <motion.div
             role="dialog"
             aria-label="Menu"
-            className="fixed inset-0 z-[90] overflow-y-auto text-white"
+            className="fixed inset-0 z-[90] overflow-y-auto overflow-x-hidden overscroll-contain text-white"
             initial={{ clipPath: from }}
             animate={{ clipPath: to, transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] } }}
             exit={{ clipPath: from, transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.1 } }}
@@ -190,7 +190,7 @@ export function NavIsland() {
                 </button>
               </div>
 
-              <div className="mt-[6vh] grid flex-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
+              <div className="mt-[4vh] grid flex-1 gap-8 sm:mt-[6vh] lg:grid-cols-[1.4fr_1fr] lg:gap-12">
                 <nav aria-label="Main" onMouseLeave={() => setHot(null)}>
                   <ul>
                     {NAV.map((n, k) => {
@@ -202,10 +202,10 @@ export function NavIsland() {
                               href={n.href}
                               onClick={() => setOpen(false)}
                               onMouseEnter={() => setHot(k)}
-                              className="group flex items-baseline gap-5 py-[clamp(8px,1.4vh,16px)] transition-opacity duration-300"
+                              className="group flex items-baseline gap-3 py-[clamp(8px,1.4vh,16px)] transition-opacity duration-300 sm:gap-5"
                               style={{ opacity: hot === null || hot === k ? 1 : 0.28 }}
                             >
-                              <span className="w-8 font-mono text-[12px] text-white/40">{String(k + 1).padStart(2, "0")}</span>
+                              <span className="w-6 shrink-0 font-mono text-[12px] text-white/40 sm:w-8">{String(k + 1).padStart(2, "0")}</span>
                               <span className="font-display text-[clamp(40px,6.2vw,96px)] font-bold leading-[0.95] tracking-[-0.055em] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-4">
                                 {n.label}
                               </span>
@@ -221,9 +221,9 @@ export function NavIsland() {
                 </nav>
 
                 <motion.aside initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.45, duration: 0.8 } }} exit={{ opacity: 0 }} className="flex flex-col gap-4">
-                  <div className="glass relative grid min-h-[240px] place-items-center overflow-hidden rounded-[32px]">
+                  <div className="glass relative hidden min-h-[240px] place-items-center overflow-hidden rounded-[32px] sm:grid">
                     <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_30%,rgba(255,255,255,.12),transparent_70%)]" />
-                    <div className="relative scale-[1.25]">
+                    <div className="relative lg:scale-[1.25]">
                       <MenuIsland />
                     </div>
                     <span className="absolute bottom-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">Live on the island</span>
@@ -251,7 +251,7 @@ export function NavIsland() {
                     </a>
                   </div>
                   <a href={SITE.storeUrl} className="btn btn-primary w-full justify-between">
-                    Get NotchPro from the Microsoft Store <ArrowUpRight size={18} />
+                    Get it from the Microsoft Store <ArrowUpRight size={18} />
                   </a>
                   <div className="flex justify-between font-mono text-[11.5px] text-white/35">
                     <span>v{SITE.version}</span>

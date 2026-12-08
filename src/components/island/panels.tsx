@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import clsx from "clsx";
+import { AnimatePresence, motion } from "motion/react";
 import {
   Bluetooth,
+  Check,
   Clipboard as ClipboardIcon,
   CloudSun,
+  Columns2,
+  Combine,
   Crop,
   FileArchive,
   FileText,
@@ -13,23 +16,32 @@ import {
   Headphones,
   Image as ImageIcon,
   Keyboard,
+  Languages,
+  LayoutGrid,
   Link2,
+  Lock,
   Mic,
   MicOff,
+  Minimize2,
   Moon,
   Mouse,
   Palette,
   Pause,
+  PenLine,
   Pin,
   Play,
   Presentation,
+  RefreshCw,
   Repeat,
+  ScanText,
+  Scissors,
   Search,
   Shield,
   Shuffle,
   SkipBack,
   SkipForward,
   Sparkles,
+  Stamp,
   Sun,
   Upload,
   Volume2,
@@ -40,10 +52,18 @@ import {
 } from "lucide-react";
 import { Bar, Card, CoverArt, Slider, Spectrum, fmtDate, fmtTime, useNow } from "./ui";
 
+// The island's tabs, as the app draws them. Each tab is one layout that fits two sizes: the wide island on a
+// desktop (900 × 318, everything side by side) and a narrow one on phones, where the cards stack and the tab
+// scrolls inside the island. The switch is a container query (@2xl), so it follows the island's width, not
+// the window's.
+
 export type PanelTab = "home" | "music" | "controls" | "clipboard" | "pdf" | "meetings" | "timer" | "desktops";
 
 const muted = { color: "var(--is-fg2)" } as const;
 const faint = { color: "var(--is-fg3)" } as const;
+const card2 = { background: "var(--is-card2)" } as const;
+
+const stop = (e: React.SyntheticEvent) => e.stopPropagation();
 
 const Label = ({ children }: { children: React.ReactNode }) => (
   <div className="text-[10.5px] font-semibold uppercase tracking-[0.1em]" style={faint}>
@@ -51,19 +71,59 @@ const Label = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
-const IconBtn = ({ children, active, onClick, label }: { children: React.ReactNode; active?: boolean; onClick?: () => void; label: string }) => (
+const IconBtn = ({ children, active, onClick, label, size = "size-8" }: { children: React.ReactNode; active?: boolean; onClick?: () => void; label: string; size?: string }) => (
   <button
     aria-label={label}
     onClick={(e) => {
       e.stopPropagation();
       onClick?.();
     }}
-    className="grid size-8 place-items-center rounded-[32%] transition hover:brightness-125"
-    style={active ? { background: "var(--is-accent)", color: "#fff" } : { background: "var(--is-card2)" }}
+    className={`grid ${size} shrink-0 place-items-center rounded-[32%] transition hover:brightness-125 active:scale-95`}
+    style={active ? { background: "var(--is-accent)", color: "var(--is-on-accent, #fff)" } : card2}
   >
     {children}
   </button>
 );
+
+const t = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;
+
+/* ------------------------------------------------------------------ The demo songs (our own) */
+
+export const TRACKS = [
+  { title: "Neon Avenue", artist: "Night Shift", len: 224, art: 0, lyrics: ["City lights are humming low", "every signal turning gold", "we were racing with the dawn", "holding on, holding on", "top of the screen, top of the world", "say the word and I'll be there"] },
+  { title: "Glass Hours", artist: "Night Shift", len: 198, art: 1, lyrics: ["Coffee cold beside the keys", "windows open to the breeze", "every minute made of glass", "let it pass, let it pass", "hold the light before it's gone", "we keep moving on"] },
+  { title: "Low Orbit", artist: "Paper Moons", len: 241, art: 2, lyrics: ["Quiet engines, silver skies", "count the stars behind your eyes", "falling slowly, never down", "low orbit round this town", "radio in the afterglow", "nowhere else to go"] },
+] as const;
+
+/** One playing song: position ticks while playing, next and previous change the song. */
+function usePlayer(startPos = 38) {
+  const [i, setI] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [pos, setPos] = useState(startPos);
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setInterval(() => setPos((p) => (p >= 99.5 ? 0 : p + 0.5)), 1000);
+    return () => window.clearInterval(id);
+  }, [playing]);
+  const track = TRACKS[i];
+  return {
+    track,
+    playing,
+    setPlaying,
+    pos,
+    setPos,
+    next: () => {
+      setI((x) => (x + 1) % TRACKS.length);
+      setPos(0);
+      setPlaying(true);
+    },
+    prev: () => {
+      if (pos > 8) return setPos(0);
+      setI((x) => (x + TRACKS.length - 1) % TRACKS.length);
+      setPos(0);
+    },
+  };
+}
 
 /* ------------------------------------------------------------------ Home */
 
@@ -71,94 +131,98 @@ function HomePanel() {
   const now = useNow();
   const [vol, setVol] = useState(64);
   const [bri, setBri] = useState(72);
-  const [playing, setPlaying] = useState(true);
+  const p = usePlayer(38);
+  const devices = [
+    { I: Headphones, n: "Buds Pro", b: 82 },
+    { I: Keyboard, n: "Keys", b: 100 },
+    { I: Mouse, n: "Travel mouse", b: 41 },
+  ];
   return (
-    <div className="grid h-full grid-cols-[1.05fr_1.55fr_1.3fr_1.15fr] gap-2.5">
-      <Card className="flex flex-col justify-center px-5">
-        <div className="text-[40px] font-semibold leading-none tracking-tight tabular-nums">{fmtTime(now)}</div>
-        <div className="mt-2 truncate text-[13px]" style={muted}>
+    <div className="grid grid-cols-2 gap-2 @2xl:h-full @2xl:grid-cols-[1.05fr_1.55fr_1.3fr_1.15fr] @2xl:gap-2.5">
+      <Card className="flex flex-col justify-center p-4 @2xl:px-5">
+        <div className="text-[30px] font-semibold leading-none tracking-tight tabular-nums @2xl:text-[40px]">{fmtTime(now)}</div>
+        <div className="mt-2 truncate text-[12px] @2xl:text-[13px]" style={muted}>
           {fmtDate(now)}
         </div>
-        <div className="mt-4 flex items-center gap-3">
-          <CloudSun size={26} className="text-[#ffd166]" />
-          <div className="leading-tight">
-            <div className="text-[14px] font-semibold">18° Clear</div>
-            <div className="text-[11.5px]" style={muted}>
+        <div className="mt-3 flex items-center gap-2.5 @2xl:mt-4 @2xl:gap-3">
+          <CloudSun size={24} className="shrink-0 text-[#ffd166]" />
+          <div className="min-w-0 leading-tight">
+            <div className="text-[13.5px] font-semibold">18° Clear</div>
+            <div className="truncate text-[11px]" style={muted}>
               H 21° L 12° · Lisbon
             </div>
           </div>
         </div>
       </Card>
-      <Card className="flex items-center gap-4 p-4">
-        <CoverArt size={104} />
+
+      <Card className="col-span-2 flex items-center gap-4 p-3.5 @2xl:col-span-1 @2xl:p-4">
+        <CoverArt size={96} variant={p.track.art} />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[16px] font-semibold">Neon Avenue</div>
-          <div className="truncate text-[13px]" style={muted}>
-            Night Shift
+          <div className="truncate text-[15.5px] font-semibold">{p.track.title}</div>
+          <div className="truncate text-[12.5px]" style={muted}>
+            {p.track.artist}
           </div>
           <div className="mt-1 flex items-center gap-2 text-[11px]" style={faint}>
-            Media Player <Spectrum playing={playing} bars={6} className="h-[10px]" />
+            Media Player <Spectrum playing={p.playing} bars={6} className="h-[10px]" />
           </div>
-          <Bar value={38} className="mt-3" />
+          <Bar value={p.pos} className="mt-3" />
           <div className="mt-3 flex items-center gap-1.5">
-            <IconBtn label="Previous">
+            <IconBtn label="Previous" onClick={p.prev}>
               <SkipBack size={14} />
             </IconBtn>
-            <IconBtn label={playing ? "Pause" : "Play"} active onClick={() => setPlaying((p) => !p)}>
-              {playing ? <Pause size={14} /> : <Play size={14} />}
+            <IconBtn label={p.playing ? "Pause" : "Play"} active onClick={() => p.setPlaying(!p.playing)}>
+              {p.playing ? <Pause size={14} /> : <Play size={14} />}
             </IconBtn>
-            <IconBtn label="Next">
+            <IconBtn label="Next" onClick={p.next}>
               <SkipForward size={14} />
             </IconBtn>
           </div>
         </div>
       </Card>
-      <Card className="flex flex-col justify-center gap-4 px-4">
-        <div className="flex items-center gap-3">
-          <Volume2 size={16} />
+
+      <Card className="row-start-1 col-start-2 flex flex-col justify-center gap-3.5 p-4 @2xl:col-start-auto @2xl:row-start-auto @2xl:gap-4 @2xl:px-4">
+        <div className="flex items-center gap-2.5">
+          <Volume2 size={15} className="shrink-0" />
           <Slider value={vol} onChange={setVol} className="flex-1" />
-          <span className="w-7 text-right text-[12px] tabular-nums" style={muted}>
+          <span className="w-6 text-right text-[11.5px] tabular-nums" style={muted}>
             {vol}
           </span>
         </div>
-        <div className="flex items-center gap-3">
-          <Sun size={16} />
+        <div className="flex items-center gap-2.5">
+          <Sun size={15} className="shrink-0" />
           <Slider value={bri} onChange={setBri} className="flex-1" />
-          <span className="w-7 text-right text-[12px] tabular-nums" style={muted}>
+          <span className="w-6 text-right text-[11.5px] tabular-nums" style={muted}>
             {bri}
           </span>
         </div>
-        <div className="flex items-center justify-between rounded-[16px] px-3 py-2 text-[12.5px]" style={{ background: "var(--is-card2)" }}>
-          <span className="flex items-center gap-2">
-            <Headphones size={14} /> Buds Pro
+        <div className="flex items-center justify-between rounded-[14px] px-3 py-2 text-[12px]" style={card2}>
+          <span className="flex min-w-0 items-center gap-2 truncate">
+            <Headphones size={14} className="shrink-0" /> Buds Pro
           </span>
           <span style={faint}>▾</span>
         </div>
-        <div className="flex justify-between" style={muted}>
+        <div className="hidden justify-between @2xl:flex" style={muted}>
           {[Zap, MicOff, Shield, Crop, Palette, Search].map((I, i) => (
             <I key={i} size={15} />
           ))}
         </div>
       </Card>
-      <Card className="flex flex-col gap-2 p-3">
+
+      <Card className="col-span-2 flex flex-col gap-2 p-3 @2xl:col-span-1">
         <div className="flex items-center justify-between px-1">
           <Label>Bluetooth</Label>
           <Bluetooth size={13} style={faint} />
         </div>
-        {[
-          { I: Headphones, n: "Buds Pro", s: "Connected", b: 82 },
-          { I: Keyboard, n: "Keys", s: "Connected", b: 100 },
-          { I: Mouse, n: "Travel mouse", s: "Connected", b: 41 },
-        ].map(({ I, n, s, b }) => (
-          <div key={n} className="flex items-center gap-2.5 rounded-[16px] px-2.5 py-2" style={{ background: "var(--is-card2)" }}>
-            <I size={15} />
+        {devices.map(({ I, n, b }) => (
+          <div key={n} className="flex items-center gap-2.5 rounded-[14px] px-2.5 py-2" style={card2}>
+            <I size={15} className="shrink-0" />
             <div className="min-w-0 flex-1 leading-tight">
               <div className="truncate text-[12.5px] font-medium">{n}</div>
               <div className="text-[10.5px]" style={faint}>
-                {s} · {b}%
+                Connected · {b}%
               </div>
             </div>
-            <div className="h-[8px] w-[16px] rounded-full p-[1.5px]" style={{ boxShadow: "inset 0 0 0 1px var(--is-fg3)" }}>
+            <div className="h-[8px] w-[16px] shrink-0 rounded-full p-[1.5px]" style={{ boxShadow: "inset 0 0 0 1px var(--is-fg3)" }}>
               <div className="h-full rounded-full" style={{ width: `${b}%`, background: b < 50 ? "#ffd60a" : "#30d158" }} />
             </div>
           </div>
@@ -170,92 +234,91 @@ function HomePanel() {
 
 /* ------------------------------------------------------------------ Music */
 
-const LYRICS = [
-  "City lights are humming low",
-  "every signal turning gold",
-  "we were racing with the dawn",
-  "holding on, holding on",
-  "top of the screen, top of the world",
-  "every little moment unfurled",
-  "say the word and I'll be there",
-  "neon avenue, anywhere",
-];
-
 function MusicPanel() {
-  const [playing, setPlaying] = useState(true);
-  const [line, setLine] = useState(2);
-  const [pos, setPos] = useState(41);
+  const p = usePlayer(41);
   const [vol, setVol] = useState(78);
   const [shuffle, setShuffle] = useState(true);
-  useEffect(() => {
-    if (!playing) return;
-    const id = window.setInterval(() => {
-      setLine((l) => (l + 1) % LYRICS.length);
-      setPos((p) => (p >= 96 ? 4 : p + 3));
-    }, 2200);
-    return () => window.clearInterval(id);
-  }, [playing]);
-  const total = 224;
-  const cur = Math.round((pos / 100) * total);
-  const t = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const [repeat, setRepeat] = useState(false);
+  const { track } = p;
+  const cur = Math.round((p.pos / 100) * track.len);
+  const line = Math.min(track.lyrics.length - 1, Math.floor((p.pos / 100) * track.lyrics.length * 1.6) % track.lyrics.length);
   return (
-    <div className="grid h-full grid-cols-[auto_1fr_1fr] gap-5">
-      <CoverArt size={208} className="shadow-[0_18px_40px_-12px_rgba(142,142,147,.45)]" />
+    <div className="grid gap-3 @2xl:h-full @2xl:grid-cols-[auto_1fr_1fr] @2xl:gap-5">
+      <div className="flex items-center gap-4 @2xl:contents">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div key={track.title} initial={{ opacity: 0, scale: 0.9, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ type: "spring", stiffness: 300, damping: 24 }} className="@2xl:self-center">
+            <CoverArt size={208} variant={track.art} className="!size-[104px] shadow-[0_18px_40px_-12px_rgba(0,0,0,.6)] @2xl:!size-[208px]" />
+          </motion.div>
+        </AnimatePresence>
+        <div className="min-w-0 flex-1 @2xl:hidden">
+          <div className="truncate text-[19px] font-semibold leading-tight">{track.title}</div>
+          <div className="text-[13.5px]" style={muted}>
+            {track.artist}
+          </div>
+          <div className="mt-1.5 flex items-center gap-2 text-[11.5px]" style={faint}>
+            Media Player <Spectrum playing={p.playing} bars={7} className="h-[10px]" />
+          </div>
+        </div>
+      </div>
+
       <div className="flex min-w-0 flex-col justify-center">
-        <div className="text-[22px] font-semibold leading-tight">Neon Avenue</div>
-        <div className="text-[15px]" style={muted}>
-          Night Shift
+        <div className="hidden @2xl:block">
+          <div className="truncate text-[22px] font-semibold leading-tight">{track.title}</div>
+          <div className="text-[15px]" style={muted}>
+            {track.artist}
+          </div>
+          <div className="mt-1 flex items-center gap-2 text-[12px]" style={faint}>
+            Media Player <Spectrum playing={p.playing} bars={8} className="h-[10px]" />
+          </div>
         </div>
-        <div className="mt-1 flex items-center gap-2 text-[12px]" style={faint}>
-          Media Player <Spectrum playing={playing} bars={8} className="h-[10px]" />
-        </div>
-        <Slider value={pos} onChange={setPos} className="mt-5" />
+        <Slider value={p.pos} onChange={p.setPos} className="@2xl:mt-5" />
         <div className="mt-1.5 flex justify-between text-[11px] tabular-nums" style={faint}>
           <span>{t(cur)}</span>
-          <span>-{t(total - cur)}</span>
+          <span>-{t(track.len - cur)}</span>
         </div>
-        <div className="mt-3 flex items-center justify-center gap-5">
-          <button aria-label="Shuffle" onClick={(e) => (e.stopPropagation(), setShuffle((s) => !s))} style={{ color: shuffle ? "var(--is-accent)" : undefined }}>
+        <div className="mt-2 flex items-center justify-center gap-5 @2xl:mt-3">
+          <button aria-label="Shuffle" aria-pressed={shuffle} onClick={(e) => (stop(e), setShuffle((s) => !s))} className="grid size-8 place-items-center transition active:scale-90" style={{ color: shuffle ? "var(--is-accent)" : "var(--is-fg2)" }}>
             <Shuffle size={17} />
           </button>
-          <SkipBack size={21} />
-          <button
-            aria-label={playing ? "Pause" : "Play"}
-            onClick={(e) => {
-              e.stopPropagation();
-              setPlaying((p) => !p);
-            }}
-            className="grid size-11 place-items-center rounded-[32%] text-white transition hover:scale-105"
-            style={{ background: "var(--is-accent)" }}
-          >
-            {playing ? <Pause size={20} /> : <Play size={20} />}
+          <button aria-label="Previous" onClick={(e) => (stop(e), p.prev())} className="grid size-8 place-items-center transition active:scale-90">
+            <SkipBack size={21} />
           </button>
-          <SkipForward size={21} />
-          <Repeat size={17} style={muted} />
+          <button
+            aria-label={p.playing ? "Pause" : "Play"}
+            onClick={(e) => (stop(e), p.setPlaying(!p.playing))}
+            className="grid size-11 place-items-center rounded-[32%] transition hover:scale-105 active:scale-95"
+            style={{ background: "var(--is-accent)", color: "var(--is-on-accent, #fff)" }}
+          >
+            {p.playing ? <Pause size={20} /> : <Play size={20} />}
+          </button>
+          <button aria-label="Next" onClick={(e) => (stop(e), p.next())} className="grid size-8 place-items-center transition active:scale-90">
+            <SkipForward size={21} />
+          </button>
+          <button aria-label="Repeat" aria-pressed={repeat} onClick={(e) => (stop(e), setRepeat((r) => !r))} className="grid size-8 place-items-center transition active:scale-90" style={{ color: repeat ? "var(--is-accent)" : "var(--is-fg2)" }}>
+            <Repeat size={17} />
+          </button>
         </div>
         <div className="mt-3 flex items-center gap-3">
           <Volume2 size={15} style={muted} />
           <Slider value={vol} onChange={setVol} className="flex-1" />
         </div>
       </div>
-      <Card className="relative overflow-hidden px-5">
-        <div
-          className="absolute inset-x-5 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
-          style={{ top: 92, transform: `translateY(${-line * 34}px)` }}
-        >
-          {LYRICS.map((l, i) => (
+
+      <Card className="relative h-[150px] overflow-hidden px-5 @2xl:h-auto">
+        <div className="absolute inset-x-5 top-[46px] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] @2xl:top-[92px]" style={{ transform: `translateY(${-line * 30}px)` }}>
+          {track.lyrics.map((l, i) => (
             <div
               key={l}
-              className="h-[34px] truncate text-[15px] font-semibold transition-all duration-500"
-              style={{ opacity: i === line ? 1 : Math.abs(i - line) === 1 ? 0.4 : 0.18, transform: i === line ? "scale(1.04)" : "none", transformOrigin: "left" }}
+              className="h-[30px] truncate text-[14.5px] font-semibold transition-all duration-500"
+              style={{ opacity: i === line ? 1 : Math.abs(i - line) === 1 ? 0.4 : 0.16, transform: i === line ? "scale(1.04)" : "none", transformOrigin: "left" }}
             >
               {l}
             </div>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-12" style={{ background: "linear-gradient(var(--is-solid), transparent)", opacity: 0.6 }} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16" style={{ background: "linear-gradient(transparent, var(--is-solid))", opacity: 0.85 }} />
-        <div className="absolute bottom-3 left-5 text-[10px] uppercase tracking-[0.12em]" style={faint}>
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-10" style={{ background: "linear-gradient(var(--is-solid), transparent)", opacity: 0.6 }} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14" style={{ background: "linear-gradient(transparent, var(--is-solid))", opacity: 0.85 }} />
+        <div className="absolute bottom-2.5 left-5 text-[10px] uppercase tracking-[0.12em]" style={faint}>
           Synced lyrics
         </div>
       </Card>
@@ -265,12 +328,30 @@ function MusicPanel() {
 
 /* ------------------------------------------------------------------ Controls */
 
-function VSlider({ value, icon }: { value: number; icon: React.ReactNode }) {
+function VSlider({ value, icon, onChange, label }: { value: number; icon: React.ReactNode; onChange: (v: number) => void; label: string }) {
   return (
-    <div className="relative flex w-[78px] flex-col items-center justify-between overflow-hidden rounded-[16px] py-3" style={{ background: "var(--is-card2)" }}>
-      <div className="absolute inset-x-0 bottom-0 transition-[height] duration-500" style={{ height: `${value}%`, background: "var(--is-fg)", opacity: 0.92 }} />
-      <span className="relative z-10 text-[13px] font-semibold mix-blend-difference text-white">{value}%</span>
-      <span className="relative z-10 mix-blend-difference text-white">{icon}</span>
+    <div
+      role="slider"
+      aria-label={label}
+      aria-valuenow={value}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowUp") onChange(Math.min(100, value + 5));
+        if (e.key === "ArrowDown") onChange(Math.max(0, value - 5));
+      }}
+      onPointerDown={(e) => {
+        e.stopPropagation();
+        const r = e.currentTarget.getBoundingClientRect();
+        onChange(Math.round(Math.min(1, Math.max(0, (r.bottom - e.clientY) / r.height)) * 100));
+      }}
+      className="relative hidden w-[78px] shrink-0 cursor-pointer touch-none flex-col items-center justify-between overflow-hidden rounded-[16px] py-3 @2xl:flex"
+      style={card2}
+    >
+      <div className="absolute inset-x-0 bottom-0 transition-[height] duration-300" style={{ height: `${value}%`, background: "var(--is-fg)", opacity: 0.92 }} />
+      <span className="relative z-10 text-[13px] font-semibold text-white mix-blend-difference">{value}%</span>
+      <span className="relative z-10 text-white mix-blend-difference">{icon}</span>
     </div>
   );
 }
@@ -278,6 +359,8 @@ function VSlider({ value, icon }: { value: number; icon: React.ReactNode }) {
 function ControlsPanel() {
   const [on, setOn] = useState<Record<string, boolean>>({ wifi: true, bt: true, night: false, focus: false, mute: false, battery: true });
   const [mode, setMode] = useState(1);
+  const [bri, setBri] = useState(72);
+  const [vol, setVol] = useState(64);
   const tiles = [
     { k: "wifi", I: Wifi, t: "Wi-Fi", s: (v: boolean) => (v ? "Home 5G" : "Off") },
     { k: "bt", I: Bluetooth, t: "Bluetooth", s: (v: boolean) => (v ? "3 connected" : "Off") },
@@ -286,36 +369,53 @@ function ControlsPanel() {
     { k: "mute", I: on.mute ? VolumeX : Volume2, t: "Mute", s: (v: boolean) => (v ? "Muted" : "Sound on") },
     { k: "battery", I: BatteryCharging, t: "Battery", s: () => "80% · Charging" },
   ];
+  const shownVol = on.mute ? 0 : vol;
   return (
-    <div className="flex h-full flex-col gap-2.5">
-      <div className="flex min-h-0 flex-1 gap-2.5">
-        <VSlider value={72} icon={<Sun size={16} />} />
-        <VSlider value={on.mute ? 0 : 64} icon={<Volume2 size={16} />} />
-        <div className="grid flex-1 grid-cols-3 gap-2.5">
-          {tiles.map(({ k, I, t, s }) => {
+    <div className="flex flex-col gap-2.5 @2xl:h-full">
+      {/* Phones: the two sliders sit across the top. */}
+      <Card className="flex flex-col gap-3.5 p-4 @2xl:hidden">
+        <div className="flex items-center gap-3">
+          <Sun size={15} />
+          <Slider value={bri} onChange={setBri} className="flex-1" />
+          <span className="w-8 text-right text-[11.5px] tabular-nums" style={muted}>
+            {bri}%
+          </span>
+        </div>
+        <div className="flex items-center gap-3">
+          <Volume2 size={15} />
+          <Slider value={shownVol} onChange={(v) => (setVol(v), setOn((o) => ({ ...o, mute: false })))} className="flex-1" />
+          <span className="w-8 text-right text-[11.5px] tabular-nums" style={muted}>
+            {shownVol}%
+          </span>
+        </div>
+      </Card>
+      <div className="flex min-h-0 gap-2.5 @2xl:flex-1">
+        <VSlider label="Brightness" value={bri} onChange={setBri} icon={<Sun size={16} />} />
+        <VSlider label="Volume" value={shownVol} onChange={(v) => (setVol(v), setOn((o) => ({ ...o, mute: false })))} icon={<Volume2 size={16} />} />
+        <div className="grid flex-1 grid-cols-2 gap-2 @2xl:grid-cols-3 @2xl:gap-2.5">
+          {tiles.map(({ k, I, t: title, s }) => {
             const active = on[k];
             const green = k === "battery";
             return (
               <button
                 key={k}
+                aria-pressed={k === "battery" ? undefined : active}
                 onClick={(e) => {
                   e.stopPropagation();
                   if (k !== "battery") setOn((o) => ({ ...o, [k]: !o[k] }));
                 }}
-                className="flex flex-col items-start justify-between rounded-[16px] p-3 text-left transition-colors duration-300"
-                style={{
-                  background: active ? (green ? "color-mix(in srgb,#30d158 26%,transparent)" : "var(--is-tint)") : "var(--is-card2)",
-                }}
+                className="flex min-h-[74px] flex-col items-start justify-between gap-2 rounded-[16px] p-3 text-left transition-colors duration-300 active:scale-[.98]"
+                style={{ background: active ? (green ? "color-mix(in srgb,#30d158 26%,transparent)" : "var(--is-tint)") : "var(--is-card2)" }}
               >
                 <span
                   className="grid size-7 place-items-center rounded-[32%] transition-colors"
-                  style={{ background: active ? (green ? "#30d158" : "var(--is-accent)") : "var(--is-card2)", color: active ? "#fff" : undefined }}
+                  style={{ background: active ? (green ? "#30d158" : "var(--is-accent)") : "var(--is-card2)", color: active ? (green ? "#fff" : "var(--is-on-accent, #fff)") : undefined }}
                 >
                   <I size={15} />
                 </span>
                 <span className="leading-tight">
-                  <span className="block text-[13.5px] font-semibold">{t}</span>
-                  <span className="block text-[11.5px]" style={muted}>
+                  <span className="block text-[13px] font-semibold">{title}</span>
+                  <span className="block text-[11px]" style={muted}>
                     {s(active)}
                   </span>
                 </span>
@@ -324,7 +424,7 @@ function ControlsPanel() {
           })}
         </div>
       </div>
-      <div className="relative grid h-[38px] grid-cols-3 rounded-[16px] p-1" style={{ background: "var(--is-card2)" }}>
+      <div className="relative grid h-[38px] shrink-0 grid-cols-3 rounded-[16px] p-1" style={card2}>
         <div
           className="absolute inset-y-1 w-[calc((100%-8px)/3)] rounded-[12px] transition-transform duration-500 ease-[cubic-bezier(.34,1.4,.64,1)]"
           style={{ left: 4, transform: `translateX(${mode * 100}%)`, background: "var(--is-fg)", opacity: 0.95 }}
@@ -336,7 +436,7 @@ function ControlsPanel() {
               e.stopPropagation();
               setMode(i);
             }}
-            className="relative z-10 text-[12.5px] font-medium transition-colors"
+            className="relative z-10 truncate text-[12px] font-medium transition-colors"
             style={{ color: mode === i ? "var(--is-solid)" : "var(--is-fg2)" }}
           >
             {m}
@@ -349,46 +449,70 @@ function ControlsPanel() {
 
 /* ------------------------------------------------------------------ Clipboard & shelf */
 
+const CLIPS = [
+  { id: "a", I: ClipboardIcon, t: "Standup moved to 3:30 pm, same link", s: "Text", pin: true },
+  { id: "b", I: ImageIcon, t: "Screenshot · text found: “Invoice #2041”", s: "Picture" },
+  { id: "c", I: Link2, t: "example.com/launch-plan", s: "Link · copy clean" },
+  { id: "d", I: Palette, t: "#f5f5f7", s: "Colour · as RGB", swatch: "#f5f5f7" },
+];
+
 function ClipboardPanel() {
   const [q, setQ] = useState("");
-  const items = [
-    { I: ClipboardIcon, t: "Standup moved to 3:30 pm, same link", s: "Text · just now", pin: true },
-    { I: ImageIcon, t: "Screenshot · text found: “Invoice #2041”", s: "Picture · 2 min ago" },
-    { I: Link2, t: "example.com/launch-plan", s: "Link · Open, copy clean" },
-    { I: Palette, t: "#f5f5f7", s: "Colour · Copy as RGB", swatch: "#f5f5f7" },
-  ].filter((i) => !q || i.t.toLowerCase().includes(q.toLowerCase()));
+  const [order, setOrder] = useState(CLIPS.map((c) => c.id));
+  const [copied, setCopied] = useState<string | null>(null);
+  useEffect(() => {
+    if (!copied) return;
+    const id = window.setTimeout(() => setCopied(null), 1400);
+    return () => window.clearTimeout(id);
+  }, [copied]);
+  const items = order.map((id) => CLIPS.find((c) => c.id === id)!).filter((i) => !q || i.t.toLowerCase().includes(q.toLowerCase()));
+  const ago = (k: number) => (k === 0 ? "just now" : `${k * 3} min ago`);
   return (
-    <div className="grid h-full grid-cols-[1.5fr_1fr] gap-2.5">
-      <Card className="flex flex-col gap-2 p-3">
-        <label
-          className="flex items-center gap-2 rounded-[16px] px-3 py-2 text-[12.5px]"
-          style={{ background: "var(--is-card2)" }}
-          onClick={(e) => e.stopPropagation()}
-        >
+    <div className="grid gap-2.5 @2xl:h-full @2xl:grid-cols-[1.5fr_1fr]">
+      <Card className="flex flex-col gap-1.5 p-3">
+        <label className="flex items-center gap-2 rounded-[14px] px-3 py-2 text-[12.5px]" style={card2} onClick={stop}>
           <Search size={14} style={faint} />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search, even text inside screenshots"
-            className="w-full bg-transparent outline-none placeholder:opacity-60"
+            placeholder="Search, even text in screenshots"
+            className="w-full min-w-0 bg-transparent outline-none placeholder:opacity-60"
             style={{ color: "var(--is-fg)" }}
             aria-label="Search clipboard history"
           />
         </label>
-        {items.map(({ I, t, s, pin, swatch }) => (
-          <div key={t} className="flex items-center gap-2.5 rounded-[16px] px-2.5 py-[7px] transition hover:brightness-125" style={{ background: "var(--is-card2)" }}>
-            {swatch ? <span className="size-[15px] rounded-[7px]" style={{ background: swatch }} /> : <I size={15} style={muted} />}
-            <div className="min-w-0 flex-1 leading-tight">
-              <div className="truncate text-[12.5px]">{t}</div>
-              <div className="text-[10.5px]" style={faint}>
-                {s}
-              </div>
-            </div>
-            {pin && <Pin size={13} style={{ color: "var(--is-accent)" }} />}
-          </div>
-        ))}
+        <motion.ul layout className="flex flex-col gap-1.5">
+          {items.map(({ id, I, t: text, s, pin, swatch }, k) => (
+            <motion.li layout key={id} transition={{ type: "spring", stiffness: 420, damping: 34 }}>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCopied(id);
+                  setOrder((o) => [id, ...o.filter((x) => x !== id)]);
+                }}
+                className="flex w-full items-center gap-2.5 rounded-[14px] px-2.5 py-[7px] text-left transition hover:brightness-125"
+                style={card2}
+              >
+                {swatch ? <span className="size-[15px] shrink-0 rounded-[5px]" style={{ background: swatch }} /> : <I size={15} className="shrink-0" style={muted} />}
+                <span className="min-w-0 flex-1 leading-tight">
+                  <span className="block truncate text-[12.5px]">{text}</span>
+                  <span className="block text-[10.5px]" style={faint}>
+                    {s} · {ago(k)}
+                  </span>
+                </span>
+                {copied === id ? (
+                  <span className="flex items-center gap-1 rounded-[8px] px-1.5 py-0.5 text-[10.5px] font-semibold" style={{ background: "var(--is-accent)", color: "var(--is-on-accent, #fff)" }}>
+                    <Check size={11} /> Copied
+                  </span>
+                ) : (
+                  pin && <Pin size={13} className="shrink-0" style={{ color: "var(--is-accent)" }} />
+                )}
+              </button>
+            </motion.li>
+          ))}
+        </motion.ul>
         {items.length === 0 && (
-          <div className="grid flex-1 place-items-center text-[12px]" style={faint}>
+          <div className="grid flex-1 place-items-center py-4 text-[12px]" style={faint}>
             Nothing matches “{q}”
           </div>
         )}
@@ -406,13 +530,13 @@ function ClipboardPanel() {
             { I: FileArchive, n: "photos.zip", c: "#ffd166" },
             { I: Presentation, n: "pitch.pptx", c: "#ff9f0a" },
           ].map(({ I, n, c }) => (
-            <div key={n} className="flex flex-col items-center gap-1.5 rounded-[16px] px-1 py-3" style={{ background: "var(--is-card2)" }}>
+            <div key={n} className="flex flex-col items-center gap-1.5 rounded-[14px] px-1 py-3" style={card2}>
               <I size={22} style={{ color: c }} />
               <span className="w-full truncate text-center text-[10.5px]">{n}</span>
             </div>
           ))}
         </div>
-        <div className="grid flex-1 place-items-center rounded-[16px] border border-dashed text-center text-[11.5px]" style={{ borderColor: "var(--is-fg3)", ...faint }}>
+        <div className="grid min-h-[56px] flex-1 place-items-center rounded-[14px] border border-dashed text-center text-[11.5px]" style={{ borderColor: "var(--is-fg3)", ...faint }}>
           <span className="flex flex-col items-center gap-1">
             <Upload size={15} /> Drop files on the notch
           </span>
@@ -424,54 +548,98 @@ function ClipboardPanel() {
 
 /* ------------------------------------------------------------------ PDF Studio */
 
-const PDF_TOOLS = ["Merge", "Split", "Compress", "Convert", "Organize", "Sign", "Protect", "Watermark", "OCR", "Compare", "Summarize", "Translate"];
+const PDF_TOOLS = [
+  { n: "Merge", I: Combine },
+  { n: "Split", I: Scissors },
+  { n: "Compress", I: Minimize2 },
+  { n: "Convert", I: RefreshCw },
+  { n: "Organize", I: LayoutGrid },
+  { n: "Sign", I: PenLine },
+  { n: "Protect", I: Lock },
+  { n: "Watermark", I: Stamp },
+  { n: "OCR", I: ScanText },
+  { n: "Compare", I: Columns2 },
+  { n: "Summarize", I: Sparkles },
+  { n: "Translate", I: Languages },
+];
 
 function PdfPanel() {
-  const [hover, setHover] = useState<string | null>(null);
+  const [tool, setTool] = useState<string | null>(null);
+  const [pct, setPct] = useState(0);
+  useEffect(() => {
+    if (!tool) return;
+    if (pct >= 100) {
+      const id = window.setTimeout(() => setTool(null), 1600);
+      return () => window.clearTimeout(id);
+    }
+    const id = window.setTimeout(() => setPct((v) => Math.min(100, v + 9)), 90);
+    return () => window.clearTimeout(id);
+  }, [tool, pct]);
   return (
-    <div className="grid h-full grid-cols-[0.9fr_1.6fr] gap-2.5">
-      <Card className="relative flex flex-col justify-end overflow-hidden p-4">
-        <div className="absolute left-1/2 top-5 h-[120px] w-[150px] -translate-x-1/2">
+    <div className="grid gap-2.5 @2xl:h-full @2xl:grid-cols-[0.9fr_1.6fr]">
+      <Card className="relative flex min-h-[170px] flex-col justify-end overflow-hidden p-4">
+        <div className="absolute left-1/2 top-4 h-[120px] w-[150px] -translate-x-1/2">
           {[0, 1, 2].map((i) => (
-            <div
+            <motion.div
               key={i}
               className="absolute h-[110px] w-[84px] rounded-[10px] bg-white shadow-[0_8px_24px_rgba(0,0,0,.35)]"
-              style={{ left: 18 + i * 22, top: 8 - i * 4, transform: `rotate(${(i - 1) * 7}deg)`, zIndex: i }}
+              animate={{ left: tool === "Merge" && pct < 100 ? 40 : 18 + i * 22, rotate: tool ? 0 : (i - 1) * 7, top: 8 - i * 4 }}
+              transition={{ type: "spring", stiffness: 200, damping: 20 }}
+              style={{ zIndex: i }}
             >
-              <div className="m-2 h-[5px] w-[60%] rounded-full bg-[#c9cbe0]" />
+              <div className="m-2 h-[5px] w-[60%] rounded-full bg-[#d4d4d8]" />
               {[0, 1, 2, 3, 4].map((r) => (
-                <div key={r} className="mx-2 mt-1.5 h-[3px] rounded-full bg-[#e4e5f0]" style={{ width: `${70 - r * 7}%` }} />
+                <div key={r} className="mx-2 mt-1.5 h-[3px] rounded-full bg-[#e9e9ee]" style={{ width: `${70 - r * 7}%` }} />
               ))}
-              <div className="mx-2 mt-2 h-[26px] rounded-full" style={{ background: i === 2 ? "var(--is-accent)" : "#eef0f7", opacity: i === 2 ? 0.75 : 1 }} />
-            </div>
+              <div className="mx-2 mt-2 h-[26px] rounded-[6px]" style={{ background: i === 2 ? "#ff6b6b" : "#f1f1f4", opacity: i === 2 ? 0.8 : 1 }} />
+            </motion.div>
           ))}
         </div>
         <div className="relative">
-          <div className="text-[15px] font-semibold">Open PDF</div>
-          <div className="text-[11.5px]" style={muted}>
-            A 1,500-page file opens at once
-          </div>
+          {tool ? (
+            <>
+              <div className="flex items-center justify-between text-[13.5px] font-semibold">
+                {pct >= 100 ? `${tool}: done` : `${tool}…`}
+                {pct >= 100 && <Check size={15} className="text-[#30d158]" />}
+              </div>
+              <Bar value={pct} className="mt-2" color={pct >= 100 ? "#30d158" : "var(--is-accent)"} />
+            </>
+          ) : (
+            <>
+              <div className="text-[15px] font-semibold">Open PDF</div>
+              <div className="text-[11.5px]" style={muted}>
+                A 1,500-page file opens at once
+              </div>
+            </>
+          )}
         </div>
       </Card>
       <Card className="flex flex-col p-3">
         <div className="mb-2 flex items-center justify-between px-1">
           <Label>33 PDF tools</Label>
           <span className="text-[10.5px]" style={faint}>
-            {hover ? `${hover}: drop a file` : "Drop a file on a tool"}
+            Pick one to try
           </span>
         </div>
-        <div className="grid flex-1 grid-cols-4 gap-2">
-          {PDF_TOOLS.map((t) => (
-            <div
-              key={t}
-              onMouseEnter={() => setHover(t)}
-              onMouseLeave={() => setHover(null)}
-              className="grid place-items-center rounded-[16px] text-[12.5px] font-medium transition-all duration-200 hover:-translate-y-0.5"
-              style={{ background: hover === t ? "var(--is-tint)" : "var(--is-card2)", color: hover === t ? "var(--is-accent)" : undefined }}
-            >
-              {t}
-            </div>
-          ))}
+        <div className="grid flex-1 grid-cols-3 gap-1.5 @2xl:grid-cols-4 @2xl:gap-2">
+          {PDF_TOOLS.map(({ n, I }) => {
+            const on = tool === n;
+            return (
+              <button
+                key={n}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setTool(n);
+                  setPct(0);
+                }}
+                className="flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[14px] text-[11.5px] font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-95 @2xl:flex-row @2xl:gap-1.5 @2xl:text-[12px]"
+                style={{ background: on ? "var(--is-tint)" : "var(--is-card2)", color: on ? "var(--is-accent)" : undefined }}
+              >
+                <I size={14} style={on ? undefined : muted} />
+                {n}
+              </button>
+            );
+          })}
         </div>
       </Card>
     </div>
@@ -490,40 +658,47 @@ const TRANSCRIPT = [
 
 function MeetingsPanel() {
   const [n, setN] = useState(2);
+  const [rec, setRec] = useState(true);
   useEffect(() => {
+    if (!rec) return;
     const id = window.setInterval(() => setN((x) => (x >= TRANSCRIPT.length ? 2 : x + 1)), 1900);
     return () => window.clearInterval(id);
-  }, []);
+  }, [rec]);
   return (
-    <div className="grid h-full grid-cols-[1.45fr_1fr] gap-2.5">
-      <Card className="flex flex-col p-3.5">
+    <div className="grid gap-2.5 @2xl:h-full @2xl:grid-cols-[1.45fr_1fr]">
+      <Card className="flex min-h-[170px] flex-col p-3.5">
         <div className="mb-2 flex items-center gap-2.5">
-          <span className="size-2 rounded-full bg-[#ff453a]" style={{ animation: "pulse-soft 1.4s infinite" }} />
-          <span className="text-[12.5px] font-semibold">Recording · Launch sync</span>
+          <span className="size-2 rounded-full" style={{ background: rec ? "#ff453a" : "var(--is-fg3)", animation: rec ? "pulse-soft 1.4s infinite" : "none" }} />
+          <span className="text-[12.5px] font-semibold">{rec ? "Recording · Launch sync" : "Paused · Launch sync"}</span>
           <span className="ml-auto flex h-[16px] items-center gap-[2px]">
-            {Array.from({ length: 18 }).map((_, i) => (
+            {Array.from({ length: 14 }).map((_, i) => (
               <span
                 key={i}
                 className="block h-full w-[2px] origin-center rounded-full"
-                style={{ background: "var(--is-accent)", animation: `eq ${0.6 + (i % 4) / 7}s ease-in-out ${i * 0.05}s infinite` }}
+                style={{ background: "var(--is-accent)", transform: rec ? undefined : "scaleY(.2)", animation: rec ? `eq ${0.6 + (i % 4) / 7}s ease-in-out ${i * 0.05}s infinite` : "none" }}
               />
             ))}
           </span>
+          <IconBtn label={rec ? "Pause recording" : "Resume recording"} size="size-7" onClick={() => setRec((r) => !r)}>
+            {rec ? <Pause size={13} /> : <Mic size={13} />}
+          </IconBtn>
         </div>
-        <div className="flex flex-1 flex-col justify-end gap-1.5 overflow-hidden">
-          {TRANSCRIPT.slice(0, n).map((l, i) => (
-            <div key={i} className="flex gap-2.5 text-[12.5px] leading-snug" style={{ animation: i === n - 1 ? "float-y .6s ease-out 1" : undefined }}>
-              <span className="w-[34px] shrink-0 font-mono text-[10.5px] leading-[18px]" style={faint}>
-                {l.t}
-              </span>
-              <span>
-                <b className="font-semibold" style={{ color: l.who === "You" ? "var(--is-accent)" : undefined }}>
-                  {l.who}
-                </b>{" "}
-                <span style={muted}>{l.s}</span>
-              </span>
-            </div>
-          ))}
+        <div className="flex flex-1 flex-col justify-start gap-1.5 overflow-hidden @2xl:justify-end">
+          <AnimatePresence initial={false}>
+            {TRANSCRIPT.slice(0, n).map((l) => (
+              <motion.div key={l.t} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex gap-2.5 text-[12.5px] leading-snug">
+                <span className="w-[34px] shrink-0 font-mono text-[10.5px] leading-[18px]" style={faint}>
+                  {l.t}
+                </span>
+                <span>
+                  <b className="font-semibold" style={{ color: l.who === "You" ? "var(--is-accent)" : undefined }}>
+                    {l.who}
+                  </b>{" "}
+                  <span style={muted}>{l.s}</span>
+                </span>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       </Card>
       <Card className="flex flex-col gap-2 p-3.5">
@@ -537,7 +712,7 @@ function MeetingsPanel() {
             {s}
           </div>
         ))}
-        <div className="mt-auto flex items-center gap-1.5 text-[10.5px]" style={faint}>
+        <div className="mt-auto flex items-center gap-1.5 pt-1 text-[10.5px]" style={faint}>
           <Mic size={11} /> Transcribed on this PC by Whisper
         </div>
       </Card>
@@ -547,40 +722,57 @@ function MeetingsPanel() {
 
 /* ------------------------------------------------------------------ Timer */
 
+const MASCOTS = ["🍅", "🐢", "🐇", "🐱", "🦊", "🐧", "🚀"];
+
 function TimerPanel() {
   const [s, setS] = useState(24 * 60 + 59);
+  const [running, setRunning] = useState(true);
   const [mascot, setMascot] = useState(0);
-  const mascots = ["🍅", "🐢", "🐇", "🐱", "🦊", "🐧", "🚀"];
   useEffect(() => {
+    if (!running) return;
     const id = window.setInterval(() => setS((v) => (v <= 0 ? 25 * 60 : v - 1)), 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [running]);
   const pct = 100 - (s / (25 * 60)) * 100;
   return (
-    <div className="grid h-full grid-cols-[1.4fr_1fr] gap-2.5">
-      <Card className="flex flex-col justify-center px-6">
+    <div className="grid gap-2.5 @2xl:h-full @2xl:grid-cols-[1.4fr_1fr]">
+      <Card className="flex flex-col justify-center p-5 @2xl:px-6">
         <div className="flex items-center gap-2 text-[12.5px]" style={muted}>
-          <button onClick={(e) => (e.stopPropagation(), setMascot((m) => (m + 1) % mascots.length))} className="text-[18px]" aria-label="Change mascot">
-            {mascots[mascot]}
+          <button onClick={(e) => (stop(e), setMascot((m) => (m + 1) % MASCOTS.length))} className="text-[18px] transition active:scale-90" aria-label="Change mascot">
+            {MASCOTS[mascot]}
           </button>
           Focus · session 3 of 4
+          <span className="ml-auto flex gap-1.5">
+            <IconBtn label={running ? "Pause" : "Resume"} size="size-7" onClick={() => setRunning((r) => !r)}>
+              {running ? <Pause size={13} /> : <Play size={13} />}
+            </IconBtn>
+            <IconBtn label="Reset" size="size-7" onClick={() => setS(25 * 60)}>
+              <RefreshCw size={13} />
+            </IconBtn>
+          </span>
         </div>
-        <div className="mt-1 font-mono text-[64px] font-semibold leading-none tracking-tight tabular-nums">
+        <div className="mt-2 font-mono text-[52px] font-semibold leading-none tracking-tight tabular-nums @2xl:text-[64px]">
           {String(Math.floor(s / 60)).padStart(2, "0")}:{String(s % 60).padStart(2, "0")}
         </div>
-        <div className="relative mt-5 h-[8px] rounded-full" style={{ background: "var(--is-track)" }}>
+        <div className="relative mt-6 h-[8px] rounded-full" style={{ background: "var(--is-track)" }}>
           <div className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-1000 ease-linear" style={{ width: `${pct}%`, background: "var(--is-accent)" }} />
           <span className="absolute -top-[22px] text-[16px] transition-[left] duration-1000 ease-linear" style={{ left: `calc(${pct}% - 9px)` }}>
-            {mascots[mascot]}
+            {MASCOTS[mascot]}
           </span>
         </div>
       </Card>
-      <Card className="flex flex-col p-3.5">
+      <Card className="flex min-h-[150px] flex-col p-3.5">
         <Label>This week</Label>
         <div className="mt-3 flex flex-1 items-end gap-2">
           {[3, 5, 2, 6, 4, 7, 3].map((h, i) => (
             <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
-              <div className="w-full rounded-full" style={{ height: `${h * 12}px`, background: i === 5 ? "var(--is-accent)" : "var(--is-card2)" }} />
+              <motion.div
+                className="w-full rounded-[6px]"
+                initial={{ height: 0 }}
+                animate={{ height: h * 11 }}
+                transition={{ delay: 0.1 + i * 0.05, type: "spring", stiffness: 200, damping: 22 }}
+                style={{ background: i === 5 ? "var(--is-accent)" : "var(--is-card2)" }}
+              />
               <span className="text-[10px]" style={faint}>
                 {"MTWTFSS"[i]}
               </span>
@@ -597,16 +789,17 @@ function TimerPanel() {
 
 /* ------------------------------------------------------------------ Desktops */
 
+const DESKS = [
+  { n: "Work", w: [[6, 10, 52, 52, "Mail"], [42, 32, 52, 56, "Launch plan"]] },
+  { n: "Design", w: [[8, 12, 84, 72, "Canvas"]] },
+  { n: "Music", w: [[6, 14, 44, 70, "Player"], [54, 10, 40, 36, "Lyrics"], [54, 52, 40, 36, "Notes"]] },
+] as const;
+
 function DesktopsPanel() {
   const [cur, setCur] = useState(0);
-  const desks = [
-    { n: "Work", w: [[8, 10, 50, 46], [44, 30, 48, 52]] },
-    { n: "Design", w: [[10, 14, 80, 64]] },
-    { n: "Music", w: [[20, 20, 40, 40], [56, 12, 34, 30], [56, 48, 34, 34]] },
-  ];
   return (
-    <div className="grid h-full grid-cols-3 gap-2.5">
-      {desks.map((d, i) => (
+    <div className="grid gap-2 @2xl:h-full @2xl:grid-cols-3 @2xl:gap-2.5">
+      {DESKS.map((d, i) => (
         <button
           key={d.n}
           onClick={(e) => {
@@ -619,24 +812,31 @@ function DesktopsPanel() {
           <div className="flex items-center justify-between text-[12.5px] font-semibold">
             Desktop {i + 1} · {d.n}
             {cur === i && (
-              <span className="rounded-[7px] px-1.5 py-0.5 text-[10px] text-white" style={{ background: "var(--is-accent)" }}>
+              <span className="rounded-[7px] px-1.5 py-0.5 text-[10px]" style={{ background: "var(--is-accent)", color: "var(--is-on-accent, #fff)" }}>
                 Current
               </span>
             )}
           </div>
-          <div className="relative flex-1 overflow-hidden rounded-[10px]" style={{ background: "linear-gradient(135deg,#1c1c1e55,#2c2c2e55)" }}>
-            {d.w.map(([x, y, w, h], j) => (
-              <div
+          <div className="relative aspect-[16/7] overflow-hidden rounded-[10px] @2xl:aspect-auto @2xl:flex-1" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--is-fg) 10%, transparent), color-mix(in srgb, var(--is-fg) 4%, transparent))" }}>
+            {d.w.map(([x, y, w, h, title], j) => (
+              <motion.div
                 key={j}
-                className={clsx("absolute rounded-full shadow-[0_4px_12px_rgba(0,0,0,.3)]")}
-                style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`, background: "var(--is-solid)", boxShadow: "inset 0 0 0 1px var(--is-line)" }}
+                className="absolute overflow-hidden rounded-[6px]"
+                animate={{ scale: cur === i ? 1 : 0.96, opacity: cur === i ? 1 : 0.75 }}
+                style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`, background: "var(--is-solid)", boxShadow: "0 4px 12px rgba(0,0,0,.3), inset 0 0 0 1px var(--is-line)" }}
               >
-                <div className="h-[6px] rounded-t-[3px]" style={{ background: "var(--is-card2)" }} />
-              </div>
+                <div className="flex h-[12px] items-center px-1.5 text-[7.5px] leading-none" style={{ background: "var(--is-card2)", color: "var(--is-fg2)" }}>
+                  {title}
+                </div>
+                <div className="space-y-1 p-1.5">
+                  <div className="h-[3px] w-[70%] rounded-full" style={{ background: "var(--is-track)" }} />
+                  <div className="h-[3px] w-[50%] rounded-full" style={{ background: "var(--is-track)" }} />
+                </div>
+              </motion.div>
             ))}
           </div>
           <div className="text-[11px]" style={faint}>
-            {d.w.length} windows · click to jump, drag to move
+            {d.w.length} {d.w.length === 1 ? "window" : "windows"} · click to jump
           </div>
         </button>
       ))}
@@ -644,23 +844,34 @@ function DesktopsPanel() {
   );
 }
 
+/** The body of the open island. Scrolls inside the island when the cards stack (phones). */
 export function PanelBody({ tab }: { tab: PanelTab }) {
-  switch (tab) {
-    case "home":
-      return <HomePanel />;
-    case "music":
-      return <MusicPanel />;
-    case "controls":
-      return <ControlsPanel />;
-    case "clipboard":
-      return <ClipboardPanel />;
-    case "pdf":
-      return <PdfPanel />;
-    case "meetings":
-      return <MeetingsPanel />;
-    case "timer":
-      return <TimerPanel />;
-    case "desktops":
-      return <DesktopsPanel />;
-  }
+  const body = (() => {
+    switch (tab) {
+      case "home":
+        return <HomePanel />;
+      case "music":
+        return <MusicPanel />;
+      case "controls":
+        return <ControlsPanel />;
+      case "clipboard":
+        return <ClipboardPanel />;
+      case "pdf":
+        return <PdfPanel />;
+      case "meetings":
+        return <MeetingsPanel />;
+      case "timer":
+        return <TimerPanel />;
+      case "desktops":
+        return <DesktopsPanel />;
+    }
+  })();
+  return (
+    <div
+      className="h-full overflow-y-auto overscroll-contain pb-1 [scrollbar-width:none] @2xl:overflow-visible @2xl:pb-0 [&::-webkit-scrollbar]:hidden"
+      data-lenis-prevent
+    >
+      {body}
+    </div>
+  );
 }

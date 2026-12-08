@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import clsx from "clsx";
-import { Bell, CalendarDays, Camera, Coffee, CornerDownLeft, EyeOff, Mail, MessageSquare, Mic, Pipette, Search, SquareArrowOutUpRight, Users } from "lucide-react";
+import { Bell, CalendarDays, Coffee, CornerDownLeft, Mail, MessageSquare, Pipette, Search, Users } from "lucide-react";
 import { Reveal } from "@/components/fx/Reveal";
 import { SplitReveal } from "@/components/fx/Split";
 import { TiltCard } from "@/components/fx/TiltCard";
@@ -236,7 +236,7 @@ function Usage() {
 
 function Capture() {
   return (
-    <div className="relative h-[150px] w-full overflow-hidden rounded-[26px] border border-white/[0.07] bg-[linear-gradient(135deg,#141634,#0c0d22)]">
+    <div className="relative h-[150px] w-full overflow-hidden rounded-[26px] border border-white/[0.07] bg-[linear-gradient(135deg,#1c1c1f,#0e0e10)]">
       <div className="absolute left-[10%] top-[18%] space-y-2">
         {[120, 90, 140, 70].map((w, i) => (
           <div key={i} className="h-[7px] rounded-full bg-white/10" style={{ width: w }} />
@@ -255,74 +255,6 @@ function Capture() {
         </span>
         <span className="flex items-center gap-1.5 rounded-[18px] bg-cyan/15 px-2 py-1 text-[11.5px] text-cyan">Text copied</span>
       </div>
-    </div>
-  );
-}
-
-function Privacy() {
-  return (
-    <div className="flex w-full items-center justify-center gap-4">
-      {[
-        { I: Camera, c: "#30d158", l: "Camera in use" },
-        { I: Mic, c: "#ff9f0a", l: "Microphone in use" },
-      ].map(({ I, c, l }) => (
-        <div key={l} className="flex flex-col items-center gap-3 rounded-[26px] border border-white/[0.07] bg-white/[0.03] px-5 py-4">
-          <div className="flex items-center gap-2">
-            <I size={18} className="text-white/70" />
-            <span className="size-2.5 rounded-full" style={{ background: c, boxShadow: `0 0 12px ${c}`, animation: "pulse-soft 1.6s infinite" }} />
-          </div>
-          <span className="text-[12px] text-white/55">{l}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function PopOut() {
-  return (
-    <div className="relative h-[150px] w-full">
-      <div className="absolute left-1/2 top-0 h-[30px] w-[150px] -translate-x-1/2 rounded-b-[12px] bg-[#0d0d0f] shadow-[0_0_0_1px_rgba(255,255,255,.06)]" />
-      <motion.div
-        className="absolute left-1/2 top-2 w-[200px] -translate-x-1/2 rounded-[26px] border border-white/10 bg-[#121214]/60 p-3 shadow-[0_24px_50px_-16px_rgba(0,0,0,.8)]"
-        initial={{ y: 0, scale: 0.7, opacity: 0 }}
-        whileInView={{ y: 52, scale: 1, opacity: 1, x: 40 }}
-        viewport={{ once: false, amount: 0.7 }}
-        transition={{ type: "spring", stiffness: 160, damping: 18, delay: 0.3 }}
-      >
-        <div className="mb-2 flex items-center justify-between text-[11.5px] text-white/60">
-          Timer <SquareArrowOutUpRight size={11} />
-        </div>
-        <div className="font-mono text-[22px] font-semibold">24:59</div>
-      </motion.div>
-    </div>
-  );
-}
-
-function Desktops() {
-  const [cur, setCur] = useState(0);
-  useEffect(() => {
-    const id = window.setInterval(() => setCur((c) => (c + 1) % 3), 1700);
-    return () => window.clearInterval(id);
-  }, []);
-  const wins = [
-    [[8, 14, 52, 50], [46, 34, 44, 52]],
-    [[12, 12, 76, 70]],
-    [[10, 18, 38, 44], [54, 10, 36, 36], [54, 52, 36, 36]],
-  ];
-  return (
-    <div className="grid w-full grid-cols-3 gap-2">
-      {wins.map((w, i) => (
-        <div
-          key={i}
-          className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-[linear-gradient(135deg,#2a1d6b,#0d3a4a)] transition-all duration-500"
-          style={{ boxShadow: cur === i ? "inset 0 0 0 2px #f5f5f7" : "inset 0 0 0 1px rgba(255,255,255,.08)", opacity: cur === i ? 1 : 0.6 }}
-        >
-          {w.map(([x, y, ww, h], j) => (
-            <span key={j} className="absolute rounded-full bg-[#0d0d0f] shadow-[0_0_0_1px_rgba(255,255,255,.08)]" style={{ left: `${x}%`, top: `${y}%`, width: `${ww}%`, height: `${h}%` }} />
-          ))}
-          <span className="absolute bottom-1 left-1.5 font-mono text-[9px] text-white/50">{i + 1}</span>
-        </div>
-      ))}
     </div>
   );
 }
@@ -358,42 +290,14 @@ function KeepAwake() {
   );
 }
 
-function Hidden() {
-  return (
-    <div className="flex w-full items-center justify-center gap-3">
-      <div className="relative h-[110px] w-[150px] overflow-hidden rounded-[26px] border border-white/[0.08] bg-[linear-gradient(135deg,#141416,#111113)]">
-        <div className="absolute left-1/2 top-0 h-[16px] w-[70px] -translate-x-1/2 rounded-b-[8px] bg-black/80" />
-        <span className="absolute bottom-2 left-2 text-[10.5px] text-white/50">Your screen</span>
-      </div>
-      <span className="text-white/30">→</span>
-      <div className="relative h-[110px] w-[150px] overflow-hidden rounded-[26px] border border-white/[0.08] bg-[linear-gradient(135deg,#141416,#111113)]">
-        <motion.div
-          className="absolute left-1/2 top-0 h-[16px] w-[70px] -translate-x-1/2 rounded-b-[8px] bg-black/80"
-          initial={{ opacity: 1 }}
-          whileInView={{ opacity: 0 }}
-          viewport={{ once: false, amount: 0.8 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-        />
-        <span className="absolute bottom-2 left-2 flex items-center gap-1 text-[10.5px] text-white/50">
-          <EyeOff size={11} /> The recording
-        </span>
-      </div>
-    </div>
-  );
-}
-
 const ITEMS = [
-  { title: "Command palette", body: "Ctrl+Shift+Space anywhere: tabs, every action and quick sums.", V: PaletteCard, span: "md:col-span-2 md:row-span-2", big: true },
-  { title: "Notifications", body: "WhatsApp, Teams, Outlook and more, with an unread count.", V: Toasts },
-  { title: "Reminders in plain English", body: "Type “call Sam tomorrow 9am”. NotchPro works out the rest.", V: Reminder },
-  { title: "Every shortcut in one place", body: "Play/pause, mic mute, next output, hide the island, timer, colour picker and more. Pick your own keys.", V: Keys, span: "md:row-span-2" },
-  { title: "AI usage on the pill", body: "Claude Code, Codex and Copilot limits, read from your PC.", V: Usage },
-  { title: "Capture, OCR, colour picker", body: "Snip any monitor straight to the clipboard, with the text inside already read.", V: Capture },
-  { title: "Privacy dot", body: "See when an app uses your camera or microphone.", V: Privacy },
-  { title: "Pop out any tab", body: "Float it as a glass panel, always on top or pinned to the desktop.", V: PopOut },
-  { title: "Hidden from recordings", body: "One switch keeps the island out of screen shares and captures.", V: Hidden },
-  { title: "Every desktop at a glance", body: "See your virtual desktops and their windows. Click to jump, drag a window to move it.", V: Desktops },
-  { title: "Keep awake", body: "For a while, until a time or for good, and it lets go when the battery runs low.", V: KeepAwake },
+  { title: "Command palette", body: "Ctrl+Shift+Space: every tab, action and quick sum.", V: PaletteCard, span: "md:col-span-2 md:row-span-2", big: true },
+  { title: "Notifications", body: "WhatsApp, Teams, Outlook and more.", V: Toasts },
+  { title: "Reminders in plain English", body: "“Call Sam tomorrow 9am”. Done.", V: Reminder },
+  { title: "Your shortcuts", body: "Play, mute, timer, colour picker. Your keys.", V: Keys, span: "md:row-span-2" },
+  { title: "AI usage on the pill", body: "Claude Code, Codex and Copilot limits.", V: Usage },
+  { title: "Capture and OCR", body: "Snip any monitor, text already read.", V: Capture },
+  { title: "Keep awake", body: "For a while, until a time, or always.", V: KeepAwake, span: "md:col-span-2" },
 ];
 
 export function Bento() {
@@ -410,7 +314,7 @@ export function Bento() {
 
         </div>
 
-        <div className="mt-10 grid auto-rows-[minmax(250px,auto)] gap-3 md:grid-cols-3">
+        <div className="mt-10 grid auto-rows-[minmax(220px,auto)] gap-3 md:grid-cols-3 md:auto-rows-[minmax(250px,auto)]">
           {ITEMS.map(({ title, body, V, span, big }, i) => (
             <Reveal key={title} delay={(i % 3) * 0.07} className={span}>
               <TiltCard className="h-full" max={big ? 4 : 7}>

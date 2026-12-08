@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import clsx from "clsx";
 import { FitScale } from "@/components/island/FitScale";
@@ -11,7 +11,8 @@ import { ONYX, THEMES as PRESETS } from "@/components/island/themes";
 const THEMES = [ONYX, ...PRESETS];
 import { Reveal } from "@/components/fx/Reveal";
 import { SplitReveal } from "@/components/fx/Split";
-import { Desktop, SCREEN, type Wallpaper } from "./DemoScreen";
+import { Desktop, SCREEN, WALLPAPERS, type Wallpaper } from "./DemoScreen";
+import { ProductIsland } from "@/components/island/ProductIsland";
 
 function Seg<T extends string>({ value, options, onChange, label }: { value: T; options: { v: T; l: string }[]; onChange: (v: T) => void; label: string }) {
   return (
@@ -118,6 +119,17 @@ export function ThemeStudio() {
   const [tab, setTab] = useState<PanelTab>("music");
   const theme = THEMES[ti];
   const props = { ti, setTi, shape, setShape, radius, setRadius, glass, setGlass, wall, setWall };
+  // Phones get the island alone, at full size, on the chosen wallpaper; wider screens get the whole desktop.
+  const box = useRef<HTMLDivElement>(null);
+  const [boxW, setBoxW] = useState(0);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setBoxW(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const narrow = boxW > 0 && boxW < 640;
 
   return (
     <section className="relative py-[clamp(48px,6vw,88px)]" id="themes" data-island="Make it yours" data-tone="pink">
@@ -142,13 +154,21 @@ export function ThemeStudio() {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="relative mt-10">
-            {/* The preview desktop, with the Settings panel floating over its wallpaper like a macOS window. */}
-            <FitScale width={SCREEN.w} height={SCREEN.h}>
-              <div data-cursor="native">
-                <Desktop state={{ mode: "open", tab }} theme={theme} wallpaper={wall} shape={shape} radius={radius} glass={glass === "on"} onTab={setTab} />
+          <div ref={box} className="relative mt-10">
+            {/* The preview desktop, with the Settings panel floating over its wallpaper like a window. */}
+            {narrow ? (
+              <div className="flex justify-center overflow-hidden rounded-[26px] px-2.5 pb-2.5" style={{ background: WALLPAPERS[wall], paddingTop: shape === "pill" ? 10 : 0 }} data-cursor="native">
+                <ProductIsland state={{ mode: "open", tab }} theme={theme} shape={shape} radius={radius} glass={glass === "on"} openSize={{ w: boxW - 20, h: 440 }} onTab={setTab} />
               </div>
-            </FitScale>
+            ) : (
+              boxW > 0 && (
+                <FitScale width={SCREEN.w} height={SCREEN.h}>
+                  <div data-cursor="native">
+                    <Desktop state={{ mode: "open", tab }} theme={theme} wallpaper={wall} shape={shape} radius={radius} glass={glass === "on"} onTab={setTab} />
+                  </div>
+                </FitScale>
+              )
+            )}
             <div className="glass glass-dark right-6 z-10 mt-4 w-full rounded-[26px] lg:absolute lg:top-[33%] lg:mt-0 lg:w-[360px]">
               {/* A Windows 11-style title bar: NotchPro is a Windows app. */}
               <div className="flex items-center gap-2 border-b border-white/10 py-2.5 pl-5 pr-3">

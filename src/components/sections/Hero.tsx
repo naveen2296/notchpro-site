@@ -181,14 +181,14 @@ export function Hero() {
             <StoreButton />
             <button onClick={() => openPalette()} className="btn glass gap-2">
               <Command size={16} /> Try the palette
-              <kbd className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[11px] text-ink/70">Ctrl ⇧ Space</kbd>
+              <kbd className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[11px] text-ink/70 pointer-coarse:hidden">Ctrl ⇧ Space</kbd>
             </button>
           </div>
         </div>
 
         {/* The laptop and its islands */}
         {showSats ? (
-          <div ref={stageRef} className="relative mx-auto mt-8 max-w-[1500px] [perspective:2600px]" style={{ height: stageW ? CANVAS.h * canvasScale : undefined }}>
+          <div ref={stageRef} className="relative mx-auto mt-8 max-w-[1500px] [perspective:2600px] max-[899px]:hidden" style={{ height: stageW ? CANVAS.h * canvasScale : undefined }}>
             <div className="absolute left-1/2 top-0" style={{ width: CANVAS.w, height: CANVAS.h, transform: `translateX(-50%) scale(${canvasScale || 0.0001})`, transformOrigin: "top center" }}>
               <div ref={stageInner} className="relative h-full w-full [transform-style:preserve-3d]">
                 <div className="absolute" style={{ left: LID.x, top: LID.y, width: LID.w }}>
@@ -231,7 +231,7 @@ export function Hero() {
             </div>
           </div>
         ) : (
-          <div className="relative mx-auto mt-8 max-w-[760px]">
+          <div className={`relative mx-auto mt-7 min-[900px]:hidden ${compact ? "max-w-[420px]" : "max-w-[760px]"}`}>
             <Laptop lidRef={lid} variant={compact ? "tablet" : "laptop"}>
                   <div ref={screenRef} className="relative w-full" style={{ aspectRatio: `${scr.w} / ${scr.h}` }} data-screen>
                     <div className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${screenW / scr.w || 0.0001})` }}>
@@ -242,26 +242,27 @@ export function Hero() {
           </div>
         )}
 
-        <div data-in className="relative z-10 mx-auto mt-6 grid max-w-[1240px] items-stretch gap-2.5 sm:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,2.2fr)]">
+        <div data-in className="relative z-10 mx-auto mt-6 grid max-w-[1240px] grid-cols-3 items-stretch gap-2 sm:gap-2.5 lg:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,2.2fr)]">
           {[
             ["13", "themes"],
             ["33", "PDF tools"],
             ["0", "trackers"],
           ].map(([n, l]) => (
-            <div key={l} className="glass flex items-center gap-3 rounded-[22px] px-5 py-4">
-              <span className="text-chrome font-display text-[clamp(28px,2.4vw,40px)] font-bold leading-none tracking-[-0.05em]">{n}</span>
-              <span className="text-[13.5px] text-ink/55">{l}</span>
+            <div key={l} className="glass flex flex-col items-start gap-1 rounded-[20px] px-4 py-3.5 sm:flex-row sm:items-center sm:gap-3 sm:rounded-[22px] sm:px-5 sm:py-4">
+              <span className="text-chrome font-display text-[clamp(26px,2.4vw,40px)] font-bold leading-none tracking-[-0.05em]">{n}</span>
+              <span className="text-[12.5px] text-ink/55 sm:text-[13.5px]">{l}</span>
             </div>
           ))}
-          <div className="glass flex flex-wrap items-center gap-2 rounded-[22px] px-4 py-3 text-[12.5px] text-ink/65 sm:col-span-3 lg:col-span-1">
+          <div className="glass col-span-3 flex flex-wrap items-center gap-2 rounded-[20px] px-3 py-3 text-[12.5px] text-ink/65 sm:rounded-[22px] sm:px-4 lg:col-span-1">
             {[
-              { I: MousePointer2, t: "Hover the notch" },
-              { I: MousePointerClick, t: "Click it" },
-              { I: Hand, t: "Drag an app onto it" },
-              { I: FileUp, t: "Drop a file" },
-            ].map(({ I, t }) => (
-              <span key={t} className="flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1.5">
-                <I size={13} /> {t}
+              { I: MousePointer2, t: "Hover the notch", touch: "Tap the notch" },
+              { I: MousePointerClick, t: "Click it", touch: "Switch tabs inside" },
+              { I: Hand, t: "Drag an app onto it", touch: "Tap an app below" },
+              { I: FileUp, t: "Drop a file", touch: null },
+            ].map(({ I, t, touch }) => (
+              <span key={t} className={`items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1.5 ${touch ? "flex" : "flex pointer-coarse:hidden"}`}>
+                <I size={13} /> <span className="pointer-coarse:hidden">{t}</span>
+                {touch && <span className="hidden pointer-coarse:inline">{touch}</span>}
               </span>
             ))}
           </div>

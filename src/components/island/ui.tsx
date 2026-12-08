@@ -121,14 +121,20 @@ export function Spectrum({ playing = true, bars = 5, className, color = "var(--i
 }
 
 /** Our own album art for the demo song: no third-party covers anywhere on the site. */
-export function CoverArt({ className, size = 64 }: { className?: string; size?: number }) {
+const ART = [
+  "linear-gradient(160deg, #1b0f3a 0%, #3a288c 42%, #ff5ac8 78%, #ffb36b 100%)",
+  "linear-gradient(160deg, #2a1208 0%, #8a3a1c 40%, #ff8a4c 74%, #ffd88a 100%)",
+  "linear-gradient(160deg, #0c0c0e 0%, #3a3a40 45%, #a1a1aa 80%, #f4f4f5 100%)",
+];
+
+export function CoverArt({ className, size = 64, variant = 0 }: { className?: string; size?: number; variant?: number }) {
   return (
     <div
       className={clsx("relative shrink-0 overflow-hidden rounded-[16px]", className)}
       style={{
         width: size,
         height: size,
-        background: "linear-gradient(160deg, #1b0f3a 0%, #3a288c 42%, #ff5ac8 78%, #ffb36b 100%)",
+        background: ART[variant % ART.length],
       }}
       aria-hidden
     >
