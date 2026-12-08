@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages serves this site at https://naveen2296.github.io/notchpro-site/, so every path needs the
-// "/notchpro-site" prefix. Set NEXT_PUBLIC_BASE_PATH="" for a custom domain or a host that serves from the root.
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/notchpro-site";
+// The site is served from the root of its own domain, https://notchpro.in/. To serve it under a sub-path again
+// (e.g. https://naveen2296.github.io/notchpro-site/), build with NEXT_PUBLIC_BASE_PATH="/notchpro-site".
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   // A plain static export: GitHub Pages only serves files. Pages build to folder/index.html (/privacy/), which

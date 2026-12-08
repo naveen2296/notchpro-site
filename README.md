@@ -1,6 +1,6 @@
 # NotchPro website
 
-The product site for NotchPro, the Dynamic Island for Windows: https://naveen2296.github.io/notchpro-site/
+The product site for NotchPro, the Dynamic Island for Windows: https://notchpro.in/
 
 Built with Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, GSAP (ScrollTrigger, SplitText) and
 Motion. The island you see on the site is drawn in code from the app's real themes and layout, so it never shows
@@ -20,9 +20,9 @@ anyone's personal data.
 
 ```powershell
 npm install
-npm run dev          # http://localhost:3000/notchpro-site/
+npm run dev          # http://localhost:3000/
 npm run build        # static site in .\out (runs scripts\postbuild.mjs afterwards)
-npm run preview      # serve .\out like GitHub Pages: http://localhost:4173/notchpro-site/
+npm run preview      # serve .\out like GitHub Pages: http://localhost:4173/
 npm run lint
 ```
 
@@ -53,5 +53,6 @@ Partner Center (the Microsoft Store listing) links to `/privacy.html` and `/supp
 `.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`. In the repo's
 **Settings › Pages**, the source must be **GitHub Actions**.
 
-The site lives under `/notchpro-site`. For a custom domain or a host that serves from the root, build with
-`NEXT_PUBLIC_BASE_PATH=""`.
+The site is served at https://notchpro.in/ (custom domain set in **Settings › Pages**; DNS at GoDaddy: four `A`
+records for `@` to GitHub Pages, `www` CNAME to `naveen2296.github.io`). To serve it under a sub-path instead,
+build with `NEXT_PUBLIC_BASE_PATH="/notchpro-site"`.

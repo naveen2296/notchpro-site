@@ -1,10 +1,10 @@
-// Serve the static export the way GitHub Pages does: under /notchpro-site, with /page → page.html.
-// Usage: npm run build && npm run preview   →   http://localhost:4173/notchpro-site/
+// Serve the static export the way GitHub Pages does: from the root (or NEXT_PUBLIC_BASE_PATH), with /page → page.html.
+// Usage: npm run build && npm run preview   →   http://localhost:4173/
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "/notchpro-site";
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const root = path.resolve("out");
 const port = Number(process.env.PORT ?? 4173);
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".json": "application/json", ".txt": "text/plain", ".xml": "application/xml", ".ico": "image/x-icon" };

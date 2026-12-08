@@ -7,7 +7,7 @@ export const asset = (path: string) => `${BASE_PATH}${path.startsWith("/") ? pat
 
 export const SITE = {
   name: "NotchPro",
-  url: "https://naveen2296.github.io/notchpro-site",
+  url: "https://notchpro.in",
   tagline: "Your screen's top edge, made useful.",
   description:
     "A Dynamic Island-style notch for Windows 10 and 11. Music, files, clipboard, PDFs, meetings, a voice assistant and more, one hover away. No account, no ads, no tracking.",
