@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   const html = fs.readFileSync(path.join(process.cwd(), "content", "legal", "privacy.html"), "utf8").replaceAll("{BASE}", BASE_PATH);
   return (
     <>
-      <PageHero eyebrow="Privacy policy" title="Your data stays on your PC." accent={["your", "PC."]} meta="Last updated: 27 November 2026" />
+      <PageHero eyebrow="Privacy policy" title="Your data stays on your PC." accent={["your", "PC."]} meta="Last updated: 9 December 2026" />
       <section className="pb-28" data-tone="deep">
         <div className="container-x">
           <div className="glass glass-dark max-w-[920px] rounded-[26px] p-6 sm:p-10">
