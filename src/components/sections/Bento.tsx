@@ -121,7 +121,7 @@ function Keys() {
   // Only these two have keys out of the box; the rest are yours to set in Settings › Keys.
   const combos = [
     { k: ["Ctrl", "Shift", "Space"], l: "Command palette" },
-    { k: ["Ctrl", "Shift", "N"], l: "Open / close the island" },
+    { k: ["Ctrl", "Shift", "O"], l: "Open / close the island" },
     { k: ["Your keys"], l: "Mute the microphone" },
     { k: ["Your keys"], l: "Next audio output" },
   ];
