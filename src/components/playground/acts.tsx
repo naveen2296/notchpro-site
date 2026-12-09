@@ -121,7 +121,6 @@ export type Live = {
   dismiss: () => void;
 };
 
-const LYRIC = ["City lights are humming low", "every signal turning gold", "we were racing with the dawn", "holding on, holding on", "top of the screen, top of the world"];
 
 /* ------------------------------------------------------------------ compact forms */
 
@@ -337,7 +336,6 @@ export function Expanded({ id, live }: { id: ActId; live: Live }) {
       const total = 224;
       const cur = Math.round((live.pos / 100) * total);
       const t = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-      const line = Math.floor(live.pos / 20) % LYRIC.length;
       return (
         <div className="flex h-full items-center gap-5 px-5">
           <CoverArt size={150} className="!rounded-[22px] shadow-[0_20px_40px_-12px_rgba(142,142,147,.55)]" />
@@ -351,8 +349,8 @@ export function Expanded({ id, live }: { id: ActId; live: Live }) {
               </div>
               <Spectrum playing={live.playing} bars={8} className="h-[18px]" />
             </div>
-            <div className="mt-2 truncate text-[12.5px] italic" style={faint}>
-              “{LYRIC[line]}”
+            <div className="mt-2 truncate text-[12.5px]" style={faint}>
+              Playing in Spotify
             </div>
             <Slider value={live.pos} onChange={live.setPos} className="mt-4" />
             <div className="mt-1.5 flex justify-between font-mono text-[11px] tabular-nums" style={faint}>

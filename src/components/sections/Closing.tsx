@@ -18,7 +18,7 @@ export function WordBand() {
     <section aria-label="Features at a glance" className="relative py-[clamp(40px,6vw,90px)]" data-tone="brand">
       <VelocityMarquee
         rows={[
-          ["Now playing", "Synced lyrics", "Clipboard OCR", "PDF Studio", "Meetings"],
+          ["Now playing", "Agent Bot", "Clipboard OCR", "PDF Studio", "Meetings"],
           ["Pomodoro", "Virtual desktops", "Command palette", "Pixel pets", "Claude Code"],
         ]}
       />
@@ -55,7 +55,7 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         On your PC. Clipboard history, notes, settings and meeting recordings never leave it. NotchPro only goes online
-        for features that need it, like weather and lyrics. See the <Link href="/privacy">privacy policy</Link> for the
+        for features that need it, like weather or the AI you choose. See the <Link href="/privacy">privacy policy</Link> for the
         full list.
       </>
     ),

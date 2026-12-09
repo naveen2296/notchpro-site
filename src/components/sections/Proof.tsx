@@ -37,8 +37,8 @@ const LOCAL = [
 ];
 
 const ONLINE = [
-  { I: Cloud, f: "Weather", s: "Open-Meteo", w: "Your places' coordinates" },
-  { I: Music2, f: "Lyrics", s: "LRCLIB", w: "Song title, artist and length" },
+  { I: Cloud, f: "Weather", s: "MET Norway", w: "Your places' coordinates" },
+  { I: Music2, f: "Apple Music links", s: "Apple's song search", w: "Song title and artist" },
   { I: FileText, f: "Meeting summaries", s: "Anthropic, only with your key", w: "The transcript, never the audio" },
 ];
 

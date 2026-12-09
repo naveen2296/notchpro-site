@@ -206,7 +206,6 @@ function Usage() {
   const rows = [
     { n: "Claude Code", v: 42, c: "#e88a63", s: "resets in 2 h" },
     { n: "Codex", v: 18, c: "#c7c7cc", s: "weekly" },
-    { n: "Copilot", v: 63, c: "#f5f5f7", s: "this month" },
   ];
   return (
     <div className="w-full space-y-3.5">
@@ -295,7 +294,7 @@ const ITEMS = [
   { title: "Notifications", body: "WhatsApp, Teams, Outlook and more.", V: Toasts },
   { title: "Reminders in plain English", body: "“Call Sam tomorrow 9am”. Done.", V: Reminder },
   { title: "Your shortcuts", body: "Play, mute, timer, colour picker. Your keys.", V: Keys, span: "md:row-span-2" },
-  { title: "AI usage on the pill", body: "Claude Code, Codex and Copilot limits.", V: Usage },
+  { title: "AI usage on the pill", body: "Claude Code and Codex limits.", V: Usage },
   { title: "Capture and OCR", body: "Snip any monitor, text already read.", V: Capture },
   { title: "Keep awake", body: "For a while, until a time, or always.", V: KeepAwake, span: "md:col-span-2" },
 ];

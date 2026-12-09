@@ -349,7 +349,6 @@ function MusicPlaying({ p }: { p: ReturnType<typeof usePlayer> }) {
   const [repeat, setRepeat] = useState(false);
   const { track } = p;
   const cur = Math.round((p.pos / 100) * track.len);
-  const line = Math.min(track.lyrics.length - 1, Math.floor((p.pos / 100) * track.lyrics.length * 1.6) % track.lyrics.length);
   return (
     <div className="grid gap-3 @2xl:h-full @2xl:grid-cols-[auto_1fr_1fr] @2xl:gap-5">
       <div className="flex items-center gap-4 @2xl:contents">
@@ -412,22 +411,19 @@ function MusicPlaying({ p }: { p: ReturnType<typeof usePlayer> }) {
         </div>
       </div>
 
-      <Card className="relative h-[150px] overflow-hidden px-5 @2xl:h-auto">
-        <div className="absolute inset-x-5 top-[46px] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] @2xl:top-[92px]" style={{ transform: `translateY(${-line * 30}px)` }}>
-          {track.lyrics.map((l, i) => (
-            <div
-              key={l}
-              className="h-[30px] truncate text-[14.5px] font-semibold transition-all duration-500"
-              style={{ opacity: i === line ? 1 : Math.abs(i - line) === 1 ? 0.4 : 0.16, transform: i === line ? "scale(1.04)" : "none", transformOrigin: "left" }}
-            >
-              {l}
+      <Card className="relative h-[150px] overflow-hidden px-5 py-4 @2xl:h-auto">
+        <div className="mb-2 text-[10px] uppercase tracking-[0.12em]" style={faint}>
+          Recently played
+        </div>
+        <div className="space-y-1.5">
+          {HISTORY.filter((h) => h.title !== track.title).slice(0, 4).map((h) => (
+            <div key={h.title} className="flex items-center justify-between gap-3 truncate text-[13.5px]">
+              <span className="truncate font-semibold">{h.title}</span>
+              <span className="shrink-0 text-[12px]" style={faint}>
+                {h.artist}
+              </span>
             </div>
           ))}
-        </div>
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-10" style={{ background: "linear-gradient(var(--is-solid), transparent)", opacity: 0.6 }} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14" style={{ background: "linear-gradient(transparent, var(--is-solid))", opacity: 0.85 }} />
-        <div className="absolute bottom-2.5 left-5 text-[10px] uppercase tracking-[0.12em]" style={faint}>
-          Synced lyrics
         </div>
       </Card>
     </div>

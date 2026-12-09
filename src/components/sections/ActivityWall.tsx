@@ -13,7 +13,7 @@ import { Reveal } from "@/components/fx/Reveal";
 type Tile = { id: ActId; span: string; title: string; note: string; compact?: boolean };
 
 const TILES: Tile[] = [
-  { id: "music", span: "sm:col-span-2 lg:col-span-7", title: "Now playing", note: "Cover, lyrics, scrubbing" },
+  { id: "music", span: "sm:col-span-2 lg:col-span-7", title: "Now playing", note: "Cover, scrubbing, shuffle" },
   { id: "call", span: "lg:col-span-5", title: "Calls", note: "Answer from the notch" },
   { id: "timer", span: "lg:col-span-4", title: "Focus", note: "A rim that counts down" },
   { id: "claude", span: "lg:col-span-4", title: "AI agents", note: "Allow or deny", compact: true },

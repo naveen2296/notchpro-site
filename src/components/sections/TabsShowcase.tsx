@@ -14,7 +14,7 @@ import { prefersReducedMotion } from "@/lib/gsap";
 
 const COPY: Record<PanelTab, string> = {
   home: "Clock, weather, music, sound, Bluetooth.",
-  music: "Any player, synced lyrics. Pause: your history.",
+  music: "Any player. Pause: your history.",
   alerts: "Every app's notifications, grouped.",
   controls: "Wi-Fi, Bluetooth, Night light, Focus, power.",
   clipboard: "All you copied, searchable. Plus a file shelf.",
