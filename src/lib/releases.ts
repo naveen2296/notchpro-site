@@ -25,6 +25,8 @@ const DATES: Record<string, string> = {
   "0.3.8": "2026-12-08",
   "0.3.9": "2026-12-08",
   "0.3.10": "2026-12-09",
+  "0.3.11": "2026-12-10",
+  "0.3.12": "2026-12-10",
 };
 
 const DROP_SECTIONS = [/^download$/i, /^new in notchpro \(compared/i, /^notes$/i];

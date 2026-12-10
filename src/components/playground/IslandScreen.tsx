@@ -23,7 +23,7 @@ export const SCREEN_SIZE: Record<ScreenSize, { w: number; h: number }> = { deskt
 const PANEL_WH = [900, 318] as const;
 const SPRING = { type: "spring", stiffness: 420, damping: 32, mass: 0.85 } as const;
 const LONG: ActId[] = ["music", "timer", "call", "download"];
-const DEMO: ActId[] = ["music", "bot", "message", "timer", "download", "claude", "charging", "buds", "call"];
+const DEMO: ActId[] = ["music", "message", "timer", "download", "claude", "charging", "buds", "call"];
 const SWATCHES: IslandTheme[] = [ONYX, THEMES[0], THEMES[6], THEMES[3], THEMES[5], THEMES[7], THEMES[11]];
 
 function Rim({ w, h, r, progress, color }: { w: number; h: number; r: number; progress: number; color: string }) {
@@ -72,7 +72,6 @@ export function IslandScreen({ screen = "desktop", entered = true }: { screen?: 
   const [theme, setTheme] = useState<IslandTheme>(ONYX);
   const [dragOver, setDragOver] = useState(false);
   const touched = useRef(0);
-  const busyUntil = useRef(0);
   const now = useNow(15000);
 
   const [playing, setPlaying] = useState(true);
@@ -125,8 +124,6 @@ export function IslandScreen({ screen = "desktop", entered = true }: { screen?: 
 
   const play = useCallback((id: ActId, fromUser = true) => {
     if (fromUser) touched.current = Date.now();
-    // Let the bot finish what it's saying before the demo moves on.
-    busyUntil.current = id === "bot" ? Date.now() + 7600 : 0;
     setPanel(false);
     const A = ACTS[id];
     if (A.transient) {
@@ -165,7 +162,7 @@ export function IslandScreen({ screen = "desktop", entered = true }: { screen?: 
     if (!entered) return;
     let i = 0;
     const id = window.setInterval(() => {
-      if (Date.now() - touched.current < 14000 || Date.now() < busyUntil.current || hover || panel) return;
+      if (Date.now() - touched.current < 14000 || hover || panel) return;
       play(DEMO[i++ % DEMO.length], false);
     }, 4200);
     return () => window.clearInterval(id);

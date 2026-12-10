@@ -23,7 +23,6 @@ import {
   Eye,
   EyeOff,
   FileText,
-  Flag,
   FolderOpen,
   Gauge,
   GitCompare,
@@ -38,7 +37,6 @@ import {
   Lock,
   LogIn,
   Maximize2,
-  Mic,
   MicOff,
   Minimize2,
   Monitor,
@@ -67,21 +65,18 @@ import {
   Sun,
   Terminal,
   Timer,
-  Type,
   Usb,
   Video,
-  WifiOff,
 } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/fx/Reveal";
 import { FinalCta } from "@/components/sections/Closing";
 import { ActivityCycle, IslandTab, Stage, ThemePicker } from "@/components/island/IslandDemo";
-import { BotDemo } from "@/components/island/AgentBot";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Features",
-  description: "Everything NotchPro does: live activities, Agent Bot, music and your listening history, alerts, calls, your phone, clipboard, PDF Studio, meetings, system controls, a developer API and 13 themes.",
+  description: "Everything NotchPro does: live activities, music and your listening history, alerts, calls, your phone, clipboard, PDF Studio, meetings, system controls, a developer API and 13 themes.",
 };
 
 // Every line is something the app does today (the README, docs/FEATURES.md and the release notes up to the
@@ -111,27 +106,6 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: "bot",
-    I: Bot,
-    title: "Agent Bot",
-    lead: "Talk to your PC. It talks back.",
-    tone: "teal",
-    isNew: true,
-    live: "Agent Bot · pick a command",
-    demo: <BotDemo bare />,
-    items: [
-      [Keyboard, "Ctrl Alt Space", "Tap to talk, hold to speak"],
-      [Mic, "“Hey Notch”", "Hands-free, if you turn it on"],
-      [WifiOff, "Works offline", "Apps, volume, timers, sums"],
-      [AudioLines, "Live talk", "With Gemini, about a second", true],
-      [MousePointerClick, "Inside your apps", "Reads, clicks and fills", true],
-      [Sparkles, "Bigger jobs", "With your Gemini or Claude key"],
-      [ShieldCheck, "Asks first", "Before it sends or deletes"],
-      [Flag, "Report button", "On every AI answer", true],
-      [Type, "Bot tab", "Type it instead"],
-    ],
-  },
-  {
     id: "music",
     I: Music,
     title: "Music",
@@ -144,7 +118,7 @@ const GROUPS: Group[] = [
       [Captions, "On the pill", "The song at a glance, notch closed"],
       [AudioLines, "Live spectrum", "Your PC's real sound"],
       [Palette, "Album colours", "Tabs take the cover's colour"],
-      [History, "Recently played", "Click a song, it opens in your browser", true],
+      [History, "Recently played", "Plays again where you played it", true],
       [Repeat, "Seek, shuffle, repeat", "When your player allows it", true],
       [LogIn, "Connect your music", "Ten services, one click"],
       [SlidersHorizontal, "Sound mixer", "Per-app volume and output"],
@@ -285,7 +259,7 @@ const GROUPS: Group[] = [
       [Rows3, "A second row of tabs", "Extra tabs wait behind ▾", true],
       [Search, "Settings search", "Jumps to any setting"],
       [Keyboard, "Your shortcuts", "Any action, your keys"],
-      [Sparkles, "A friendly first start", "Pick a look, learn the keys"],
+      [Sparkles, "Set it up your way", "Colour, size and tools", true],
     ],
   },
 ];

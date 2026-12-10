@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import {
   AlarmClock,
   BatteryCharging,
-  Bot,
   CalendarDays,
   Check,
   CloudSun,
@@ -28,12 +27,11 @@ import {
 } from "lucide-react";
 import { CoverArt, Slider, Spectrum, fmtDate, fmtTime, useNow } from "@/components/island/ui";
 import { PixelPet } from "@/components/island/PixelPet";
-import { BOT_SCRIPT, BotCard } from "@/components/island/AgentBot";
 
 // Everything the playground island can show. Each activity has a compact form (the pill) and an expanded
 // form (hover), a size for each, and the colour it throws into the room.
 
-export type ActId = "idle" | "music" | "timer" | "call" | "download" | "message" | "claude" | "bot" | "charging" | "focus" | "buds" | "volume" | "file";
+export type ActId = "idle" | "music" | "timer" | "call" | "download" | "message" | "claude" | "charging" | "focus" | "buds" | "volume" | "file";
 
 export type ActSpec = {
   id: ActId;
@@ -55,7 +53,6 @@ export const ACTS: Record<ActId, ActSpec> = {
   download: { id: "download", label: "Download", Icon: Download, color: "#e5e5ea", room: ["#4a4a50", "#2c2c2e"], compact: [360, 48], expanded: [460, 140] },
   message: { id: "message", label: "Message", Icon: MessageSquare, color: "#30d158", room: ["#1e4a2c", "#2c2c2e"], compact: [420, 66], expanded: [480, 150], transient: 5200 },
   claude: { id: "claude", label: "Claude Code", Icon: Terminal, color: "#e88a63", room: ["#5a3a26", "#3a2618"], compact: [440, 104], expanded: [460, 150] },
-  bot: { id: "bot", label: "Agent Bot", Icon: Bot, color: "#e8f7ff", room: ["#2f4550", "#1a2328"], compact: [480, 100], expanded: [480, 100], transient: 8200 },
   charging: { id: "charging", label: "Charge", Icon: BatteryCharging, color: "#30d158", room: ["#1e4a2c", "#16301e"], compact: [290, 48], expanded: [420, 110], transient: 3800 },
   focus: { id: "focus", label: "Focus mode", Icon: Moon, color: "#c7c7cc", room: ["#3c3852", "#232326"], compact: [280, 48], expanded: [420, 110], transient: 3800 },
   buds: { id: "buds", label: "Earbuds", Icon: Headphones, color: "#f5f5f7", room: ["#4a4a50", "#2c2c2e"], compact: [350, 48], expanded: [440, 150], transient: 4600 },
@@ -64,7 +61,7 @@ export const ACTS: Record<ActId, ActSpec> = {
 };
 
 /** The activities on the dock, in order. */
-export const DOCK: ActId[] = ["bot", "music", "timer", "call", "download", "message", "claude", "charging", "focus", "buds"];
+export const DOCK: ActId[] = ["music", "timer", "call", "download", "message", "claude", "charging", "focus", "buds"];
 
 const dim = { color: "var(--is-fg2)" } as const;
 const faint = { color: "var(--is-fg3)" } as const;
@@ -289,8 +286,6 @@ export function Compact({ id, live }: { id: ActId; live: Live }) {
           <span className="w-10 text-right font-mono text-[13px] tabular-nums">{live.volume}%</span>
         </div>
       );
-    case "bot":
-      return <BotAct />;
     case "file":
       return (
         <div className={row}>
@@ -536,18 +531,8 @@ export function Expanded({ id, live }: { id: ActId; live: Live }) {
       );
     case "volume":
     case "file":
-    case "bot":
       return <Compact id={id} live={live} />;
   }
-}
-
-// Each time the bot is called up it says the next thing in the script.
-let botTurn = 0;
-const nextBotTurn = () => botTurn++ % BOT_SCRIPT.length;
-
-function BotAct() {
-  const [i] = useState(nextBotTurn);
-  return <BotCard index={i} />;
 }
 
 /** A tiny form for the second bubble when two activities run at once. */

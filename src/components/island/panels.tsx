@@ -7,7 +7,6 @@ import {
   Bluetooth,
   CalendarDays,
   Check,
-  CornerDownLeft,
   Mail,
   MessageCircle,
   Users,
@@ -57,14 +56,13 @@ import {
   Zap,
 } from "lucide-react";
 import { Bar, Card, CoverArt, Slider, Spectrum, fmtDate, fmtTime, useNow } from "./ui";
-import { BOT_SCRIPT, BotFace, Wave } from "./AgentBot";
 
 // The island's tabs, as the app draws them. Each tab is one layout that fits two sizes: the wide island on a
 // desktop (900 × 318, everything side by side) and a narrow one on phones, where the cards stack and the tab
 // scrolls inside the island. The switch is a container query (@2xl), so it follows the island's width, not
 // the window's.
 
-export type PanelTab = "home" | "music" | "alerts" | "controls" | "clipboard" | "pdf" | "meetings" | "bot" | "timer" | "desktops";
+export type PanelTab = "home" | "music" | "alerts" | "controls" | "clipboard" | "pdf" | "meetings" | "timer" | "desktops";
 
 const muted = { color: "var(--is-fg2)" } as const;
 const faint = { color: "var(--is-fg3)" } as const;
@@ -1026,89 +1024,6 @@ function AlertsPanel() {
   );
 }
 
-/* ------------------------------------------------------------------ Bot */
-
-// The Bot tab (0.3.7): type a command instead of saying it. It types one of the script's commands by itself.
-function BotPanel() {
-  const [k, setK] = useState(0);
-  const [typed, setTyped] = useState(0);
-  const [doneAt, setDoneAt] = useState<number | null>(null);
-  const cmd = BOT_SCRIPT[k];
-  useEffect(() => {
-    let t: number;
-    if (typed < cmd.said.length) {
-      const from = Date.now() - typed * 55;
-      const id = window.setInterval(() => setTyped(Math.min(cmd.said.length, Math.floor((Date.now() - from) / 55))), 50);
-      return () => window.clearInterval(id);
-    } else if (doneAt === null) t = window.setTimeout(() => setDoneAt(k), 500);
-    else
-      t = window.setTimeout(() => {
-        setK((x) => (x + 1) % BOT_SCRIPT.length);
-        setTyped(0);
-        setDoneAt(null);
-      }, 2600);
-    return () => window.clearTimeout(t);
-  }, [typed >= cmd.said.length, doneAt, cmd, k]); // eslint-disable-line react-hooks/exhaustive-deps
-  const done = doneAt === k;
-  return (
-    <div className="grid gap-3 @2xl:h-full @2xl:grid-cols-[200px_1fr] @2xl:gap-4">
-      <Card className="flex items-center gap-4 p-3 @2xl:flex-col @2xl:justify-center @2xl:gap-3">
-        <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}>
-          <BotFace mood={done ? "happy" : typed < cmd.said.length ? "listening" : "thinking"} size={84} />
-        </motion.div>
-        <div className="leading-tight @2xl:text-center">
-          <div className="text-[14px] font-semibold">Agent Bot</div>
-          <div className="text-[11.5px]" style={faint}>
-            Ctrl + Alt + Space to talk
-          </div>
-        </div>
-      </Card>
-      <div className="flex min-w-0 flex-col gap-2.5">
-        <div className="flex h-11 items-center gap-2 rounded-[14px] px-3.5 text-[14px]" style={{ background: "var(--is-card)", boxShadow: "inset 0 0 0 1px var(--is-line)" }}>
-          <span className="truncate">{cmd.said.slice(0, typed)}</span>
-          <span className="inline-block h-[15px] w-[2px] shrink-0 bg-current opacity-60" style={{ animation: "blink 1s steps(1) infinite" }} />
-          <span className="ml-auto grid size-7 shrink-0 place-items-center rounded-[9px]" style={{ background: "var(--is-accent)", color: "var(--is-on-accent, #fff)" }}>
-            <CornerDownLeft size={14} />
-          </span>
-        </div>
-        <div className="min-h-[52px] space-y-1.5">
-          {done ? (
-            cmd.steps.map((st) => (
-              <motion.div key={st} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-2 text-[13px]">
-                <span className="grid size-[18px] place-items-center rounded-[6px]" style={{ background: "var(--is-accent)", color: "var(--is-on-accent, #fff)" }}>
-                  <Check size={11} strokeWidth={3} />
-                </span>
-                {st}
-              </motion.div>
-            ))
-          ) : (
-            <div className="flex items-center gap-2 text-[12px]" style={faint}>
-              <Wave on={typed < cmd.said.length} bars={18} color="var(--is-fg2)" /> {typed < cmd.said.length ? "Typing…" : "Working…"}
-            </div>
-          )}
-        </div>
-        <div className="mt-auto space-y-1">
-          <div className="text-[10.5px] font-semibold uppercase tracking-[0.1em]" style={faint}>
-            Recent
-          </div>
-          {[1, 2].map((back) => {
-            const r = BOT_SCRIPT[(k - back + BOT_SCRIPT.length) % BOT_SCRIPT.length];
-            return (
-              <div key={r.said} className="flex items-center gap-2 rounded-[10px] px-2.5 py-1.5 text-[12px]" style={card2}>
-                <Check size={12} style={muted} />
-                <span className="truncate">{r.said}</span>
-                <span className="ml-auto shrink-0 text-[11px]" style={faint}>
-                  {r.steps[r.steps.length - 1]}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /** The body of the open island. Scrolls inside the island when the cards stack (phones). */
 export function PanelBody({ tab }: { tab: PanelTab }) {
   const body = (() => {
@@ -1131,8 +1046,6 @@ export function PanelBody({ tab }: { tab: PanelTab }) {
         return <DesktopsPanel />;
       case "alerts":
         return <AlertsPanel />;
-      case "bot":
-        return <BotPanel />;
     }
   })();
   return (

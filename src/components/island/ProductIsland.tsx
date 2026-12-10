@@ -5,7 +5,6 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
   AudioLines,
   Bell,
-  Bot,
   Clipboard,
   Copy,
   FileText,
@@ -34,7 +33,6 @@ export const TABS: { id: PanelTab; label: string; Icon: typeof Home }[] = [
   { id: "clipboard", label: "Clipboard", Icon: Clipboard },
   { id: "pdf", label: "PDF", Icon: FileText },
   { id: "meetings", label: "Meetings", Icon: AudioLines },
-  { id: "bot", label: "Bot", Icon: Bot },
   { id: "timer", label: "Timer", Icon: Timer },
   { id: "desktops", label: "Desktops", Icon: Copy },
 ];

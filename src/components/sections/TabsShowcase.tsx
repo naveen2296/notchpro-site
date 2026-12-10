@@ -20,7 +20,6 @@ const COPY: Record<PanelTab, string> = {
   clipboard: "All you copied, searchable. Plus a file shelf.",
   pdf: "33 tools. Big files open at once.",
   meetings: "Recorded when you say so. Transcribed on your PC.",
-  bot: "Type or say it. The bot does it.",
   timer: "Focus sessions, streaks, a mascot.",
   desktops: "Every virtual desktop and its windows.",
 };

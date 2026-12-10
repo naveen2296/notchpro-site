@@ -1,7 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
 import { ActivityWall } from "@/components/sections/ActivityWall";
 import { TabsShowcase } from "@/components/sections/TabsShowcase";
-import { BotSection } from "@/components/sections/BotSection";
 import { Bento } from "@/components/sections/Bento";
 import { ThemeStudio } from "@/components/sections/ThemeStudio";
 import { Numbers } from "@/components/sections/Proof";
@@ -14,7 +13,6 @@ export default function Home() {
       <Hero />
       <ActivityWall />
       <TabsShowcase />
-      <BotSection />
       <Bento />
       <ThemeStudio />
       <Numbers />

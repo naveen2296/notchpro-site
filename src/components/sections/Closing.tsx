@@ -18,7 +18,7 @@ export function WordBand() {
     <section aria-label="Features at a glance" className="relative py-[clamp(40px,6vw,90px)]" data-tone="brand">
       <VelocityMarquee
         rows={[
-          ["Now playing", "Agent Bot", "Clipboard OCR", "PDF Studio", "Meetings"],
+          ["Now playing", "Clipboard OCR", "PDF Studio", "Meetings", "Live activities"],
           ["Pomodoro", "Virtual desktops", "Command palette", "Pixel pets", "Claude Code"],
         ]}
       />
@@ -65,12 +65,8 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
     a: "Never. When a call starts NotchPro asks first, nothing is recorded unless you press Record, and a red light shows on the notch while it records. Speech is transcribed on your PC.",
   },
   {
-    q: "Is Agent Bot always listening?",
-    a: "No. The microphone is on only while the bot is showing, unless you turn on “Hey Notch” (off by default, and checked on your PC). Speech is turned into text on your PC; your voice goes to Google only if you add a Gemini key and talk live, which shows LIVE on the island.",
-  },
-  {
     q: "Does it use AI?",
-    a: "Only where you choose. Meeting summaries and the Agent Bot's bigger jobs use Claude or Gemini with your own key, and PDF summaries use an AI on your PC. AI can be wrong, so every AI answer has a Report button.",
+    a: "Only where you choose. Meeting summaries can use Claude with your own key, and PDF summaries use an AI on your PC. AI can be wrong, so every AI answer has a Report button.",
   },
   {
     q: "Can I use it with several monitors, or hide it in games?",
