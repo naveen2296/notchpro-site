@@ -66,7 +66,11 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Is Agent Bot always listening?",
-    a: "No. The microphone is on only while the bot is showing, unless you turn on “Hey Notch” (off by default). Speech is turned into text on your PC, so your voice never leaves it.",
+    a: "No. The microphone is on only while the bot is showing, unless you turn on “Hey Notch” (off by default, and checked on your PC). Speech is turned into text on your PC; your voice goes to Google only if you add a Gemini key and talk live, which shows LIVE on the island.",
+  },
+  {
+    q: "Does it use AI?",
+    a: "Only where you choose. Meeting summaries and the Agent Bot's bigger jobs use Claude or Gemini with your own key, and PDF summaries use an AI on your PC. AI can be wrong, so every AI answer has a Report button.",
   },
   {
     q: "Can I use it with several monitors, or hide it in games?",

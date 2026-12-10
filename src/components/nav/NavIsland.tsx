@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
@@ -15,6 +16,10 @@ import { openPalette } from "@/components/palette/SitePalette";
 // The site's menu is a NotchPro island: a small glass pill on the top edge that shows where you are and how far
 // you've read, and pops notices (try Run in the developer section). Click it and it grows, from its own shape,
 // into a full-screen menu.
+//
+// No flicker: the pill never moves while the menu is open (the menu grows out of it and shrinks back onto it), the
+// page behind keeps its place when the scrollbar goes away (see html[data-menu-open] in globals.css), and a link
+// to another page keeps the menu up until that page is in, so the old page never flashes on the way out.
 
 const SPRING = { type: "spring", stiffness: 340, damping: 30, mass: 0.9 } as const;
 const PAGE_LABEL: Record<string, string> = {
@@ -26,6 +31,22 @@ const PAGE_LABEL: Record<string, string> = {
   "/privacy": "Privacy",
 };
 const MENU_ACTS: ActivityKind[] = ["music", "timer", "download", "cat", "message", "charging"];
+
+/** Where the pill sat when the menu opened, as clip-path insets from the window's edges. */
+type Origin = { top: number; right: number; bottom: number; left: number; r: number };
+
+function lockScroll() {
+  const html = document.documentElement;
+  // The scrollbar goes away while the menu is open; padding the page by its width keeps everything still.
+  html.style.setProperty("--lock-gap", `${Math.max(0, window.innerWidth - html.clientWidth)}px`);
+  html.dataset.menuOpen = "";
+}
+
+function unlockScroll() {
+  const html = document.documentElement;
+  delete html.dataset.menuOpen;
+  html.style.removeProperty("--lock-gap");
+}
 
 function useSectionLabel(pathname: string) {
   const [label, setLabel] = useState(PAGE_LABEL[pathname] ?? "NotchPro");
@@ -62,29 +83,36 @@ export function NavIsland() {
   const pathname = raw.length > 1 ? raw.replace(/\.html$/, "").replace(/\/+$/, "") || "/" : raw;
   const label = useSectionLabel(pathname);
   const [open, setOpen] = useState(false);
+  const [origin, setOrigin] = useState<Origin | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [vw, setVw] = useState(1440);
-  const [vh, setVh] = useState(900);
   const [hot, setHot] = useState<number | null>(null);
+  const pillEl = useRef<HTMLButtonElement>(null);
   const noticeTimer = useRef<number | undefined>(undefined);
+  const leaveTimer = useRef<number | undefined>(undefined);
+  const isOpen = useRef(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
   useEffect(() => {
-    const f = () => {
-      setVw(window.innerWidth);
-      setVh(window.innerHeight);
-    };
+    const f = () => setVw(window.innerWidth);
     f();
     window.addEventListener("resize", f);
     return () => window.removeEventListener("resize", f);
   }, []);
 
-  const [lastPath, setLastPath] = useState(pathname);
-  if (lastPath !== pathname) {
-    setLastPath(pathname);
-    setOpen(false);
-  }
+  // A new page is in: once it has painted (two frames, so its own start-up work doesn't eat the animation), the
+  // menu shrinks back onto the pill and shows it.
+  useEffect(() => {
+    window.clearTimeout(leaveTimer.current);
+    let inner = 0;
+    const outer = requestAnimationFrame(() => (inner = requestAnimationFrame(() => setOpen(false))));
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, [pathname]);
+  useEffect(() => unlockScroll, []);
 
   useEffect(
     () =>
@@ -97,31 +125,48 @@ export function NavIsland() {
   );
 
   useEffect(() => {
+    isOpen.current = open;
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   const pill = notice ? { w: 380, h: 64, r: 26 } : { w: 250, h: 40, r: 20 };
   const pw = Math.min(pill.w, vw - 24);
-  // The full-screen menu grows out of the pill's own shape.
-  const from = `inset(0px ${(vw - pw) / 2}px ${vh - pill.h}px ${(vw - pw) / 2}px round 0px 0px ${pill.r}px ${pill.r}px)`;
+
+  const openMenu = () => {
+    // Measure the pill before the scrollbar goes, so the menu starts exactly on top of it.
+    const b = pillEl.current?.getBoundingClientRect();
+    if (b) setOrigin({ top: Math.max(0, b.top), right: window.innerWidth - b.right, bottom: window.innerHeight - b.bottom, left: b.left, r: pill.r });
+    lockScroll();
+    setOpen(true);
+  };
+
+  // Same page: just close. Another page: stay up until it's in (see the pathname effect above), with a fallback in case
+  // the visit never happens (a new tab, say).
+  const leaveTo = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (href === pathname || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return setOpen(false);
+    window.clearTimeout(leaveTimer.current);
+    leaveTimer.current = window.setTimeout(() => setOpen(false), 2500);
+  };
+
+  // The full-screen menu grows out of the pill's own shape and shrinks back onto it.
+  const o = origin ?? { top: 0, right: (vw - pw) / 2, bottom: 900 - pill.h, left: (vw - pw) / 2, r: pill.r };
+  const from = `inset(${o.top}px ${o.right}px ${o.bottom}px ${o.left}px round 0px 0px ${o.r}px ${o.r}px)`;
   const to = "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
+  const EASE = [0.76, 0, 0.24, 1] as const;
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3" style={{ right: "var(--lock-gap, 0px)" }}>
         <motion.button
+          ref={pillEl}
           aria-label={notice ? notice.title : `Open the menu. You're at: ${label}`}
           aria-expanded={open}
-          onClick={() => setOpen(true)}
+          onClick={openMenu}
           initial={{ y: -60 }}
-          animate={{ y: open ? -70 : 0, width: pw, height: pill.h, borderBottomLeftRadius: pill.r, borderBottomRightRadius: pill.r }}
+          animate={{ y: 0, width: pw, height: pill.h, borderBottomLeftRadius: pill.r, borderBottomRightRadius: pill.r }}
           transition={SPRING}
           className="pointer-events-auto relative overflow-hidden text-left text-[#f5f5f7]"
           style={{
@@ -166,21 +211,24 @@ export function NavIsland() {
         </motion.button>
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => !isOpen.current && unlockScroll()}>
         {open && (
           <motion.div
             role="dialog"
+            aria-modal="true"
             aria-label="Menu"
             className="fixed inset-0 z-[90] overflow-y-auto overflow-x-hidden overscroll-contain text-white"
-            initial={{ clipPath: from }}
-            animate={{ clipPath: to, transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] } }}
-            exit={{ clipPath: from, transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.1 } }}
+            // It starts as the pill and fades in over it (so the pill's label melts away instead of blinking out),
+            // and on the way back it lands on the pill and fades, showing the pill that waited underneath.
+            initial={{ clipPath: from, opacity: 0 }}
+            animate={{ clipPath: to, opacity: 1, transition: { clipPath: { duration: 0.75, ease: EASE }, opacity: { duration: 0.18, ease: "linear" } } }}
+            exit={{ clipPath: from, opacity: 0, transition: { clipPath: { duration: 0.6, ease: EASE, delay: 0.1 }, opacity: { duration: 0.16, ease: "linear", delay: 0.56 } } }}
             style={{ background: "radial-gradient(60% 55% at 70% 0%, rgba(255,255,255,.10), transparent 70%), radial-gradient(40% 40% at 0% 100%, rgba(255,255,255,.06), transparent 70%), #060607" }}
           >
             <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.7)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.7)_1px,transparent_1px)] [background-size:80px_80px]" aria-hidden />
             <div className="relative mx-auto flex min-h-full w-full max-w-[1560px] flex-col px-[clamp(20px,3.5vw,56px)] pb-10 pt-6">
               <div className="flex items-center justify-between">
-                <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5 text-[16px] font-semibold">
+                <Link href="/" onClick={leaveTo("/")} className="flex items-center gap-2.5 text-[16px] font-semibold">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={asset("/icon.svg")} alt="" width={30} height={30} className="rounded-[7px]" />
                   NotchPro
@@ -200,7 +248,7 @@ export function NavIsland() {
                           <motion.div initial={{ y: "100%" }} animate={{ y: 0, transition: { delay: 0.28 + k * 0.05, duration: 0.8, ease: [0.16, 1, 0.3, 1] } }} exit={{ y: "100%", transition: { duration: 0.3 } }}>
                             <Link
                               href={n.href}
-                              onClick={() => setOpen(false)}
+                              onClick={leaveTo(n.href)}
                               onMouseEnter={() => setHot(k)}
                               className="group flex items-baseline gap-3 py-[clamp(8px,1.4vh,16px)] transition-opacity duration-300 sm:gap-5"
                               style={{ opacity: hot === null || hot === k ? 1 : 0.28 }}

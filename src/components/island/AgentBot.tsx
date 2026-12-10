@@ -101,16 +101,16 @@ export function Wave({ on, bars = 14, color = "#f5f5f7", className }: { on: bool
 
 /* ------------------------------------------------------------------ the scripted demo */
 
-type Step = { said: string; mode: "offline" | "claude"; steps: string[]; reply: string; ask?: string };
+type Step = { said: string; mode: "offline" | "ai"; steps: string[]; reply: string; ask?: string };
 
-// What it can do, from the 0.3.7 release notes. "offline" ones work without the internet; "claude" ones use
-// your own Anthropic key.
+// What it can do, from the 0.3.7 and 0.3.9 release notes. "offline" ones work without the internet; "ai" ones
+// use your own Gemini or Claude key.
 export const BOT_SCRIPT: Step[] = [
   { said: "Open Spotify", mode: "offline", steps: ["Opened Spotify"], reply: "Spotify's open." },
   { said: "Timer for ten minutes", mode: "offline", steps: ["Timer set: 10:00"], reply: "Ten minutes, starting now." },
   { said: "What's 18% of 2450?", mode: "offline", steps: ["18% of 2450 = 441"], reply: "That's 441." },
-  { said: "Open Chrome and search for flights to Chennai", mode: "claude", steps: ["Opened Chrome", "Searched: flights to Chennai"], reply: "Here are the flights." },
-  { said: "Tell Sam on WhatsApp I'm running late", mode: "claude", steps: ["Wrote: “Running 10 min late, sorry!”"], reply: "Sent.", ask: "Send this to Sam?" },
+  { said: "Search Spotify for lo-fi and play it", mode: "ai", steps: ["Opened Spotify", "Searched: lo-fi", "Pressed Play"], reply: "Playing lo-fi." },
+  { said: "Tell Sam on WhatsApp I'm running late", mode: "ai", steps: ["Wrote: “Running 10 min late, sorry!”"], reply: "Sent.", ask: "Send this to Sam?" },
   { said: "Volume to 30", mode: "offline", steps: ["Volume 30%"], reply: "Done." },
   { said: "Take a screenshot", mode: "offline", steps: ["Screenshot taken"], reply: "Got it." },
 ];
@@ -182,7 +182,7 @@ export function BotCard({ index, playing = true, onEnd, className }: { index: nu
           ) : (
             "Done"
           )}
-          <span className="ml-auto flex items-center gap-1 normal-case tracking-normal">{r.s.mode === "offline" ? <><WifiOff size={11} /> on this PC</> : <><Cloud size={11} /> with Claude</>}</span>
+          <span className="ml-auto flex items-center gap-1 normal-case tracking-normal">{r.s.mode === "offline" ? <><WifiOff size={11} /> on this PC</> : <><Cloud size={11} /> with your AI key</>}</span>
         </div>
         <div className="mt-1 truncate text-[16px] font-semibold leading-snug">
           “{r.typed}
@@ -236,7 +236,7 @@ export function BotDemo({ className, bare = false }: { className?: string; bare?
             <span>or “Hey Notch”</span>
             <span className={clsx("ml-auto flex items-center gap-1 rounded-[10px] px-2 py-0.5", r.s.mode === "offline" ? "bg-white/[0.07] text-ink/70" : "bg-[#e88a63]/15 text-[#f3b08f]")}>
               {r.s.mode === "offline" ? <WifiOff size={12} /> : <Cloud size={12} />}
-              {r.s.mode === "offline" ? "Works offline" : "With your Claude key"}
+              {r.s.mode === "offline" ? "Works offline" : "With your Gemini or Claude key"}
             </span>
           </div>
           <div className="mt-3 min-h-[64px] text-[clamp(19px,2.2vw,26px)] font-semibold leading-tight tracking-[-0.02em]">

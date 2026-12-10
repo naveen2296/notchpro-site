@@ -10,8 +10,8 @@ export const SITE = {
   url: "https://notchpro.in",
   tagline: "Your screen's top edge, made useful.",
   description:
-    "A Dynamic Island-style notch for Windows 10 and 11. Music, files, clipboard, PDFs, meetings, a voice assistant and more, one hover away. No account, no ads, no tracking.",
-  version: "0.3.8",
+    "A notch-style hub for Windows 10 and 11. Music, files, clipboard, PDFs, meetings, a voice assistant and more, one hover away. No account, no ads, no tracking.",
+  version: "0.3.10",
   storeId: "9N937Z9860L6",
   storeUrl: "https://apps.microsoft.com/detail/9N937Z9860L6",
   issuesUrl: "https://github.com/naveen2296/notchpro-site/issues",

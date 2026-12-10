@@ -7,7 +7,7 @@ import { BASE_PATH } from "./site";
 // read at build time. They were written for GitHub releases, so the parts that only make sense there (installer
 // downloads, SmartScreen notes, internal test notes) are left out here.
 
-export type Release = { version: string; title: string; date: string; html: string; summary: string };
+export type Release = { version: string; title: string; date: string; html: string; summary: string; highlights: string[] };
 
 // Tag dates from the app repo (git for-each-ref refs/tags).
 const DATES: Record<string, string> = {
@@ -23,6 +23,8 @@ const DATES: Record<string, string> = {
   "0.3.6": "2026-12-03",
   "0.3.7": "2026-12-08",
   "0.3.8": "2026-12-08",
+  "0.3.9": "2026-12-08",
+  "0.3.10": "2026-12-09",
 };
 
 const DROP_SECTIONS = [/^download$/i, /^new in notchpro \(compared/i, /^notes$/i];
@@ -54,6 +56,26 @@ function clean(md: string) {
     .trim();
 }
 
+/** The lead of each top-level point ("**Links open in your browser.** Pinned sites…" → "Links open in your
+ *  browser"), so a release reads as a short list; the full notes stay one click away. */
+function highlights(md: string) {
+  const out: string[] = [];
+  for (const line of md.split("\n")) {
+    const m = line.match(/^[-*]\s+(.*)$/);
+    if (!m) continue;
+    const bold = m[1].match(/^\*\*(.+?)\*\*/);
+    let lead = bold ? bold[1] : m[1].split(/(?<=[a-z0-9)])[.:](\s|$)/i)[0];
+    lead = lead
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/[*_`]/g, "")
+      .replace(/[\s.:,;]+$/, "")
+      .trim();
+    if (lead.length > 90) lead = `${lead.slice(0, 88).replace(/\s+\S*$/, "")}…`;
+    if (lead) out.push(lead.charAt(0).toUpperCase() + lead.slice(1));
+  }
+  return out;
+}
+
 function semverDesc(a: string, b: string) {
   const pa = a.split(".").map(Number);
   const pb = b.split(".").map(Number);
@@ -74,7 +96,7 @@ export function getReleases(): Release[] {
       const body = clean(raw.split(/\r?\n/).slice(1).join("\n"));
       const html = marked.parse(body, { async: false }) as string;
       const firstBold = body.match(/\*\*(.+?)\*\*/);
-      return { version, title, date: DATES[version] ?? "", html, summary: firstBold ? firstBold[1].replace(/[.:]$/, "") : title };
+      return { version, title, date: DATES[version] ?? "", html, summary: firstBold ? firstBold[1].replace(/[.:]$/, "") : title, highlights: highlights(body) };
     })
     .sort((a, b) => semverDesc(a.version, b.version));
 }

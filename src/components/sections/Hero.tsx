@@ -199,7 +199,7 @@ export function Hero() {
         <div className="relative z-10 mx-auto flex max-w-[1100px] flex-col items-center text-center">
           <div data-in className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-[13px] text-ink/80 shadow-[inset_0_1px_0_rgba(255,255,255,.1)]">
             <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0a0a0b]">v{SITE.version}</span>
-            A Dynamic Island for Windows 10 &amp; 11
+            The smart notch for Windows 10 &amp; 11
           </div>
           <h1 data-in className="mt-5 text-[clamp(42px,6vw,104px)] font-bold leading-[0.94] tracking-[-0.055em]">
             <span className="text-chrome">The top of your screen,</span>{" "}

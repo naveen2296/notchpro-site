@@ -93,7 +93,10 @@ export default function SupportPage() {
               <strong>Notifications in the notch:</strong> Windows asks once for permission. You can change it in Windows Settings › Privacy &amp; security › Notifications.
             </li>
             <li>
-              <strong>Two shortcuts worth knowing:</strong> <code>Ctrl+Shift+Space</code> opens the command palette and <code>Ctrl+Shift+O</code> opens or closes the island. Change them, and add more, in Settings › Keys.
+              <strong>Three shortcuts worth knowing:</strong> <code>Ctrl+Shift+Space</code> opens the command palette, <code>Ctrl+Shift+O</code> opens or closes the island, and <code>Ctrl+Alt+Space</code> talks to the Agent Bot. Change them, and add more, in Settings › Keys.
+            </li>
+            <li>
+              <strong>AI is optional:</strong> for live talk and bigger jobs, add your own Gemini or Claude key in Settings › Agent Bot. Without one, the bot still opens apps, sets timers and more on your PC.
             </li>
             <li>
               <strong>Another notch app running?</strong> Only one can own the top of the screen, so quit the other one first.

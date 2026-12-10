@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Check, ChevronDown } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/fx/Reveal";
 import { fmtReleaseDate, getReleases } from "@/lib/releases";
@@ -6,7 +7,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Changelog",
-  description: "What's new in each version of NotchPro, the Dynamic Island for Windows.",
+  description: "What's new in each version of NotchPro, the smart notch for Windows.",
 };
 
 export default function ChangelogPage() {
@@ -17,7 +18,7 @@ export default function ChangelogPage() {
         eyebrow="Changelog"
         title="Every release, in plain words."
         accent={["plain"]}
-        lead="NotchPro gets better every few days. Here's what changed in each version, newest first. Updates arrive through the Microsoft Store."
+        lead="What changed in each version, newest first. Updates arrive through the Microsoft Store."
         meta={`Latest: ${SITE.version} · ${releases.length} releases`}
       />
       <section className="pb-28" data-tone="deep">
@@ -41,7 +42,22 @@ export default function ChangelogPage() {
                 <Reveal delay={0.05}>
                   <article className="glass glass-thin rounded-[26px] p-6 sm:p-8">
                     <h2 className="text-[clamp(24px,2.8vw,34px)] font-semibold leading-tight tracking-[-0.03em]">{r.title}</h2>
-                    <div className="prose-np mt-2 max-w-[78ch]" dangerouslySetInnerHTML={{ __html: r.html }} />
+                    {/* The headlines at a glance; the full notes fold away under them. */}
+                    <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                      {r.highlights.slice(0, 6).map((h) => (
+                        <li key={h} className="flex items-start gap-2.5 rounded-[18px] bg-white/[0.045] px-3.5 py-2.5 text-[14px] leading-snug text-ink/85">
+                          <Check size={15} className="mt-[2px] shrink-0 text-ink/45" />
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                    <details className="group mt-4">
+                      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 text-[13px] text-ink/70 transition hover:bg-white/[0.1] [&::-webkit-details-marker]:hidden">
+                        {r.highlights.length > 6 ? `Full notes · ${r.highlights.length - 6} more` : "Full notes"}
+                        <ChevronDown size={14} className="transition-transform group-open:rotate-180" />
+                      </summary>
+                      <div className="prose-np mt-3 max-w-[78ch]" dangerouslySetInnerHTML={{ __html: r.html }} />
+                    </details>
                   </article>
                 </Reveal>
               </li>

@@ -39,7 +39,7 @@ export function Footer() {
             NotchPro
           </Link>
           <p className="mt-4 max-w-[34ch] text-[14.5px] leading-relaxed text-muted">
-            {SITE.tagline} A Dynamic Island-style notch for {SITE.requirements}.
+            {SITE.tagline} A notch-style hub for {SITE.requirements}.
           </p>
           <p className="mt-4 font-mono text-[12px] text-faint">
             v{SITE.version} · No account · No ads · No tracking

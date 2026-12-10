@@ -3,9 +3,13 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Bot,
   ClipboardList,
   Cloud,
   FileText,
+  History,
+  KeyRound,
+  Languages,
   Lock,
   Mic,
   Music2,
@@ -34,12 +38,17 @@ const LOCAL = [
   { I: Mic, l: "Meeting recordings" },
   { I: Timer, l: "Screen time" },
   { I: FileText, l: "Your PDFs" },
+  { I: History, l: "Music history" },
+  { I: KeyRound, l: "Your keys, encrypted" },
+  { I: Bot, l: "Agent Bot chats" },
 ];
 
 const ONLINE = [
   { I: Cloud, f: "Weather", s: "MET Norway", w: "Your places' coordinates" },
+  { I: Languages, f: "Translation", s: "MyMemory", w: "The text you translate" },
   { I: Music2, f: "Apple Music links", s: "Apple's song search", w: "Song title and artist" },
-  { I: FileText, f: "Meeting summaries", s: "Anthropic, only with your key", w: "The transcript, never the audio" },
+  { I: Bot, f: "Agent Bot", s: "Gemini or Claude, only with your key", w: "What you ask it" },
+  { I: FileText, f: "Meeting summaries", s: "Claude, only with your key", w: "The transcript, never the audio" },
 ];
 
 export function Numbers() {

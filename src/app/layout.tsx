@@ -19,21 +19,21 @@ export const metadata: Metadata = {
   // Origin only: Next adds the base path to metadata URLs itself.
   metadataBase: new URL(new URL(SITE.url).origin),
   title: {
-    default: "NotchPro: a Dynamic Island for Windows",
+    default: "NotchPro: the smart notch for Windows",
     template: "%s · NotchPro",
   },
   description: SITE.description,
   applicationName: "NotchPro",
-  keywords: ["notch", "dynamic island", "Windows 11", "Windows 10", "productivity", "music controls", "clipboard", "PDF", "widgets"],
+  keywords: ["notch", "notch app", "Windows 11", "Windows 10", "productivity", "music controls", "clipboard", "PDF", "widgets"],
   authors: [{ name: SITE.developer }],
   openGraph: {
     type: "website",
     siteName: "NotchPro",
-    title: "NotchPro: a Dynamic Island for Windows",
+    title: "NotchPro: the smart notch for Windows",
     description: SITE.description,
     url: `${SITE.url}/`,
   },
-  twitter: { card: "summary_large_image", title: "NotchPro: a Dynamic Island for Windows", description: SITE.description },
+  twitter: { card: "summary_large_image", title: "NotchPro: the smart notch for Windows", description: SITE.description },
   other: { "msapplication-TileColor": "#050505" },
 };
 

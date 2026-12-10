@@ -73,6 +73,15 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+/* The full-screen menu (NavIsland.tsx) stops the page scrolling. The padding takes the place of the scrollbar it
+   hides, so nothing behind the menu jumps sideways as it opens or closes. */
+html[data-menu-open] {
+  overflow: hidden;
+}
+html[data-menu-open] body {
+  padding-right: var(--lock-gap, 0px);
+}
+
 body {
   background: transparent;
   color: var(--color-ink);

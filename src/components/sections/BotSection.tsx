@@ -1,16 +1,16 @@
 "use client";
 
-import { Gauge, Lock, ShieldCheck, WifiOff } from "lucide-react";
+import { AudioLines, MousePointerClick, ShieldCheck, WifiOff } from "lucide-react";
 import { Reveal } from "@/components/fx/Reveal";
 import { SplitReveal } from "@/components/fx/Split";
 import { BotDemo } from "@/components/island/AgentBot";
 
-// New in 0.3.7: Agent Bot. Facts from the release notes (48 of 50 commands understood, about 2 s each).
+// Agent Bot (0.3.7), live talk and working inside apps (0.3.9). Facts from the release notes.
 const FACTS = [
   { I: WifiOff, t: "Works offline", s: "Apps, volume, timers, sums" },
+  { I: MousePointerClick, t: "Inside your apps", s: "Reads, clicks and fills" },
+  { I: AudioLines, t: "Live talk", s: "Answers in about a second" },
   { I: ShieldCheck, t: "Asks first", s: "Before it sends or deletes" },
-  { I: Lock, t: "Voice stays here", s: "Speech to text on your PC" },
-  { I: Gauge, t: "About 2 seconds", s: "48 of 50 understood in our test" },
 ];
 
 export function BotSection() {
