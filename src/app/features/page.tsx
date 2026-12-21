@@ -10,6 +10,8 @@ import {
   Bell,
   BellRing,
   Bot,
+  Clock,
+  CloudSun,
   CalendarDays,
   Camera,
   Captions,
@@ -26,9 +28,12 @@ import {
   FolderOpen,
   Gauge,
   GitCompare,
+  GlassWater,
   Globe,
   Hand,
   History,
+  Inbox,
+  KeyRound,
   Keyboard,
   Languages,
   Layers,
@@ -37,6 +42,7 @@ import {
   Lock,
   LogIn,
   Maximize2,
+  Mic,
   MicOff,
   Minimize2,
   Monitor,
@@ -44,6 +50,9 @@ import {
   MousePointerClick,
   Music,
   Palette,
+  PanelBottom,
+  PanelLeft,
+  PanelTop,
   PenLine,
   Pipette,
   Play,
@@ -54,6 +63,7 @@ import {
   Rows3,
   ScanText,
   Search,
+  Settings2,
   ShieldCheck,
   SlidersHorizontal,
   Smartphone,
@@ -67,16 +77,18 @@ import {
   Timer,
   Usb,
   Video,
+  Zap,
 } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/fx/Reveal";
 import { FinalCta } from "@/components/sections/Closing";
 import { ActivityCycle, IslandTab, Stage, ThemePicker } from "@/components/island/IslandDemo";
+import { DockDemo } from "@/components/island/DockDemo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Features",
-  description: "Everything NotchPro does: live activities, music and your listening history, alerts, calls, your phone, clipboard, PDF Studio, meetings, system controls, a developer API and 13 themes.",
+  description: "Everything NotchPro does: live activities, music, Ask, alerts, calls, your phone, clipboard, PDF Studio, meetings, a Dock, system controls, a developer API and 13 themes.",
 };
 
 // Every line is something the app does today (the README, docs/FEATURES.md and the release notes up to the
@@ -118,11 +130,29 @@ const GROUPS: Group[] = [
       [Captions, "On the pill", "The song at a glance, notch closed"],
       [AudioLines, "Live spectrum", "Your PC's real sound"],
       [Palette, "Album colours", "Tabs take the cover's colour"],
-      [History, "Recently played", "Plays again where you played it", true],
-      [Repeat, "Seek, shuffle, repeat", "When your player allows it", true],
+      [History, "Recently played", "Plays again where you played it"],
+      [Repeat, "Seek, shuffle, repeat", "When your player allows it"],
       [LogIn, "Connect your music", "Ten services, one click"],
       [SlidersHorizontal, "Sound mixer", "Per-app volume and output"],
       [MicOff, "Mic mute", "Every microphone at once"],
+    ],
+  },
+  {
+    id: "ask",
+    I: Sparkles,
+    title: "Ask",
+    lead: "Say it. It's done, on your PC.",
+    tone: "violet",
+    isNew: true,
+    live: "Ask tab · watch it work",
+    demo: <IslandTab tab="ask" />,
+    items: [
+      [Command, "Ctrl Alt Space", "From anywhere", true],
+      [Zap, "No key needed", "Apps, volume, timers, reminders", true],
+      [Mic, "Speak or type", "The mic only while you press it", true],
+      [Languages, "Translate", "Any phrase, any language", true],
+      [KeyRound, "Your own AI", "Gemini, Claude, OpenAI, OpenRouter", true],
+      [ShieldCheck, "Asks first", "Before any AI, and before shutdown", true],
     ],
   },
   {
@@ -134,14 +164,15 @@ const GROUPS: Group[] = [
     live: "Alerts tab · pick an app",
     demo: <IslandTab tab="alerts" />,
     items: [
-      [Bell, "Alerts", "Grouped by app, with real icons", true],
+      [Bell, "Alerts", "Grouped by app, with real icons"],
       [BellRing, "Opens on what's new", "Unread? It opens on Alerts"],
-      [Video, "Start a call", "Real Teams, Zoom, Meet icons", true],
+      [Video, "Start a call", "Real Teams, Zoom, Meet icons"],
       [Camera, "Mic and camera check", "Before you join"],
       [Smartphone, "Your phone", "Swap files over Wi-Fi, no app"],
       [MousePointerClick, "Phone as a remote", "Trackpad, keyboard, slides"],
       [Globe, "Your sites", "Pinned, one click to your browser"],
       [CalendarDays, "Calendar", "Join Zoom, Meet or Teams"],
+      [Inbox, "Inbox layout", "Apps left, messages right", true],
     ],
   },
   {
@@ -161,6 +192,8 @@ const GROUPS: Group[] = [
       [Command, "Command palette", "Ctrl Shift Space, anywhere"],
       [Languages, "Search and translate", "Nine engines, live translation"],
       [Rocket, "Launcher", "Your apps and sites, pinned"],
+      [GlassWater, "Water", "A daily goal, a tap per drink", true],
+      [AudioLines, "Voice memos", "Record, talk, stop. Kept on your PC", true],
     ],
   },
   {
@@ -217,6 +250,25 @@ const GROUPS: Group[] = [
       [Eye, "Privacy dot", "Camera or mic in use"],
       [Coffee, "Keep awake", "For a while, or until a time"],
       [Activity, "System stats", "CPU, memory, network, disk"],
+      [CloudSun, "4-day forecast", "Each day's range on Home", true],
+    ],
+  },
+  {
+    id: "desktop",
+    I: PanelBottom,
+    title: "Your desktop",
+    lead: "A Dock, a top bar, a quick panel. Off until you want them.",
+    tone: "teal",
+    isNew: true,
+    live: "Dock · point at it, open the quick panel",
+    demo: <DockDemo />,
+    items: [
+      [PanelBottom, "Dock", "Grows under the pointer", true],
+      [SlidersHorizontal, "Quick panel", "Wi-Fi, Bluetooth, sliders, music", true],
+      [PanelTop, "Top bar", "Active app, status and clock", true],
+      [LayoutGrid, "All apps", "One searchable grid", true],
+      [PanelLeft, "Sidebar", "Clock, agenda, music, apps", true],
+      [Clock, "Standby", "A big clock when you step away", true],
     ],
   },
   {
@@ -254,12 +306,13 @@ const GROUPS: Group[] = [
     demo: <ThemePicker />,
     items: [
       [Palette, "13 themes", "Seven dark, six light"],
+      [Settings2, "A new Settings", "Light or dark, help on every page", true],
       [Maximize2, "Five sizes", "Or your own"],
       [LayoutGrid, "Your tabs", "Reorder, hide, pop out"],
-      [Rows3, "A second row of tabs", "Extra tabs wait behind ▾", true],
+      [Rows3, "A second row of tabs", "Extra tabs wait behind ▾"],
       [Search, "Settings search", "Jumps to any setting"],
       [Keyboard, "Your shortcuts", "Any action, your keys"],
-      [Sparkles, "Set it up your way", "Colour, size and tools", true],
+      [Sparkles, "Set it up your way", "Colour, size and tools"],
     ],
   },
 ];

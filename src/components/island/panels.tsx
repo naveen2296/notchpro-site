@@ -62,7 +62,7 @@ import { Bar, Card, CoverArt, Slider, Spectrum, fmtDate, fmtTime, useNow } from 
 // scrolls inside the island. The switch is a container query (@2xl), so it follows the island's width, not
 // the window's.
 
-export type PanelTab = "home" | "music" | "alerts" | "controls" | "clipboard" | "pdf" | "meetings" | "timer" | "desktops";
+export type PanelTab = "home" | "music" | "ask" | "alerts" | "controls" | "clipboard" | "pdf" | "meetings" | "timer" | "desktops";
 
 const muted = { color: "var(--is-fg2)" } as const;
 const faint = { color: "var(--is-fg3)" } as const;
@@ -1024,6 +1024,86 @@ function AlertsPanel() {
   );
 }
 
+/* ------------------------------------------------------------------ Ask (0.4.0) */
+
+// Ask: type or speak (the mic uses Windows' own dictation, only while you press it). Everyday commands work on the PC
+// with no key; questions go to the AI you connect with your own key, after you agree once. Demo conversation.
+const ASK_FLOWS = [
+  { q: "Turn the volume down to 30", done: ["Volume 30%"], a: "Done. Volume is at 30%." },
+  { q: "Remind me to call Sam at 5", done: ["Reminder · 17:00"], a: "I'll remind you to call Sam at 5 pm." },
+  { q: "Focus for 25 minutes", done: ["Focus timer · 25:00"], a: "Focus started. I'll tell you when it's time for a break." },
+] as const;
+const ASK_TRY = ["Open downloads", "Brightness 60", "Keep awake for an hour", "Translate “good morning” to Tamil"] as const;
+
+function AskPanel() {
+  const [i, setI] = useState(0);
+  const [phase, setPhase] = useState(0); // 0 asked, 1 working, 2 answered
+  const [listening, setListening] = useState(false);
+  useEffect(() => {
+    const steps = [700, 1300, 3600];
+    const id = window.setTimeout(() => {
+      if (phase < 2) setPhase(phase + 1);
+      else {
+        setPhase(0);
+        setI((x) => (x + 1) % ASK_FLOWS.length);
+      }
+    }, steps[phase]);
+    return () => window.clearTimeout(id);
+  }, [phase, i]);
+  const f = ASK_FLOWS[i];
+  return (
+    <div className="grid gap-2.5 @2xl:h-full @2xl:grid-cols-[1.5fr_1fr]">
+      <Card className="flex min-h-[220px] flex-col p-3.5 @2xl:p-4">
+        <div className="flex-1 space-y-2.5 overflow-hidden">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div key={"q" + i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="ml-auto w-fit max-w-[85%] rounded-[14px] rounded-br-[5px] px-3 py-2 text-[13px]" style={{ background: "var(--is-accent)", color: "var(--is-on-accent, #fff)" }}>
+              {f.q}
+            </motion.div>
+            {phase >= 1 && (
+              <motion.div key={"d" + i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex flex-wrap gap-1.5">
+                {f.done.map((d, k) => (
+                  <motion.span key={d} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1, transition: { delay: 0.15 * k } }} className="flex items-center gap-1.5 rounded-[9px] px-2 py-1 text-[11.5px] font-medium" style={card2}>
+                    <Check size={12} style={{ color: "var(--is-accent)" }} /> {d}
+                  </motion.span>
+                ))}
+              </motion.div>
+            )}
+            {phase >= 2 && (
+              <motion.div key={"a" + i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="w-fit max-w-[90%] rounded-[14px] rounded-bl-[5px] px-3 py-2 text-[13px]" style={card2}>
+                {f.a}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        <div className="mt-3 flex items-center gap-2 rounded-[13px] px-3 py-2" style={{ background: "var(--is-card2)", boxShadow: "inset 0 1px 0 rgba(0,0,0,.25)" }}>
+          <Sparkles size={15} style={{ color: "var(--is-accent)" }} />
+          <span className="flex-1 truncate text-[12.5px]" style={faint}>
+            {listening ? "Listening… speak now" : "Ask anything, or tell it what to do"}
+          </span>
+          <IconBtn label={listening ? "Stop dictation" : "Dictate"} size="size-7" active={listening} onClick={() => setListening((l) => !l)}>
+            <Mic size={13} />
+          </IconBtn>
+        </div>
+      </Card>
+      <Card className="flex flex-col p-3.5">
+        <Label>Works without a key</Label>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {ASK_TRY.map((t) => (
+            <span key={t} className="rounded-[9px] px-2 py-1 text-[11.5px]" style={card2}>
+              {t}
+            </span>
+          ))}
+        </div>
+        <div className="mt-auto pt-3 text-[11.5px] leading-snug" style={muted}>
+          <Keyboard size={12} className="mr-1 inline" /> Ctrl Alt Space, from anywhere
+          <br />
+          <Shield size={12} className="mr-1 inline" /> AI answers use your own key, after you agree once
+        </div>
+      </Card>
+    </div>
+  );
+}
+
 /** The body of the open island. Scrolls inside the island when the cards stack (phones). */
 export function PanelBody({ tab }: { tab: PanelTab }) {
   const body = (() => {
@@ -1046,6 +1126,8 @@ export function PanelBody({ tab }: { tab: PanelTab }) {
         return <DesktopsPanel />;
       case "alerts":
         return <AlertsPanel />;
+      case "ask":
+        return <AskPanel />;
     }
   })();
   return (

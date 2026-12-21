@@ -14,6 +14,7 @@ import {
   Pin,
   Settings,
   SlidersHorizontal,
+  Sparkles,
   SquareArrowOutUpRight,
   Timer,
   Zap,
@@ -28,6 +29,7 @@ export const OPEN_SIZE = { w: 900, h: 318 };
 export const TABS: { id: PanelTab; label: string; Icon: typeof Home }[] = [
   { id: "home", label: "Home", Icon: Home },
   { id: "music", label: "Music", Icon: Music },
+  { id: "ask", label: "Ask", Icon: Sparkles },
   { id: "alerts", label: "Alerts", Icon: Bell },
   { id: "controls", label: "Controls", Icon: SlidersHorizontal },
   { id: "clipboard", label: "Clipboard", Icon: Clipboard },
@@ -74,7 +76,7 @@ export function IslandHeader({ tab, onTab }: { tab: PanelTab; onTab?: (t: PanelT
                   e.stopPropagation();
                   onTab?.(id);
                 }}
-                className={`relative flex min-w-0 flex-col items-center gap-[3px] rounded-[14px] py-1.5 text-[10px] transition-[color,flex-grow] duration-300 @2xl:w-[62px] @2xl:flex-none @2xl:rounded-[16px] @2xl:text-[11px] ${active ? "flex-[2.2]" : "flex-1"}`}
+                className={`relative flex min-w-0 flex-col items-center gap-[3px] rounded-[14px] py-1.5 text-[10px] transition-[color,flex-grow] duration-300 @2xl:w-[56px] @2xl:flex-none @2xl:rounded-[16px] @2xl:text-[11px] ${active ? "flex-[2.2]" : "flex-1"}`}
                 style={{ color: active ? "var(--is-accent)" : "var(--is-fg2)" }}
               >
                 {active && <motion.span layoutId="tab-bg" className="absolute inset-0 rounded-[inherit]" style={{ background: "var(--is-tint)" }} transition={SPRING} />}

@@ -26,12 +26,12 @@ export const fmtShortDate = (d: Date | null) =>
     ? d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", "")
     : "Thu 3 Dec";
 
-/** A card inside the island, as the app draws them. */
+/** A card inside the island, as the app draws them: bevelled (a lit top edge, a shaded bottom), as in NotchPro 0.4.1. */
 export function Card({ className, children, style }: { className?: string; children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <div
       className={clsx("relative overflow-hidden rounded-[16px]", className)}
-      style={{ background: "var(--is-card)", boxShadow: "inset 0 0 0 1px var(--is-line)", ...style }}
+      style={{ background: "linear-gradient(180deg, rgba(255,255,255,.05), transparent 60%), var(--is-card)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.09), inset 0 -1px 0 rgba(0,0,0,.28), inset 0 0 0 1px var(--is-line)", ...style }}
     >
       {children}
     </div>
