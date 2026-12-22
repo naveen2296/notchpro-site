@@ -1095,7 +1095,7 @@ function AskPanel() {
           ))}
         </div>
         <div className="mt-auto pt-3 text-[11.5px] leading-snug" style={muted}>
-          <Keyboard size={12} className="mr-1 inline" /> Ctrl Alt Space to type · hold Ctrl Alt A to talk
+          <Keyboard size={12} className="mr-1 inline" /> Hold Ctrl Alt Space to talk
           <br />
           <Shield size={12} className="mr-1 inline" /> AI answers use your own key, after you agree once
         </div>
