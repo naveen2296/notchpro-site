@@ -11,7 +11,7 @@ export const SITE = {
   tagline: "Your screen's top edge, made useful.",
   description:
     "A notch-style hub for Windows 10 and 11. Music, files, clipboard, PDFs, meetings and more, one hover away. No account, no ads, no tracking.",
-  version: "0.5.2",
+  version: "0.5.3",
   storeId: "9N937Z9860L6",
   storeUrl: "https://apps.microsoft.com/detail/9N937Z9860L6",
   issuesUrl: "https://github.com/naveen2296/notchpro-site/issues",

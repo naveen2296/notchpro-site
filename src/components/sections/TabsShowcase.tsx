@@ -19,7 +19,7 @@ const COPY: Record<PanelTab, string> = {
   alerts: "Every app's notifications, grouped.",
   controls: "Wi-Fi, Bluetooth, Night light, Focus, power.",
   clipboard: "All you copied, searchable. Plus a file shelf.",
-  pdf: "33 tools. Big files open at once.",
+  pdf: "34 tools. Big files open at once.",
   meetings: "Recorded when you say so. Transcribed on your PC.",
   timer: "Focus sessions, streaks, a mascot.",
   desktops: "Every virtual desktop and its windows.",

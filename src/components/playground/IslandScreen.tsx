@@ -419,7 +419,7 @@ export function IslandScreen({ screen = "desktop", entered = true }: { screen?: 
           })}
         </div>
         {!mini && (
-          <div className="absolute right-5 flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-4 pl-3">
             <div className="flex items-center gap-1" role="radiogroup" aria-label="Island theme">
               {SWATCHES.map((t) => (
                 <button

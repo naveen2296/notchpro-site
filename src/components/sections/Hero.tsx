@@ -260,7 +260,7 @@ export function Hero() {
         <div data-in className="relative z-10 mx-auto mt-6 grid max-w-[1240px] grid-cols-3 items-stretch gap-2 sm:gap-2.5 lg:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,2.2fr)]">
           {[
             ["13", "themes"],
-            ["33", "PDF tools"],
+            ["34", "PDF tools"],
             ["0", "trackers"],
           ].map(([n, l]) => (
             <div key={l} className="glass flex flex-col items-start gap-1 rounded-[20px] px-4 py-3.5 sm:flex-row sm:items-center sm:gap-3 sm:rounded-[22px] sm:px-5 sm:py-4">

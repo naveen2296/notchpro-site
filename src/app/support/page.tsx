@@ -93,7 +93,7 @@ export default function SupportPage() {
               <strong>Start with Windows:</strong> switch it on in the setup or in Settings › General. If it&apos;s switched off in Windows Settings › Apps › Startup, turn it back on there.
             </li>
             <li>
-              <strong>Notifications in the notch:</strong> Windows asks once for permission. You can change it in Windows Settings › Privacy &amp; security › Notifications.
+              <strong>Notifications in the notch:</strong> Windows asks once for permission. You can change it in Windows Settings › Privacy &amp; security › Notifications. While the notch shows them, Windows&apos; own pop-ups stay hidden; close NotchPro and they come as before.
             </li>
             <li>
               <strong>Two shortcuts worth knowing:</strong> <code>Ctrl+Shift+Space</code> opens the command palette, and <code>Ctrl+Shift+O</code> opens or closes the island. Change them, and add more, in Settings › Keys.

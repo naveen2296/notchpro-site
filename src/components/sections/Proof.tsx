@@ -26,8 +26,8 @@ import { TiltCard } from "@/components/fx/TiltCard";
 
 const NUMBERS = [
   { v: 0.2, dec: true, unit: "%", l: "Processor use while the island sits closed", note: "Measured on release 0.3.1. Animations only run while you can see them." },
-  { v: 33, unit: "", l: "PDF tools in one tab", note: "Merge, split, compress, convert, sign, protect, OCR, compare and more." },
-  { v: 22, unit: "", l: "Home cards to arrange", note: "Clock, weather, now playing, calendar, Bluetooth, screen time…" },
+  { v: 34, unit: "", l: "PDF tools in one tab", note: "Merge, split, compress, convert, sign, protect, OCR, compare and more." },
+  { v: 6, unit: "", l: "Home cards on one page", note: "Today, focus, weather, system, now playing, calendar. Nothing to scroll." },
   { v: 0, unit: "", l: "Accounts, ads or trackers", note: "No sign-in, no analytics, no telemetry, no server of its own." },
 ];
 

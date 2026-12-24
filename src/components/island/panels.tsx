@@ -718,7 +718,7 @@ function PdfPanel() {
       </Card>
       <Card className="flex flex-col p-3">
         <div className="mb-2 flex items-center justify-between px-1">
-          <Label>33 PDF tools</Label>
+          <Label>34 PDF tools</Label>
           <span className="text-[10.5px]" style={faint}>
             Pick one to try
           </span>

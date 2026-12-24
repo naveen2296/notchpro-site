@@ -291,7 +291,7 @@ function KeepAwake() {
 
 const ITEMS = [
   { title: "Command palette", body: "Ctrl+Shift+Space: every tab, action and quick sum.", V: PaletteCard, span: "md:col-span-2 md:row-span-2", big: true },
-  { title: "Notifications", body: "WhatsApp, Teams, Outlook and more.", V: Toasts },
+  { title: "Notifications", body: "Instead of the corner. Reply right there.", V: Toasts },
   { title: "Reminders in plain English", body: "“Call Sam tomorrow 9am”. Done.", V: Reminder },
   { title: "Your shortcuts", body: "Play, mute, timer, colour picker. Your keys.", V: Keys, span: "md:row-span-2" },
   { title: "AI usage on the pill", body: "Claude Code and Codex limits.", V: Usage },

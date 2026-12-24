@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Bluetooth, Camera, Code2, FolderOpen, Globe, LayoutGrid, Mail, MessageCircle, Moon, Music, Pause, SlidersHorizontal, Sun, Volume2, Wifi } from "lucide-react";
+import { Bluetooth, Camera, Code2, FolderOpen, Globe, Mail, MessageCircle, Moon, Music, Pause, SlidersHorizontal, Sun, Volume2, Wifi } from "lucide-react";
 import { Slider, useNow } from "./ui";
 
 // The Dock family, all off until you switch them on: the Dock along the bottom (frosted black glass with round ends, a
-// Windows button, icons that grow under the pointer, a clock in AM/PM or 24-hour), the Top bar, and the Quick panel that
+// Windows button, icons that grow under the pointer, a clock in AM/PM or 24-hour) and the Quick panel that
 // opens from the Dock on the same glass. Demo apps only.
 
 const APPS = [
@@ -24,7 +24,7 @@ export function dockFit(width: number) {
   const small = width < 560;
   const apps = small ? 4 : APPS.length;
   const gap = small ? 6 : 10;
-  const items = apps + 3; // the Windows button, All apps and the Quick panel
+  const items = apps + 2; // the Windows button and the Quick panel
   const clock = small ? 50 : 66;
   const room = width - 24 - 28 - clock - 2 - (items + 1) * gap;
   return { small, apps, gap, icon: Math.max(22, Math.min(40, Math.floor(room / items))) };
@@ -92,15 +92,6 @@ export function DockDemo() {
 
   return (
     <div ref={box} className="relative h-[300px] overflow-hidden rounded-[22px] border border-white/[0.06] sm:h-[320px]" style={{ background: WALL }}>
-      {/* Top bar */}
-      <div className="flex h-7 items-center gap-3 bg-black/45 px-3 text-[11.5px] text-white/80">
-        <span className="font-semibold text-white">Music</span>
-        <span className="hidden text-white/50 sm:inline">File · Edit · View</span>
-        <span className="ml-auto flex items-center gap-2.5 text-white/70">
-          <Wifi size={12} /> <Volume2 size={12} /> <span className="tabular-nums">{clockText(now, ampm)}</span>
-        </span>
-      </div>
-
       {/* Quick panel */}
       <AnimatePresence>
         {open === "quick" && (
@@ -203,7 +194,6 @@ export function DockDemo() {
           })}
           <span className="h-7 w-px shrink-0 self-center bg-white/15" />
           {[
-            { I: LayoutGrid, name: "All apps", on: false, run: () => toggle("start") },
             { I: SlidersHorizontal, name: "Quick panel", on: open === "quick", run: () => toggle("quick") },
           ].map((b, j) => {
             const s = scale(fit.apps + 1 + j + 0.2);
