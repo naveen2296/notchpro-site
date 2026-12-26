@@ -203,7 +203,7 @@ const GROUPS: Group[] = [
       [StickyNote, "Quick notes", "The newest waits on the pill"],
       [Command, "Command palette", "Ctrl Shift Space, anywhere"],
       [Languages, "Search and translate", "Nine engines, live translation"],
-      [Rocket, "Launcher", "Your apps and sites, pinned"],
+      [Rocket, "Launcher", "Apps, sites, folders and files, pinned"],
       [GlassWater, "Water", "A daily goal, a tap per drink"],
       [AudioLines, "Voice memos", "Record, talk, stop. Kept on your PC"],
       [ScanText, "Capture, then act", "Search, copy text, copy, save", true],
@@ -307,7 +307,7 @@ const GROUPS: Group[] = [
       />
     ),
     items: [
-      [Terminal, "Local API", "127.0.0.1 only, off by default"],
+      [Terminal, "Local API", "This PC only, with your own key"],
       [ShieldCheck, "Claude Code approvals", "Allow or Deny from the notch"],
       [Bot, "Agents tab", "Working, needs you, done"],
       [Gauge, "AI usage", "Claude Code and Codex, from their logs"],

@@ -26,7 +26,7 @@ const FACTS = [
   { I: Network, t: "127.0.0.1 only" },
   { I: Plug, t: "Port 9999" },
   { I: KeyRound, t: "A token per install" },
-  { I: Power, t: "Off by default" },
+  { I: Power, t: "Off with one switch" },
 ];
 
 function Head({ n, title, line }: { n: string; title: string; line: string }) {
@@ -100,10 +100,10 @@ export default function DevelopersPage() {
 
       <section className="pb-28 pt-[clamp(32px,5vw,64px)]" id="security" data-island="Security" data-tone="teal">
         <div className="container-x">
-          <Head n="04" title="Safe by default" line="Nothing listens until you say so." />
+          <Head n="04" title="Safe by default" line="This PC only, and only with your key." />
           <div className="grid gap-3 sm:grid-cols-3">
             {[
-              { I: Power, t: "Off until you turn it on" },
+              { I: Power, t: "Off with one switch", s: "Settings › Developer" },
               { I: Lock, t: "127.0.0.1 only", s: "Other devices can't reach it" },
               { I: KeyRound, t: "A token per install", s: "Treat it like a password" },
             ].map(({ I, t, s }, i) => (
